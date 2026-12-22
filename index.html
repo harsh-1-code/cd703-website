@@ -160,222 +160,237 @@
 
 <!-- ================= UNIT 1 ================= -->
 <section id="u1">
-  <h2>Unit I · Data warehousing</h2>
-  <p class="small">Open each topic, read the answer, then say the headings out loud.</p>
+  <h2>Unit I · Data Warehousing</h2>
+  <p class="small">Topic by topic, RGPV 7-mark format: definition, labelled diagram, point-wise explanation, comparison table, real-world example, advantages/disadvantages/applications, conclusion.</p>
 
   <details class="topic" open>
-    <summary><span>1.1 Data warehousing: definition, delivery process and architecture</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 1 · Data Warehousing: Definition, Delivery Process and Architecture</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Data warehousing</b> is the process of collecting data from many operational sources into one integrated, historical store that supports analysis and decisions. A data warehouse (Inmon) is <b>subject-oriented, integrated, time-variant and non-volatile</b>.</p>
+      <p>A <b>data warehouse</b> is a subject-oriented, integrated, time-variant and non-volatile collection of data that supports management decision-making (W. H. Inmon). Data is copied from operational systems, cleaned, and stored for analysis rather than for daily transactions.</p>
 
-      <h4>2. Labelled diagram: architecture (three tiers)</h4>
+      <h4>2. Labelled diagram: warehouse architecture</h4>
 <pre>
-  BOTTOM TIER (data sources and back-end)
-  +------------+  +-----------+  +----------+
-  | ERP / OLTP |  | Files     |  | External |
-  +-----+------+  +-----+-----+  +----+-----+
-        +---------------+-------------+
-                        |
-                 +------v------+
-                 |     ETL     | extract, clean, transform, load
-                 +------+------+
-                        |
-   +--------------------v--------------------+
-   | DATA WAREHOUSE | DATA MARTS | METADATA  |
-   +--------------------+--------------------+
-  MIDDLE TIER (OLAP server: ROLAP / MOLAP)
-                        |
-  TOP TIER (front end: query, reports, dashboards, data mining)
+  OPERATIONAL SOURCES   (ERP, CRM, sales, flat files)
+          |
+  ETL: EXTRACT -> TRANSFORM (clean, integrate) -> LOAD
+          |
+  DATA WAREHOUSE  (integrated, historical, subject-wise)
+          |                     |
+  DATA MARTS (Sales, Finance)   METADATA
+          |
+  OLAP SERVER / QUERY TOOLS / REPORTS / DATA MINING
+          |
+  USERS (managers, analysts)
 </pre>
 
-      <h4>3. Delivery process</h4>
+      <h4>3. Point-wise explanation: delivery process</h4>
       <ul>
-        <li><b>Data sourcing:</b> identify and connect operational sources.</li>
-        <li><b>Extraction:</b> pull the required data.</li>
-        <li><b>Transformation and cleaning:</b> make data consistent (see 1.2).</li>
-        <li><b>Loading:</b> store data in the warehouse in batches.</li>
-        <li><b>Refresh:</b> update the warehouse on a schedule.</li>
-        <li><b>Access and delivery:</b> users query through OLAP or reports.</li>
+        <li><b>Extract:</b> pull data from source systems.</li>
+        <li><b>Clean and transform:</b> fix errors, unify formats, derive new fields.</li>
+        <li><b>Load:</b> store in the warehouse, initially in bulk, later incrementally.</li>
+        <li><b>Refresh:</b> update the warehouse periodically (daily or weekly).</li>
+        <li><b>Access:</b> OLAP, reports and mining tools query the stored data.</li>
       </ul>
 
-      <h4>4. Comparison: OLTP vs data warehouse</h4>
+      <h4>4. Comparison table: OLTP vs data warehouse</h4>
       <table>
         <tr><th>Basis</th><th>OLTP (operational)</th><th>Data warehouse</th></tr>
-        <tr><td>Purpose</td><td>Run daily transactions</td><td>Analyse and support decisions</td></tr>
+        <tr><td>Purpose</td><td>Run daily transactions</td><td>Support decisions and analysis</td></tr>
         <tr><td>Data</td><td>Current, detailed</td><td>Historical, summarised</td></tr>
-        <tr><td>Operations</td><td>Many short reads and writes</td><td>Mostly complex reads</td></tr>
+        <tr><td>Operations</td><td>Insert, update, delete</td><td>Mostly read and query</td></tr>
         <tr><td>Users</td><td>Clerks, applications</td><td>Managers, analysts</td></tr>
+        <tr><td>Design</td><td>Normalised</td><td>Denormalised (star or snowflake)</td></tr>
       </table>
 
       <h4>5. Real-world example</h4>
-      <p>A retail chain pulls sales from its billing system, stock from its inventory system and customer data from its CRM each night. After cleaning, the data loads into the warehouse, where managers see last year's sales by region and product.</p>
+      <p>A retail chain pulls sales from 200 store billing systems every night. ETL removes duplicates and converts currencies. Next morning, the regional manager sees last year's sales against this year's in a dashboard.</p>
 
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> one integrated view, historical analysis, does not slow operational systems, better decisions.</li>
-        <li><b>Disadvantages:</b> costly to build, long load times, data can be outdated between refreshes.</li>
+        <li><b>Advantages:</b> one consistent view, historical analysis, faster queries, better decisions.</li>
+        <li><b>Disadvantages:</b> high build cost, ETL complexity, data is only as fresh as the last load.</li>
         <li><b>Applications:</b> retail, banking, telecom, healthcare, government reporting.</li>
       </ul>
 
       <h4>7. Conclusion</h4>
-      <p>A data warehouse turns scattered operational data into one reliable base for analysis. Its architecture (sources, ETL, storage, OLAP, front end) makes that possible.</p>
+      <p>A data warehouse turns scattered operational data into a single, historical, analysis-ready store through the ETL delivery process.</p>
 
-      <div class="pq"><b>Likely questions:</b> Define data warehousing. Explain the architecture of a data warehouse with a suitable diagram. (Dec 2025 Q1a)</div>
+      <div class="pq"><b>Likely questions:</b> Define data warehouse and explain its architecture with a neat diagram. Differentiate OLTP and data warehouse.</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>1.2 Data preprocessing: cleaning, integration, transformation and reduction</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 2 · Data Preprocessing: Cleaning, Integration, Transformation and Reduction</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Data preprocessing</b> prepares raw data for warehousing and mining. Real data is incomplete, noisy and inconsistent, so it must be fixed before analysis.</p>
+      <p><b>Data preprocessing</b> prepares raw data for warehousing and mining. Real data is often incomplete, noisy and inconsistent, so it must be cleaned, combined, converted and reduced before analysis.</p>
 
       <h4>2. Labelled diagram</h4>
 <pre>
   RAW DATA (incomplete, noisy, inconsistent)
-        |
-  1. CLEANING        : fill missing values, smooth noise, remove outliers
-        |
-  2. INTEGRATION     : merge sources, resolve duplicates and naming conflicts
-        |
+     |
+  1. CLEANING        : fill missing values, smooth noise, fix inconsistencies
+     |
+  2. INTEGRATION     : merge data from several sources, resolve conflicts
+     |
   3. TRANSFORMATION  : normalise, aggregate, discretise, generalise
-        |
+     |
   4. REDUCTION       : fewer rows or attributes, same analytical result
-        |
+     |
   CLEAN, COMPACT DATA READY FOR WAREHOUSE / MINING
 </pre>
 
-      <h4>3. Techniques</h4>
+      <h4>3. Point-wise explanation</h4>
       <ul>
-        <li><b>Cleaning:</b> fill missing values (mean, median, most frequent); smooth noise (binning, regression); detect outliers.</li>
-        <li><b>Integration:</b> combine databases; resolve entity identification (e.g. "Cust_ID" vs "CustomerNo"); remove redundancy.</li>
-        <li><b>Transformation:</b> min-max or z-score normalisation; aggregation (daily to monthly); discretisation (age into ranges).</li>
-        <li><b>Reduction:</b> dimensionality reduction (PCA), attribute subset selection, numerosity reduction (sampling, histograms), data compression.</li>
+        <li><b>Cleaning:</b> missing values (mean, median or most common value), noisy data (binning, regression), duplicates.</li>
+        <li><b>Integration:</b> same attribute under different names (cust_id, CustomerNo); schema matching; removing redundancy.</li>
+        <li><b>Transformation:</b> min-max or z-score normalisation; aggregation (daily to monthly); discretisation of continuous values.</li>
+        <li><b>Reduction:</b> attribute selection, dimensionality reduction (PCA), numerosity reduction (sampling, histograms), data cube aggregation.</li>
+      </ul>
+
+      <h4>4. Comparison table: preprocessing step and purpose</h4>
+      <table>
+        <tr><th>Step</th><th>Problem solved</th><th>Example technique</th></tr>
+        <tr><td>Cleaning</td><td>Missing, noisy, wrong values</td><td>Replace blank age with mean age</td></tr>
+        <tr><td>Integration</td><td>Data scattered over sources</td><td>Map two customer tables to one key</td></tr>
+        <tr><td>Transformation</td><td>Incompatible scales or formats</td><td>Normalise income to 0 to 1</td></tr>
+        <tr><td>Reduction</td><td>Too much data to process</td><td>Sample 10% of 100 million rows</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A bank merges customer data from its loan and card systems. It fills missing income values with the median, converts two date formats to one, and aggregates daily transactions to monthly totals before loading.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> better data quality, more accurate mining results, faster processing.</li>
+        <li><b>Disadvantages:</b> time-consuming; over-cleaning can remove real signal; reduction can lose detail.</li>
+        <li><b>Applications:</b> warehouse loading, data mining, machine learning, credit scoring.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Preprocessing decides the quality of everything built on the data. Cleaning, integration, transformation and reduction together make raw data usable.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain the steps of data preprocessing with examples. Discuss data cleaning and data reduction.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Topic 3 · Data Warehouse Schemas: Star, Snowflake and Fact Constellation</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>A <b>schema</b> is the logical design of a warehouse. Every schema has a central <b>fact table</b> that stores measures (sales amount, quantity) and <b>dimension tables</b> that describe the context (time, product, store, customer).</p>
+
+      <h4>2. Labelled diagrams</h4>
+<pre>
+  STAR SCHEMA                          SNOWFLAKE SCHEMA
+  (one fact, flat dimensions)          (dimensions normalised further)
+
+          Time                                Time
+            |                                   |
+  Product--[ SALES FACT ]--Store        Product--[ SALES FACT ]--Store
+            |                                   |          |
+         Customer                             Category   Region
+</pre>
+<pre>
+  FACT CONSTELLATION (galaxy schema): two or more fact tables share dimensions
+
+  Time ---[ SALES FACT ]--- Product ---[ SHIPMENT FACT ]--- Time
+                 |                              |
+              Store                         Shipper
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Star schema:</b> one fact table joined directly to denormalised dimension tables; simple, fast for queries.</li>
+        <li><b>Snowflake schema:</b> dimensions split into normalised sub-tables; less redundancy, more joins.</li>
+        <li><b>Fact constellation:</b> several fact tables share common dimensions; suits many business processes.</li>
       </ul>
 
       <h4>4. Comparison table</h4>
       <table>
-        <tr><th>Step</th><th>Problem solved</th><th>Example</th></tr>
-        <tr><td>Cleaning</td><td>Errors and gaps</td><td>Blank age filled with the median age</td></tr>
-        <tr><td>Integration</td><td>Different sources</td><td>Two systems merged on one customer key</td></tr>
-        <tr><td>Transformation</td><td>Different scales and forms</td><td>Income scaled to 0 to 1</td></tr>
-        <tr><td>Reduction</td><td>Too much data</td><td>200 attributes reduced to 15 important ones</td></tr>
+        <tr><th>Basis</th><th>Star</th><th>Snowflake</th><th>Constellation</th></tr>
+        <tr><td>Fact tables</td><td>One</td><td>One</td><td>Several</td></tr>
+        <tr><td>Dimensions</td><td>Denormalised</td><td>Normalised</td><td>Mixed</td></tr>
+        <tr><td>Redundancy</td><td>High</td><td>Low</td><td>Medium</td></tr>
+        <tr><td>Query speed</td><td>Fastest</td><td>Slower (more joins)</td><td>Depends on design</td></tr>
+        <tr><td>Use</td><td>Single subject area</td><td>Large, complex dimensions</td><td>Enterprise-wide, many facts</td></tr>
       </table>
 
       <h4>5. Real-world example</h4>
-      <p>A bank merges card, loan and account tables. It fills missing incomes with the median, converts all amounts to one currency, aggregates transactions per month and removes unneeded columns before loading.</p>
+      <p>A retailer builds a star schema for sales: a Sales fact with amount and quantity, linked to Time, Product, Store and Customer dimensions. Shipment analysis later adds a second fact table that shares the Product and Time dimensions, which makes it a constellation.</p>
 
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> better quality, faster mining, more accurate models.</li>
-        <li><b>Disadvantages:</b> time-consuming; wrong cleaning can remove real signals.</li>
-        <li><b>Applications:</b> every warehouse load and every mining project.</li>
+        <li><b>Advantages:</b> easy to understand (star); saves storage (snowflake); supports many subjects (constellation).</li>
+        <li><b>Disadvantages:</b> star has redundancy; snowflake has more joins; constellation is harder to maintain.</li>
+        <li><b>Applications:</b> sales, inventory, finance and HR analysis.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> Describe the techniques used for data preprocessing in data warehousing. (Dec 2025 Q1b)</div>
+      <h4>7. Conclusion</h4>
+      <p>Star is the default for speed and simplicity; snowflake saves space; constellation handles several business processes sharing the same dimensions.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain star, snowflake and fact constellation schemas with neat diagrams. Compare them.</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>1.3 Data warehouse schemas: star, snowflake and fact constellation</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 4 · Partitioning, Data Marts, Metadata and the Multidimensional Data Model</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>A <b>schema</b> is the logical design of a warehouse. Most warehouses use a <b>multidimensional model</b>: a central <b>fact table</b> holds measures (e.g. sales amount), surrounded by <b>dimension tables</b> that describe them (time, product, store).</p>
+      <p><b>Partitioning</b> splits large tables into smaller pieces for speed and manageability. A <b>data mart</b> is a small, subject-specific warehouse (for example, Sales only). <b>Metadata</b> is data about data: source, meaning, transformations and load history. The <b>multidimensional model</b> views data as a cube with dimensions and measures.</p>
 
       <h4>2. Labelled diagrams</h4>
 <pre>
- STAR SCHEMA: one fact table, denormalised dimensions
+  PARTITIONING: SALES table split by month
+  [Jan] [Feb] [Mar] ... [Dec]     each partition loaded, scanned, backed up separately
 
-          Time_dim      Product_dim
-              \            /
-               \          /
-              +-----------------+
-              |  SALES (fact)    |  units, amount
-              +-----------------+
-               /          \
-              /            \
-          Store_dim     Customer_dim
+  DATA MARTS: built from the warehouse
+  WAREHOUSE --> Sales mart | Finance mart | HR mart
 
- SNOWFLAKE SCHEMA: dimensions normalised into sub-tables
-
-   Product_dim --> Category_dim --> Supplier_dim
-   (the same fact table at the centre)
-
- FACT CONSTELLATION (galaxy): several fact tables share dimensions
-
-   SALES(fact) ----+---- Time_dim ----+---- SHIPMENTS(fact)
-                   |                   |
-              Product_dim         Store_dim
+  MULTIDIMENSIONAL CUBE
+           Product
+          /  /  /
+         +--+--+--+        dimensions: Time, Product, Region
+  Region |  |  |  | Time   measure: Sales amount in each cell
+         +--+--+--+
 </pre>
 
-      <h4>3. Comparison table</h4>
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Partitioning:</b> range (by date), hash or list partitioning; queries scan only relevant partitions.</li>
+        <li><b>Data mart:</b> independent (sourced directly) or dependent (fed from the warehouse); faster for one department.</li>
+        <li><b>Metadata:</b> technical (schemas, mappings), business (definitions) and operational (load logs, refresh times).</li>
+        <li><b>Multidimensional model:</b> dimensions describe context; measures are numbers analysed; operations include roll-up, drill-down, slice and dice.</li>
+      </ul>
+
+      <h4>4. Comparison table: warehouse vs data mart</h4>
       <table>
-        <tr><th>Basis</th><th>Star</th><th>Snowflake</th><th>Fact constellation</th></tr>
-        <tr><td>Fact tables</td><td>One</td><td>One</td><td>Several</td></tr>
-        <tr><td>Dimensions</td><td>Denormalised</td><td>Normalised</td><td>Shared across facts</td></tr>
-        <tr><td>Query speed</td><td>Fastest (fewer joins)</td><td>Slower (more joins)</td><td>Depends on design</td></tr>
-        <tr><td>Storage</td><td>More redundancy</td><td>Less redundancy</td><td>Moderate</td></tr>
-        <tr><td>Use</td><td>Simple reporting</td><td>Large, detailed dimensions</td><td>Multi-subject warehouses</td></tr>
+        <tr><th>Basis</th><th>Data warehouse</th><th>Data mart</th></tr>
+        <tr><td>Scope</td><td>Enterprise-wide</td><td>One department or subject</td></tr>
+        <tr><td>Size</td><td>Large</td><td>Small</td></tr>
+        <tr><td>Build time</td><td>Long</td><td>Short</td></tr>
+        <tr><td>Cost</td><td>High</td><td>Lower</td></tr>
       </table>
 
-      <h4>4. Real-world example</h4>
-      <p>A retailer's star schema has a SALES fact with dimensions Time, Product, Store and Customer. A query "sales by product in Delhi last quarter" needs only one join per dimension.</p>
+      <h4>5. Real-world example</h4>
+      <p>A telecom company partitions its call-record table by month, so a query for March reads one partition. The marketing team gets a data mart of customer and campaign data, and metadata records that the mart was refreshed at 2 a.m.</p>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> star: simple and fast; snowflake: saves space; constellation: supports many business processes.</li>
-        <li><b>Disadvantages:</b> star: redundancy; snowflake: more joins; constellation: complex to maintain.</li>
-        <li><b>Applications:</b> sales, inventory, finance and HR analytics.</li>
+        <li><b>Advantages:</b> faster queries; easier maintenance; department-level speed; clear data lineage.</li>
+        <li><b>Disadvantages:</b> partition design mistakes slow queries; many marts can create inconsistency; metadata needs upkeep.</li>
+        <li><b>Applications:</b> telecom, banking, retail, and any large fact table.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> What are the different types of data warehouse schemas? Explain with examples. (Dec 2025 Q2a)</div>
-    </div>
-  </details>
+      <h4>7. Conclusion</h4>
+      <p>Partitioning, data marts, metadata and the multidimensional model make a warehouse fast, usable and understandable for its users.</p>
 
-  <details class="topic">
-    <summary><span>1.4 Partitioning, data marts, metadata and the multidimensional data model</span><span class="pri h">High</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Partitioning</b> splits large tables into smaller pieces. A <b>data mart</b> is a small, subject-focused warehouse (e.g. sales only). <b>Metadata</b> is data about data. The <b>multidimensional model</b> views data as a cube of dimensions and measures.</p>
-
-      <h4>2. Labelled diagram</h4>
-<pre>
-  ENTERPRISE DATA WAREHOUSE
-     |            |             |
-  SALES MART   FINANCE MART   HR MART       <- data marts (subject-specific)
-
-  DATA CUBE (multidimensional model)
-     Dimensions: Time x Product x Region
-     Measure:    Sales amount in each cell
-
-  METADATA: source definitions, transformation rules, schema, refresh times
-</pre>
-
-      <h4>3. Key points</h4>
-      <ul>
-        <li><b>Partitioning strategies:</b> by range (dates), by list (region), by hash (even spread). Improves load, query and backup speed.</li>
-        <li><b>Data mart types:</b> dependent (fed from warehouse) and independent (fed directly from sources).</li>
-        <li><b>Metadata types:</b> business metadata (meaning), technical metadata (schema, ETL rules), operational metadata (load logs).</li>
-        <li><b>Pattern warehousing (introduction):</b> storing discovered patterns and rules in a warehouse-like repository for reuse.</li>
-      </ul>
-
-      <h4>4. Real-world example</h4>
-      <p>A telecom company partitions its call-record table by month. Queries for one month read only that partition, and old partitions can be archived separately.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> faster queries, easier maintenance, quicker department-level answers, clear documentation through metadata.</li>
-        <li><b>Disadvantages:</b> many marts can create inconsistency; metadata must be kept current.</li>
-        <li><b>Applications:</b> enterprise reporting, departmental analytics, governance.</li>
-      </ul>
-
-      <div class="pq"><b>Likely questions:</b> Explain data marts, metadata and the multidimensional data model with an example.</div>
+      <div class="pq"><b>Likely questions:</b> Explain data marts and their types. Explain the role of metadata. Explain the multidimensional data model with a cube diagram.</div>
     </div>
   </details>
 </section>
 
-<!-- ================= UNIT 2 ================= -->
 <section id="u2">
   <h2>Unit II · OLAP systems and warehouse operations</h2>
   <p class="small">OLAP servers and operations are asked almost every year.</p>
