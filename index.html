@@ -1134,299 +1134,498 @@
 </section>
 
 <section id="u2">
-  <h2>Unit II · OLAP Systems and Operational Design</h2>
-  <p class="small">Syllabus: basic concepts, OLAP queries, types of OLAP servers, OLAP operations; warehouse hardware and operational design; security, backup and recovery. Written from general knowledge, not yet verified against a source.</p>
+  <h2>Unit II · OLAP Systems and Data Warehouse Operational Design</h2>
+  <p class="small">All 11 syllabus topics, RGPV 7-mark format. Source: your Unit 2 notes (paste). PYQ tags follow the Dec 2025 paper.</p>
 
   <details class="topic" open>
-    <summary><span>2.1 Basic Concepts of OLAP</span><span class="pri vh">Very High</span></summary>
+    <summary><span>2.1 Introduction and Basic Concepts of OLAP</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>OLAP (Online Analytical Processing)</b> lets users analyse large, multidimensional, historical data interactively. It is built on the warehouse and answers "why" and "what if" questions that transaction systems cannot answer quickly.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p><b>OLAP (Online Analytical Processing)</b> is technology for multidimensional analysis of large, historical, summarised data in a data warehouse. It lets users view business data from several perspectives (time, product, customer, location) and supports decision-making. Unlike OLTP, which runs daily transactions, OLAP is for analysis.</p>
+      <h4>2. Boxed diagram: OLAP architecture</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                         OLAP BASIC CONCEPT                              |
-|                                                                         |
-|   Data warehouse (fact + dimension tables)                              |
-|            |                                                            |
-|            v                                                            |
-|   OLAP server (builds the cube, aggregates, indexes)                    |
-|            |                                                            |
-|            v                                                            |
-|   Multidimensional view: dimensions (Time, Item, Location)              |
-|                          measures   (Sales, Units, Profit)              |
-|            |                                                            |
-|            v                                                            |
-|   Users: slice, dice, roll-up, drill-down, pivot, reports               |
+|  Data sources (ERP, CRM, operational DBs, external)                     |
+|        |  ETL: Extract, Transform, Load                                 |
+|        v                                                                |
+|  DATA WAREHOUSE (integrated, historical)                                |
+|        |                                                                |
+|        v                                                                |
+|  OLAP SERVER (multidimensional analysis, aggregation, queries)          |
+|        |                                                                |
+|        v                                                                |
+|  Reports, dashboards, analysis, decisions                               |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
+      <h4>3. Basic concepts</h4>
       <ul>
-        <li><b>Multidimensional view:</b> data is seen as a cube, not as flat tables.</li>
-        <li><b>Aggregation:</b> totals and averages are pre-computed at several levels.</li>
-        <li><b>Interactive:</b> users change the view and get answers in seconds.</li>
-        <li><b>Read-mostly:</b> the cube is refreshed after each batch load.</li>
+        <li><b>Dimensions:</b> perspectives of analysis (time, product, location, customer).</li>
+        <li><b>Measures:</b> numbers analysed (sales, revenue, profit, quantity).</li>
+        <li><b>Facts:</b> measurable business events in a fact table.</li>
+        <li><b>Data cube:</b> multidimensional structure storing measures across dimensions.</li>
+        <li><b>Hierarchy:</b> levels within a dimension, e.g. Day to Month to Quarter to Year.</li>
       </ul>
-
-      <h4>4. Comparison table: OLTP vs OLAP</h4>
+      <h4>4. OLAP vs OLTP</h4>
       <table>
-        <tr><th>Basis</th><th>OLTP</th><th>OLAP</th></tr>
-        <tr><td>Purpose</td><td>Run transactions</td><td>Analyse history</td></tr>
-        <tr><td>Work</td><td>Short updates</td><td>Long, complex reads</td></tr>
-        <tr><td>Data</td><td>Current, detailed</td><td>Historical, summarised</td></tr>
+        <tr><th>Basis</th><th>OLAP</th><th>OLTP</th></tr>
+        <tr><td>Purpose</td><td>Analysis</td><td>Daily transactions</td></tr>
+        <tr><td>Data</td><td>Historical, summarised</td><td>Current, operational</td></tr>
+        <tr><td>Queries</td><td>Complex, read-intensive</td><td>Simple, frequent (insert, update, delete)</td></tr>
+        <tr><td>Users</td><td>Managers, analysts</td><td>Customers, employees</td></tr>
+        <tr><td>Example</td><td>Annual sales analysis</td><td>ATM withdrawal</td></tr>
       </table>
-
       <h4>5. Real-world example</h4>
-      <p>A sales manager asks: "Which product sold most in the south region in the last three quarters, compared with last year?" OLAP answers this from the cube without writing a new SQL join for each question.</p>
-
+      <p>An e-commerce company's manager selects year 2026 and views mobile phone sales in Bhopal, and compares monthly and product-wise revenue.</p>
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> fast analysis; flexible views; supports decisions.</li>
-        <li><b>Disadvantages:</b> cube storage cost; needs a refresh cycle; data is not live.</li>
-        <li><b>Applications:</b> sales analysis, budgeting, finance, healthcare reporting.</li>
+        <li><b>Advantages:</b> fast analytical decisions; multidimensional view; trend and historical comparison.</li>
+        <li><b>Disadvantages:</b> high cost; large storage; cube processing is expensive; needs expertise; data is stale if refreshes are delayed.</li>
+        <li><b>Applications:</b> banking, retail sales, healthcare, education, marketing analytics.</li>
       </ul>
-
       <h4>7. Conclusion</h4>
-      <p>OLAP turns the warehouse into an interactive analysis tool built on the multidimensional model.</p>
-      <div class="pq"><b>Likely questions:</b> Define OLAP and explain its basic concepts. (Dec 2025 Q2b)</div>
+      <p>OLAP turns historical warehouse data into multidimensional views for managerial decisions.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>2.2 OLAP Queries and OLAP Operations</span><span class="pri vh">Very High · PYQ Dec 2025 Q8(a)</span></summary>
+    <summary><span>2.2 OLAP Queries</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>An <b>OLAP query</b> asks for aggregated values across dimensions, for example "total sales by region and year". <b>OLAP operations</b> are the actions that change the view of the cube: roll-up, drill-down, slice, dice and pivot.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p>An <b>OLAP query</b> retrieves, summarises, filters or compares multidimensional data in a warehouse. It usually involves aggregation, grouping and filtering over large datasets.</p>
+      <h4>2. Boxed diagram: query processing</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                         OLAP OPERATIONS                                 |
-|                                                                         |
-|   ROLL-UP      : City -> State -> Country      (zoom out, summarise)    |
-|   DRILL-DOWN   : Year -> Quarter -> Month      (zoom in, detail)        |
-|   SLICE        : fix one dimension (Year = 2026)                        |
-|   DICE         : choose ranges on several dimensions                    |
-|                  (Laptop and Phone, Bhopal and Indore, Q1 and Q2)       |
-|   PIVOT        : rotate axes (product rows -> location rows)            |
+|  Analytical query -> OLAP query processor                                |
+|        (parsing, optimisation, execution)                                |
+|        -> warehouse / cube -> results (reports, summaries, charts)       |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
+      <h4>3. Types of OLAP queries, with SQL</h4>
       <ul>
-        <li><b>Roll-up:</b> climbs a concept hierarchy and aggregates. Daily sales become monthly sales.</li>
-        <li><b>Drill-down:</b> the reverse. Yearly totals split into months or days.</li>
-        <li><b>Slice:</b> one value on one dimension gives a sub-cube.</li>
-        <li><b>Dice:</b> a sub-cube using a range of values on two or more dimensions.</li>
-        <li><b>Pivot:</b> swaps dimensions on the axes to get a different report view.</li>
+        <li><b>Aggregation:</b> <code>SELECT SUM(sales_amount) FROM sales;</code></li>
+        <li><b>Grouping:</b> <code>SELECT product_id, SUM(sales_amount) FROM sales GROUP BY product_id;</code></li>
+        <li><b>Filtering:</b> <code>SELECT * FROM sales WHERE year = 2026;</code></li>
+        <li><b>Time-based:</b> monthly revenue, quarterly sales, year-on-year growth.</li>
+        <li><b>Multidimensional:</b> laptop sales in Bhopal during 2026.</li>
       </ul>
-
-      <h4>4. Comparison table: operations</h4>
+      <h4>4. Worked example</h4>
       <table>
-        <tr><th>Operation</th><th>Dimensions changed</th><th>Result</th></tr>
-        <tr><td>Roll-up</td><td>Level goes up</td><td>Less detail</td></tr>
-        <tr><td>Drill-down</td><td>Level goes down</td><td>More detail</td></tr>
-        <tr><td>Slice</td><td>One fixed</td><td>Sub-cube, one fewer dimension</td></tr>
-        <tr><td>Dice</td><td>Ranges on several</td><td>Smaller cube, same dimensions</td></tr>
-        <tr><td>Pivot</td><td>None, only the view</td><td>Rotated report</td></tr>
+        <tr><th>Product</th><th>City</th><th>Year</th><th>Sales</th></tr>
+        <tr><td>Laptop</td><td>Bhopal</td><td>2026</td><td>50,000</td></tr>
+        <tr><td>Mobile</td><td>Bhopal</td><td>2026</td><td>30,000</td></tr>
+        <tr><td>Laptop</td><td>Indore</td><td>2026</td><td>40,000</td></tr>
+        <tr><td>Mobile</td><td>Indore</td><td>2026</td><td>20,000</td></tr>
       </table>
-
-      <h4>5. Worked example</h4>
-      <p>Sales cube: Bhopal Q1 = 65, Bhopal Q2 = 85, Indore Q1 = 95, Indore Q2 = 115 (in lakhs, for Laptop plus Phone). Slice Q1 gives 160. Roll-up over cities gives Q1 + Q2 = 360. Dice to Bhopal, Q2 gives 85.</p>
-
-      <h4>6. Real-world example</h4>
-      <p>A retailer starts with yearly sales, drills down to the month with the sharpest fall, slices to one store, and pivots the report from product-wise to store-wise.</p>
-
-      <h4>7. Advantages, disadvantages and applications</h4>
+      <p><code>SELECT City, SUM(Sales) FROM Sales GROUP BY City;</code> gives Bhopal = <b>80,000</b> and Indore = <b>60,000</b>.</p>
+      <h4>5. Common SQL operations</h4>
+      <table>
+        <tr><th>Operation</th><th>Purpose</th></tr>
+        <tr><td>SUM, AVG, COUNT</td><td>Total, average, number of records</td></tr>
+        <tr><td>MAX, MIN</td><td>Extreme values</td></tr>
+        <tr><td>GROUP BY, HAVING</td><td>Group records; filter groups</td></tr>
+        <tr><td>WHERE</td><td>Filter individual records</td></tr>
+      </table>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> instant re-views; no new SQL needed for each view; intuitive for managers.</li>
-        <li><b>Disadvantages:</b> depends on pre-built hierarchies; many operations on huge cubes can be slow without indexes.</li>
-        <li><b>Applications:</b> management dashboards, financial variance analysis, sales reviews.</li>
+        <li><b>Advantages:</b> complex analysis; summaries; trend identification.</li>
+        <li><b>Disadvantages:</b> large datasets slow queries; poor design hurts performance.</li>
+        <li><b>Applications:</b> reporting, business intelligence, management dashboards.</li>
       </ul>
-
-      <h4>8. Conclusion</h4>
-      <p>Roll-up, drill-down, slice, dice and pivot let users move around the cube. Each one answers a different analytical question.</p>
-      <div class="pq"><b>Likely questions:</b> Explain OLAP queries and OLAP operations with examples. (Dec 2025 Q8a)</div>
+      <h4>7. Conclusion</h4>
+      <p>OLAP queries give analytical access to warehouse data through filtering, grouping and aggregation.</p>
     </div>
   </details>
 
   <details class="topic">
     <summary><span>2.3 Types of OLAP Servers: ROLAP, MOLAP, HOLAP</span><span class="pri vh">Very High · PYQ Dec 2025 Q2(b)</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>An <b>OLAP server</b> is the middle tier that gives multidimensional access to warehouse data. It comes in three main types: <b>ROLAP</b> (relational), <b>MOLAP</b> (multidimensional) and <b>HOLAP</b> (hybrid).</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p>An <b>OLAP server</b> is software that processes multidimensional analytical queries against warehouse or other data. The three types are <b>ROLAP</b> (relational), <b>MOLAP</b> (multidimensional) and <b>HOLAP</b> (hybrid).</p>
+      <h4>2. Boxed diagram</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                         TYPES OF OLAP SERVER                            |
-|                                                                         |
-|  ROLAP : users --> OLAP engine --> SQL on relational warehouse          |
-|          (detail data stays in relational tables)                       |
-|                                                                         |
-|  MOLAP : users --> OLAP engine --> pre-built multidimensional cube      |
-|          (data stored in cube arrays, very fast)                        |
-|                                                                         |
-|  HOLAP : users --> OLAP engine --+--> cube for summaries (fast)         |
-|                                  +--> relational tables for detail      |
+|  ROLAP : data in relational tables; OLAP server turns requests into SQL |
+|  MOLAP : data in precomputed multidimensional cubes; fast cube queries  |
+|  HOLAP : detailed data in relational DB + summaries in cubes           |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
+      <h4>3. Each type</h4>
       <ul>
-        <li><b>ROLAP:</b> maps cube queries to SQL. Scales to very large data and uses familiar RDBMS tools, but is slower for complex calculations.</li>
-        <li><b>MOLAP:</b> stores pre-aggregated cubes. Very fast queries, but cube build time and storage grow with data size.</li>
-        <li><b>HOLAP:</b> keeps summaries in a cube and detail in relational tables. A balance of speed and scale.</li>
+        <li><b>ROLAP:</b> relational tables; SQL queries; handles large volumes; uses existing RDBMS. Weakness: complex queries need many joins and can be slower.</li>
+        <li><b>MOLAP:</b> cubes; aggregates precomputed; very fast for supported operations. Weakness: cube storage cost, processing time, refresh needs.</li>
+        <li><b>HOLAP:</b> summaries in cubes, details in relations. Combines both. Weakness: complex architecture; storage synchronisation; higher cost.</li>
       </ul>
-
       <h4>4. Comparison table</h4>
       <table>
         <tr><th>Basis</th><th>ROLAP</th><th>MOLAP</th><th>HOLAP</th></tr>
-        <tr><td>Storage</td><td>Relational tables</td><td>Multidimensional arrays</td><td>Both</td></tr>
-        <tr><td>Query speed</td><td>Moderate</td><td>Fastest</td><td>Fast</td></tr>
-        <tr><td>Data volume</td><td>Very large</td><td>Limited by cube size</td><td>Large</td></tr>
-        <tr><td>Load time</td><td>Short</td><td>Long (cube build)</td><td>Medium</td></tr>
-        <tr><td>Typical use</td><td>Huge detail, ad-hoc SQL</td><td>Fixed, fast reports</td><td>Mixed workloads</td></tr>
+        <tr><td>Full form</td><td>Relational OLAP</td><td>Multidimensional OLAP</td><td>Hybrid OLAP</td></tr>
+        <tr><td>Storage</td><td>Relational tables</td><td>Multidimensional cubes</td><td>Both</td></tr>
+        <tr><td>Query speed</td><td>Depends on SQL and optimisation</td><td>Generally fast</td><td>Fast for summaries</td></tr>
+        <tr><td>Aggregation</td><td>Computed in queries</td><td>Precomputed</td><td>Both</td></tr>
+        <tr><td>Complexity</td><td>Moderate</td><td>Moderate to high</td><td>High</td></tr>
       </table>
-
       <h4>5. Real-world example</h4>
-      <p>A telecom company with billions of call records uses ROLAP for detail drill-through. Its finance team uses MOLAP cubes for fast monthly reports. HOLAP suits a bank whose summaries must be instant but whose transaction detail is huge.</p>
-
+      <p>An e-commerce company uses ROLAP for detailed transactions, MOLAP cubes for fast monthly sales analysis, and HOLAP to store detailed transactions in tables with summaries in cubes.</p>
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>ROLAP advantages:</b> scale and standard SQL. <b>Disadvantages:</b> slower complex queries.</li>
-        <li><b>MOLAP advantages:</b> speed. <b>Disadvantages:</b> cube size limits, long refresh.</li>
-        <li><b>HOLAP advantages:</b> balance. <b>Disadvantages:</b> two storage systems to manage.</li>
+        <li><b>Advantages:</b> each type suits a different balance of detail, speed and scale.</li>
+        <li><b>Disadvantages:</b> ROLAP is slower on complex queries; MOLAP has storage and refresh costs; HOLAP is complex to run.</li>
+        <li><b>Applications:</b> banking analytics, retail reporting, financial forecasting, healthcare analysis.</li>
       </ul>
-
       <h4>7. Conclusion</h4>
-      <p>ROLAP favours scale, MOLAP favours speed, and HOLAP mixes the two. The choice depends on data size and query pattern.</p>
-      <div class="pq"><b>Likely questions:</b> Define OLAP and compare the different types of OLAP servers. (Dec 2025 Q2b)</div>
+      <p>ROLAP uses relational storage, MOLAP uses cubes, and HOLAP combines both.</p>
+      <div class="pq"><b>Likely questions:</b> Define OLAP and compare the types of OLAP servers. (Dec 2025 Q2b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>2.4 Data Warehouse Hardware and Operational Design</span><span class="pri vh">Very High · PYQ Dec 2025 Q3(b)</span></summary>
+    <summary><span>2.4 OLAP Operations: Roll-up, Drill-down, Slice, Dice, Pivot</span><span class="pri vh">Very High · PYQ Dec 2025 Q8(a)</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>Hardware and operational design decide how the warehouse runs day to day: servers, storage, network, the loading window, and how users connect. Warehouses handle heavy batch loads and large reads, so the hardware must be sized for both.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p><b>OLAP operations</b> act on a data cube to summarise, detail, filter and reorient data so it can be analysed from different perspectives.</p>
+      <h4>2. Boxed diagram</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|              WAREHOUSE HARDWARE AND OPERATIONAL DESIGN                  |
-|                                                                         |
-|  Source systems --> ETL server --> Warehouse DB server                  |
-|                                        |                                |
-|                 +----------------------+---------------+               |
-|                 |                      |               |               |
-|            Storage array         OLAP / BI servers   Backup server     |
-|          (disks, RAID, SAN)     (query, cube build)  (tape / cloud)     |
-|                                        |                                |
-|                              Network (LAN / WAN, firewall)              |
-|                                        |                                |
-|                              Users (dashboards, reports)                |
+|  ROLL-UP    : up the hierarchy (City -> State -> Country)   less detail |
+|  DRILL-DOWN : down the hierarchy (Year -> Quarter -> Month)  more detail|
+|  SLICE      : one value on one dimension (year = 2026)                  |
+|  DICE       : ranges on several dimensions (2 products x 2 cities x 2 yrs)|
+|  PIVOT      : rotate the view (rows and columns swapped)                |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation: hardware components</h4>
+      <h4>3. Explanation with examples</h4>
       <ul>
-        <li><b>Processors and memory:</b> enough CPU and RAM for large joins and aggregations, often in parallel.</li>
-        <li><b>Storage:</b> disk arrays with RAID for speed and redundancy; SAN or NAS for shared access.</li>
-        <li><b>Network:</b> bandwidth for loads and user queries; firewall for security.</li>
-        <li><b>ETL and OLAP servers:</b> separate from the query server to avoid interference.</li>
-        <li><b>Backup hardware:</b> tape or cloud backup storage.</li>
+        <li><b>Roll-up:</b> city-level sales combined into state (Madhya Pradesh) totals.</li>
+        <li><b>Drill-down:</b> yearly sales of Rs 50 lakh broken into quarters and months.</li>
+        <li><b>Slice:</b> cube reduced to the single year 2026.</li>
+        <li><b>Dice:</b> laptops and mobiles, Bhopal and Indore, 2025 and 2026, as a smaller sub-cube.</li>
+        <li><b>Pivot:</b> rows change from products to cities; the data is unchanged, only the view.</li>
       </ul>
-
-      <h4>4. Operational design: key decisions</h4>
-      <ul>
-        <li><b>Load window:</b> the time each night when the warehouse is loaded and not queried.</li>
-        <li><b>Refresh policy:</b> full, incremental or near-real-time refresh.</li>
-        <li><b>Capacity planning:</b> data growth per year, peak users and query time limits.</li>
-        <li><b>Monitoring:</b> job status, storage, query times and alerts.</li>
-      </ul>
-
-      <h4>5. Comparison table: sizing factors</h4>
+      <h4>4. Comparison table</h4>
       <table>
-        <tr><th>Factor</th><th>Design question</th><th>Typical choice</th></tr>
-        <tr><td>Data growth</td><td>How much per year?</td><td>Scalable storage, partitions</td></tr>
-        <tr><td>Load time</td><td>How long is the batch?</td><td>Parallel ETL</td></tr>
-        <tr><td>Query users</td><td>How many at peak?</td><td>Separate BI servers</td></tr>
-        <tr><td>Availability</td><td>How much downtime allowed?</td><td>Redundant storage and servers</td></tr>
+        <tr><th>Operation</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td>Roll-up</td><td>Summarise</td><td>City to State</td></tr>
+        <tr><td>Drill-down</td><td>Detail</td><td>Year to Month</td></tr>
+        <tr><td>Slice</td><td>One value fixed</td><td>Sales in 2026</td></tr>
+        <tr><td>Dice</td><td>Several selections</td><td>Laptops in two cities</td></tr>
+        <tr><td>Pivot</td><td>Change orientation</td><td>Rows and columns exchanged</td></tr>
       </table>
+      <h4>5. Real-world example</h4>
+      <p>A retailer rolls up to country totals, drills down into one city, slices to 2026, dices laptop and mobile sales for two cities, and pivots the report from product-wise to city-wise.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> interactive analysis; several perspectives; simpler analysis of complex data.</li>
+        <li><b>Disadvantages:</b> users need understanding of hierarchies; large cubes can be slow to navigate.</li>
+        <li><b>Applications:</b> sales, financial reporting, inventory, customer analytics.</li>
+      </ul>
+      <h4>7. Conclusion</h4>
+      <p>The five operations let users move between summary and detail and examine the cube from every side.</p>
+    </div>
+  </details>
 
+  <details class="topic">
+    <summary><span>2.5 Introduction to Data Warehouse Hardware and Its Components</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p><b>Data warehouse hardware</b> is the physical infrastructure that stores, processes, manages and gives access to large volumes of data. Its performance, scalability, reliability and availability depend on it.</p>
+      <h4>2. Boxed diagram: hardware architecture</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Users (analysts, managers, reporting tools)                            |
+|        |                                                                |
+|  Application / processing server (OLAP, query processing, ETL)          |
+|        |                                                                |
+|  Database server (CPU, RAM, DB engine)                                  |
+|        |                                                                |
+|  Storage (SSD, HDD, SAN, NAS)   |  Network  |  Backup infrastructure     |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Components and roles</h4>
+      <table>
+        <tr><th>Component</th><th>Role</th><th>Examples</th></tr>
+        <tr><td>Servers</td><td>Run DB operations, queries, ETL, many users</td><td>Database and application servers</td></tr>
+        <tr><td>CPU</td><td>Executes queries and calculations; parallel work</td><td>Multi-core processors</td></tr>
+        <tr><td>RAM</td><td>Caches data; speeds queries; reduces disk access</td><td>Main memory</td></tr>
+        <tr><td>Storage</td><td>Holds large historical data</td><td>HDD, SSD, SAN, NAS</td></tr>
+        <tr><td>Network</td><td>Connects servers, databases and users</td><td>Routers, switches, high-speed links</td></tr>
+        <tr><td>Backup devices</td><td>Keep copies of warehouse data</td><td>Tape, backup servers, cloud storage</td></tr>
+      </table>
+      <h4>4. Hardware architectures</h4>
+      <ul>
+        <li><b>SMP (Symmetric Multiprocessing):</b> processors share common memory; suits small and medium systems.</li>
+        <li><b>MPP (Massively Parallel Processing):</b> independent nodes, each with its own CPU and memory; large queries divided among nodes.</li>
+        <li><b>Cluster:</b> interconnected servers act as one system; gives scalability and high availability.</li>
+      </ul>
+      <h4>5. SMP vs MPP</h4>
+      <table>
+        <tr><th>Basis</th><th>SMP</th><th>MPP</th></tr>
+        <tr><td>Memory</td><td>Shared</td><td>Separate per node</td></tr>
+        <tr><td>Architecture</td><td>Centralised</td><td>Multiple nodes</td></tr>
+        <tr><td>Scalability</td><td>Limited by shared resources</td><td>Add nodes to scale</td></tr>
+        <tr><td>Communication</td><td>Shared memory</td><td>Network</td></tr>
+        <tr><td>Usage</td><td>Small and medium systems</td><td>Large warehouse workloads</td></tr>
+      </table>
       <h4>6. Real-world example</h4>
-      <p>A retail chain loads sales every night from 2 a.m. to 4 a.m. Dashboards are available from 6 a.m. A separate BI server handles user queries, so the ETL server is never slowed by dashboards.</p>
-
+      <p>A large bank uses high-performance servers for queries, large storage for historical transactions, RAM for frequently accessed data, high-speed networks, and backup servers for disaster recovery.</p>
       <h4>7. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> stable performance; clear load window; room to grow; separate workloads.</li>
-        <li><b>Disadvantages:</b> high cost; capacity planning is hard to get right; many components to maintain.</li>
-        <li><b>Applications:</b> enterprise warehouses, bank reporting, retail analytics, government data platforms.</li>
+        <li><b>Advantages:</b> faster processing; large capacity; parallel queries; reliability; scalability.</li>
+        <li><b>Disadvantages:</b> high initial cost; maintenance; failures can disrupt work; power and cooling needs.</li>
+        <li><b>Applications:</b> banking, retail, telecom and any large analytics system.</li>
       </ul>
-
       <h4>8. Conclusion</h4>
-      <p>Good hardware and operational design keep the warehouse fast, available and ready for the next load.</p>
-      <div class="pq"><b>Likely questions:</b> Explain the role of hardware components in the operational design of a data warehouse. (Dec 2025 Q3b)</div>
+      <p>Hardware is the physical base of a warehouse and sets its speed, capacity and availability.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>2.5 Security, Backup and Recovery</span><span class="pri vh">Very High · PYQ Dec 2025 Q3(a)</span></summary>
+    <summary><span>2.6 Role of Hardware Components in Operational Design</span><span class="pri vh">Very High · PYQ Dec 2025 Q3(b)</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>Security protects warehouse data from unauthorised access and change. <b>Backup</b> copies data so it can be restored. <b>Recovery</b> brings the warehouse back to a consistent state after a failure.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p><b>Operational design</b> plans how hardware, software, storage, networks, security and administration work together to run a warehouse efficiently. Hardware supplies the processing power, memory, storage and communication that these operations need.</p>
+      <h4>2. Boxed diagram</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                 SECURITY, BACKUP AND RECOVERY                           |
-|                                                                         |
-|  SECURITY                                                               |
-|   Users --> authentication --> role-based access --> audit log          |
-|                                                                         |
-|  BACKUP                                                                 |
-|   Full backup (weekly) + incremental (daily) --> offsite copy           |
-|                                                                         |
-|  RECOVERY                                                               |
-|   Failure --> restore last full backup --> apply incrementals           |
-|           --> reload missed loads from source --> verify                |
+|  Business users -> Application and OLAP servers                         |
+|     CPU and RAM         -> processing                                   |
+|     Storage             -> data management                              |
+|     Network             -> communication                                |
+|     Backup servers, UPS -> protection and continuity                    |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
-      <ul>
-        <li><b>Access control:</b> roles decide who sees which tables and columns; sensitive fields are masked.</li>
-        <li><b>Encryption:</b> data at rest and in transit.</li>
-        <li><b>Audit:</b> logs record who queried or changed what.</li>
-        <li><b>Full backup:</b> the complete warehouse, done at intervals.</li>
-        <li><b>Incremental backup:</b> only changes since the last backup, saving time and space.</li>
-        <li><b>Recovery strategies:</b> restore from backup, roll forward logs, reload from source, and check counts after restore.</li>
-      </ul>
-
-      <h4>4. Comparison table: backup types</h4>
+      <h4>3. Component roles</h4>
       <table>
-        <tr><th>Type</th><th>What it copies</th><th>Restore speed</th><th>Storage use</th></tr>
-        <tr><td>Full</td><td>Everything</td><td>Fast</td><td>High</td></tr>
-        <tr><td>Incremental</td><td>Changes since last backup</td><td>Slower (needs chain)</td><td>Low</td></tr>
-        <tr><td>Differential</td><td>Changes since last full</td><td>Medium</td><td>Medium</td></tr>
+        <tr><th>Component</th><th>Role in operational design</th></tr>
+        <tr><td>CPU</td><td>Executes queries and calculations</td></tr>
+        <tr><td>RAM</td><td>Working memory; caching; concurrent users</td></tr>
+        <tr><td>Storage</td><td>Keeps historical data with enough capacity</td></tr>
+        <tr><td>Database server</td><td>Manages the warehouse database</td></tr>
+        <tr><td>Network</td><td>Links database servers, application servers and users</td></tr>
+        <tr><td>Backup server</td><td>Maintains backup copies</td></tr>
+        <tr><td>Load balancer</td><td>Distributes incoming work</td></tr>
+        <tr><td>UPS</td><td>Power during outages</td></tr>
       </table>
-
+      <h4>4. Factors considered</h4>
+      <ul>
+        <li><b>Performance:</b> fast analytical queries.</li>
+        <li><b>Scalability:</b> grows with data volume.</li>
+        <li><b>Reliability:</b> failures do not cause major loss.</li>
+        <li><b>Availability:</b> warehouse stays accessible; redundant components.</li>
+        <li><b>Security:</b> hardware protects stored data.</li>
+        <li><b>Cost:</b> investment and upkeep stay economical.</li>
+      </ul>
       <h4>5. Real-world example</h4>
-      <p>A bank's warehouse is corrupted on a Monday. The team restores Sunday's full backup, applies Monday's incremental backup, then reloads the missed Monday feed from source systems and checks the row counts.</p>
-
+      <p>An e-commerce firm processes millions of orders a month with several database servers, SSDs for frequently used data, high-speed networks and backup infrastructure for sales history.</p>
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> protects data; supports audit and compliance; reduces downtime.</li>
-        <li><b>Disadvantages:</b> backups cost storage; large restores take hours; security rules add admin work.</li>
-        <li><b>Applications:</b> banking, healthcare, government and any regulated warehouse.</li>
+        <li><b>Advantages:</b> faster queries; reliability; efficient resource use; less downtime; better data protection.</li>
+        <li><b>Disadvantages:</b> planning is costly and needs skill; over-provisioning wastes money.</li>
+        <li><b>Applications:</b> any production warehouse.</li>
       </ul>
-
       <h4>7. Conclusion</h4>
-      <p>Security stops unauthorised use, backup keeps copies, and recovery restores service. All three are needed for a dependable warehouse.</p>
-      <div class="pq"><b>Likely questions:</b> Describe backup and recovery strategies in a data warehouse environment. (Dec 2025 Q3a)</div>
+      <p>Hardware components are the base on which all warehouse operations run.</p>
+      <div class="pq"><b>Likely questions:</b> Explain the role of hardware components in operational design of a data warehouse. (Dec 2025 Q3b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.7 Operational Design of a Data Warehouse</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p><b>Operational design</b> is the planning of how the warehouse is run, monitored, maintained, secured and recovered after implementation, so it gives reliable and continuous service.</p>
+      <h4>2. Boxed diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  System administration | Data loading (ETL schedules) | Performance     |
+|  monitoring | Workload management | Security | Backup | Recovery          |
+|                  -> reliable and efficient warehouse operations         |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Major activities</h4>
+      <ul>
+        <li><b>System administration:</b> database servers, user accounts, configuration, resources.</li>
+        <li><b>Data loading:</b> schedule and monitor ETL jobs so data stays current.</li>
+        <li><b>Performance monitoring:</b> query time, CPU, memory and storage.</li>
+        <li><b>Workload management:</b> concurrent users; allocate resources to queries.</li>
+        <li><b>Security, backup and recovery:</b> covered in 2.8 to 2.10.</li>
+      </ul>
+      <h4>4. Real-world example</h4>
+      <p>A bank's reporting warehouse runs scheduled ETL jobs, controlled user access, performance monitoring, regular backups and tested recovery procedures.</p>
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> efficient operations; less downtime; data availability; continuous monitoring.</li>
+        <li><b>Disadvantages:</b> administration effort and cost.</li>
+        <li><b>Applications:</b> banking, retail, healthcare and government warehouses.</li>
+      </ul>
+      <h4>6. Conclusion</h4>
+      <p>Operational design keeps an implemented warehouse secure, available and efficient.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.8 Data Warehouse Security</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p><b>Data warehouse security</b> is the set of policies, technologies and procedures that protect warehouse data from unauthorised access, change, disclosure and destruction.</p>
+      <h4>2. CIA objectives</h4>
+      <ul>
+        <li><b>Confidentiality:</b> only authorised users see sensitive data.</li>
+        <li><b>Integrity:</b> data stays accurate and protected from unauthorised change.</li>
+        <li><b>Availability:</b> authorised users can reach data when needed.</li>
+      </ul>
+      <h4>3. Boxed diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Users -> Authentication (who are you?) -> Authorisation (what may you do?)|
+|        -> Secure warehouse: encryption, RBAC, masking, auditing, firewall|
+|        -> Confidentiality | Integrity | Availability                     |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>4. Techniques</h4>
+      <table>
+        <tr><th>Technique</th><th>What it does</th><th>Example</th></tr>
+        <tr><td>Authentication</td><td>Verifies identity</td><td>Password, multi-factor, certificate</td></tr>
+        <tr><td>Authorisation</td><td>Defines permitted actions</td><td>Finance staff read reports, cannot change settings</td></tr>
+        <tr><td>RBAC</td><td>Permissions by role</td><td>Administrator, manager, analyst, viewer</td></tr>
+        <tr><td>Encryption</td><td>Makes data unreadable without key</td><td>Encryption at rest and in transit</td></tr>
+        <tr><td>Auditing</td><td>Records activity; finds suspicious access</td><td>Audit logs</td></tr>
+        <tr><td>Data masking</td><td>Hides sensitive values</td><td>Card number shown as XXXX-1234</td></tr>
+        <tr><td>Network security</td><td>Protects infrastructure</td><td>Firewalls, secure links</td></tr>
+      </table>
+      <h4>5. Real-world example</h4>
+      <p>A bank's managers see financial summaries, analysts see permitted datasets, administrators manage configuration, customer data is encrypted, and all access is logged.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> protects confidential data; prevents misuse; keeps integrity; supports compliance.</li>
+        <li><b>Disadvantages:</b> adds cost; complex policy administration; encryption overhead; strict controls reduce usability.</li>
+        <li><b>Applications:</b> banking, healthcare, government and any warehouse holding personal data.</li>
+      </ul>
+      <h4>7. Conclusion</h4>
+      <p>Authentication, authorisation, encryption, access control and monitoring together protect warehouse data.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.9 Backup Strategies in Data Warehouse</span><span class="pri vh">Very High · PYQ Dec 2025 Q3(a)</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>A <b>backup</b> copies important data so it can be restored after accidental deletion, hardware failure, software error, cyberattack or disaster.</p>
+      <h4>2. Boxed diagram: backup types</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Sunday:    FULL          (all data)                                    |
+|  Monday:    INCREMENTAL   (changes since Sunday)                        |
+|             DIFFERENTIAL  (changes since Sunday, same here)             |
+|  Tuesday:   INCREMENTAL   (changes since Monday)                        |
+|             DIFFERENTIAL  (changes since Sunday, grows)                 |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Types</h4>
+      <ul>
+        <li><b>Full:</b> complete copy. Simple to restore; high time, storage and bandwidth.</li>
+        <li><b>Incremental:</b> changes since the last backup of any kind. Low storage, fast backup; restore needs the full backup and every incremental in order.</li>
+        <li><b>Differential:</b> changes since the last full backup. Restore needs the full backup plus the latest differential; storage grows daily.</li>
+      </ul>
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Full</th><th>Incremental</th><th>Differential</th></tr>
+        <tr><td>Data copied</td><td>All</td><td>Changes since last backup</td><td>Changes since last full</td></tr>
+        <tr><td>Backup time</td><td>High</td><td>Low</td><td>Medium</td></tr>
+        <tr><td>Storage</td><td>High</td><td>Low</td><td>Medium to high</td></tr>
+        <tr><td>Restore</td><td>Simple</td><td>Complex</td><td>Moderate</td></tr>
+        <tr><td>Depends on</td><td>Itself</td><td>Full plus all incrementals</td><td>Full plus latest differential</td></tr>
+      </table>
+      <h4>5. Other methods</h4>
+      <ul>
+        <li><b>Hot backup:</b> taken while the database stays online.</li>
+        <li><b>Cold backup:</b> taken when the database is offline.</li>
+        <li><b>Remote and cloud backup:</b> copies stored at a separate site or in the cloud.</li>
+        <li><b>Transaction log backup:</b> log records allow changes to be replayed, depending on the recovery model.</li>
+      </ul>
+      <h4>6. Best practices</h4>
+      <ul>
+        <li>Schedule backups; keep several copies; encrypt them; verify integrity; test restores; set retention; monitor failures.</li>
+        <li><b>3-2-1 rule:</b> 3 copies, on 2 types of storage, with 1 off-site.</li>
+      </ul>
+      <h4>7. Real-world example</h4>
+      <p>A bank takes weekly full backups and daily incremental backups, stores encrypted copies remotely, and restores from them if primary storage fails.</p>
+      <h4>8. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> prevents data loss; supports disaster recovery; keeps business running.</li>
+        <li><b>Disadvantages:</b> extra storage; resource use during backup; restore takes time.</li>
+        <li><b>Applications:</b> every production warehouse.</li>
+      </ul>
+      <div class="pq"><b>Likely questions:</b> Explain backup strategies for a data warehouse. (Dec 2025 Q3a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.10 Recovery Strategies in Data Warehouse (RPO and RTO)</span><span class="pri vh">Very High · PYQ Dec 2025 Q3(a)</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p><b>Recovery</b> restores the database, data and services to a consistent, working state after a failure, so downtime and permanent loss stay low.</p>
+      <h4>2. Causes of failure</h4>
+      <p>Hardware failure, software bugs, human error, power failure, network failure, cyberattacks, natural disasters.</p>
+      <h4>3. Boxed diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Failure -> detect -> assess -> choose method                           |
+|     (backup restore | log redo/undo | PITR | replica | failover | DR)     |
+|  -> restore and validate data -> resume normal operations               |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>4. Strategies</h4>
+      <ul>
+        <li><b>Backup-based:</b> restore the latest valid full backup, apply incrementals or differentials, recover logs, validate.</li>
+        <li><b>Transaction log recovery:</b> <i>redo</i> reapplies committed transactions; <i>undo</i> reverses uncommitted ones.</li>
+        <li><b>Point-in-time recovery (PITR):</b> restore to a moment before the problem. Example: restore to 2:55 PM after an accidental deletion at 3 PM.</li>
+        <li><b>Replication:</b> copies on several systems; a replica takes over if the primary fails.</li>
+        <li><b>Failover:</b> switch from a failed primary to a standby, automatically or manually.</li>
+        <li><b>Disaster recovery:</b> a separate site restores services after fire, flood or major infrastructure loss.</li>
+      </ul>
+      <h4>5. RPO and RTO</h4>
+      <table>
+        <tr><th>RPO (Recovery Point Objective)</th><th>RTO (Recovery Time Objective)</th></tr>
+        <tr><td>Maximum acceptable data loss, in time (e.g. 15 minutes)</td><td>Maximum acceptable time to restore service (e.g. 2 hours)</td></tr>
+        <tr><td>Question: how much data can we lose?</td><td>Question: how long can we be down?</td></tr>
+      </table>
+      <h4>6. Backup vs recovery</h4>
+      <table>
+        <tr><th>Basis</th><th>Backup</th><th>Recovery</th></tr>
+        <tr><td>Meaning</td><td>Creating copies</td><td>Restoring data and services</td></tr>
+        <tr><td>When</td><td>Before failure, periodically</td><td>After failure or loss</td></tr>
+        <tr><td>Result</td><td>Backup copy</td><td>Operational system</td></tr>
+      </table>
+      <h4>7. Real-world example</h4>
+      <p>After a hardware failure, a bank activates standby infrastructure, restores the latest valid backup, applies transaction logs, checks consistency and restores access. Data loss and downtime both stay small.</p>
+      <h4>8. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> prevents permanent loss; reduces downtime; keeps continuity; supports disaster management.</li>
+        <li><b>Disadvantages:</b> expensive; slow restores possible; needs regular tests; replication is complex; damaged backups or logs make recovery incomplete.</li>
+        <li><b>Applications:</b> banking, telecom, healthcare and government warehouses.</li>
+      </ul>
+      <h4>9. Conclusion</h4>
+      <p>Backup and recovery together protect warehouse data and restore service after failures; RPO and RTO set the targets.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Unit II quick revision</span><span class="pri vh">Revise before exam</span></summary>
+    <div class="ans">
+      <table>
+        <tr><th>No.</th><th>Topic</th><th>Key terms</th></tr>
+        <tr><td>2.1</td><td>OLAP basics</td><td>Dimensions, measures, facts, cubes, hierarchies</td></tr>
+        <tr><td>2.2</td><td>OLAP queries</td><td>SUM, GROUP BY, WHERE, time-based</td></tr>
+        <tr><td>2.3</td><td>OLAP servers</td><td>ROLAP, MOLAP, HOLAP</td></tr>
+        <tr><td>2.4</td><td>OLAP operations</td><td>Roll-up, drill-down, slice, dice, pivot</td></tr>
+        <tr><td>2.5</td><td>Warehouse hardware</td><td>CPU, RAM, storage, SMP, MPP, cluster</td></tr>
+        <tr><td>2.6</td><td>Hardware in operational design</td><td>Performance, scalability, availability</td></tr>
+        <tr><td>2.7</td><td>Operational design</td><td>Administration, ETL scheduling, monitoring</td></tr>
+        <tr><td>2.8</td><td>Security</td><td>CIA, authentication, RBAC, encryption</td></tr>
+        <tr><td>2.9</td><td>Backup</td><td>Full, incremental, differential, 3-2-1</td></tr>
+        <tr><td>2.10</td><td>Recovery</td><td>Redo, undo, PITR, failover, RPO, RTO</td></tr>
+      </table>
+      <div class="pq"><b>Priority:</b> OLAP server types (Q2b), OLAP operations (Q8a), hardware in operational design (Q3b), backup and recovery with RPO/RTO (Q3a).</div>
     </div>
   </details>
 </section>
