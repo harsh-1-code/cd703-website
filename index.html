@@ -1968,404 +1968,748 @@
 
 <!-- ================= UNIT 4 ================= -->
 <section id="u4">
-  <h2>Unit IV · Supervised learning (classification)</h2>
-  <p class="small">Supervised learning uses labelled data to learn a rule that predicts the class of new data.</p>
+  <h2>Unit IV · Supervised Learning: Classification</h2>
+  <p class="small">All 8 syllabus topics, RGPV 7-mark format. Source: your Unit 4 notes (paste). Numericals (KNN, entropy and information gain, Naive Bayes) were rechecked.</p>
 
   <details class="topic" open>
-    <summary><span>4.1 Supervised vs unsupervised learning</span><span class="pri vh">Very High</span></summary>
+    <summary><span>4.1 Introduction to Supervised Learning</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Supervised learning</b> learns from data with known labels (input and correct output). <b>Unsupervised learning</b> finds structure in data without labels.</p>
-
-      <h4>2. Comparison table</h4>
-      <table>
-        <tr><th>Basis</th><th>Supervised</th><th>Unsupervised</th></tr>
-        <tr><td>Data</td><td>Labelled</td><td>Unlabelled</td></tr>
-        <tr><td>Goal</td><td>Predict a label or value</td><td>Discover groups or rules</td></tr>
-        <tr><td>Tasks</td><td>Classification, regression</td><td>Clustering, association</td></tr>
-        <tr><td>Evaluation</td><td>Accuracy on known labels</td><td>Cluster quality, rule support</td></tr>
-        <tr><td>Example</td><td>Email labelled spam or not</td><td>Grouping customers by buying habits</td></tr>
-      </table>
-
-      <h4>3. Real-world example</h4>
-      <p>A bank trains a supervised model on past loans labelled "repaid" or "defaulted" to score new applicants. An unsupervised method groups customers by spending pattern without any labels.</p>
-
-      <h4>4. Advantages, disadvantages and applications</h4>
+      <h4>1. Definition</h4>
+      <p>Supervised learning trains a model on labelled data (inputs with correct outputs), so it can predict outputs for unseen data. Example: emails labelled Spam or Not Spam.</p>
+      <h4>2. Boxed diagram: working</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Labelled training data -> Preprocessing -> Learning algorithm          |
+|                                  |                                      |
+|                                  v                                      |
+|  New data -> Trained model -> Predicted output (class or number)        |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Types</h4>
       <ul>
-        <li><b>Supervised:</b> accurate when labels exist; labelling is costly.</li>
-        <li><b>Unsupervised:</b> needs no labels; results are harder to judge.</li>
+        <li><b>Classification:</b> discrete output (spam, pass/fail, fraud). Algorithms: decision tree, naive Bayes, k-NN, SVM, neural networks.</li>
+        <li><b>Regression:</b> continuous output (house price, sales). Algorithms: linear, polynomial, decision-tree regression.</li>
       </ul>
-
-      <div class="pq"><b>Likely questions:</b> Discuss the key differences between supervised and unsupervised learning with examples. (Dec 2025 Q5a)</div>
+      <h4>4. Training, validation and testing</h4>
+      <table>
+        <tr><th>Set</th><th>Use</th><th>Example (1,000 records)</th></tr>
+        <tr><td>Training</td><td>Learn the model</td><td>700 (70%)</td></tr>
+        <tr><td>Validation</td><td>Tune and select</td><td>150 (15%)</td></tr>
+        <tr><td>Testing</td><td>Final evaluation</td><td>150 (15%)</td></tr>
+      </table>
+      <h4>5. Classification vs regression</h4>
+      <table>
+        <tr><th>Basis</th><th>Classification</th><th>Regression</th></tr>
+        <tr><td>Output</td><td>Category</td><td>Number</td></tr>
+        <tr><td>Metrics</td><td>Accuracy, precision, recall</td><td>MAE, MSE, RMSE</td></tr>
+      </table>
+      <h4>6. Real-world example and applications</h4>
+      <p>Spam detection, medical diagnosis, credit risk, fraud detection, customer churn.</p>
+      <h4>7. Advantages, disadvantages</h4>
+      <ul>
+        <li><b>Advantages:</b> predictions with known labels; measurable accuracy.</li>
+        <li><b>Disadvantages:</b> needs labelled data (costly); can overfit; biased data gives biased predictions.</li>
+      </ul>
+      <h4>8. Conclusion</h4>
+      <p>Supervised learning learns input-to-output relationships from labelled examples.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>4.2 Classification: statistical-based and distance-based algorithms (k-NN)</span><span class="pri vh">Very High</span></summary>
+    <summary><span>4.2 Classification: Basic Concepts</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Classification</b> assigns a new object to one of several known classes, learned from labelled training data. <b>Statistical-based</b> classifiers use probability and statistics; <b>distance-based</b> classifiers use similarity between objects.</p>
-
-      <h4>2. Labelled diagram: k-NN</h4>
+      <h4>1. Definition</h4>
+      <p>Classification assigns a record to one of several predefined classes, using a model learned from labelled training data. Example: loan applicants labelled Low Risk or High Risk.</p>
+      <h4>2. Boxed diagram: process</h4>
 <pre>
-  Training points: o = class A,  x = class B      ? = new point
-
-        x   x
-      x     x    o
-        ?        o   o
-      o     o      o
-     o   o         o
-
-  k = 3: look at 3 nearest points to ?
-  two are "o" and one is "x"  ->  ? is class A (majority vote)
++-------------------------------------------------------------------------+
+|  Labelled training data -> Learning algorithm -> Classification model   |
+|  Unseen test data -> model -> predicted class label                     |
++-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. k-Nearest Neighbours (k-NN) algorithm</h4>
+      <h4>3. Types</h4>
+      <table>
+        <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>Binary</td><td>Two classes</td><td>Fraud / genuine</td></tr>
+        <tr><td>Multiclass</td><td>More than two, one per record</td><td>Low / medium / high risk</td></tr>
+        <tr><td>Multilabel</td><td>Several labels per record</td><td>Image: person + car + road</td></tr>
+      </table>
+      <h4>4. Confusion matrix and metrics</h4>
+<pre>
++-------------------------------------------------------------------------+
+|                    Predicted +        Predicted -                       |
+|  Actual +          TP                 FN                                |
+|  Actual -          FP                 TN                                |
+|                                                                         |
+|  Accuracy = (TP+TN)/(TP+TN+FP+FN)    Precision = TP/(TP+FP)             |
+|  Recall = TP/(TP+FN)                 F1 = 2PR/(P+R)                     |
++-------------------------------------------------------------------------+
+</pre>
+      <p><b>Worked example:</b> TP = 40, TN = 50, FP = 5, FN = 5. Accuracy = 90/100 = 90%. Precision = 40/45 = 88.89%. Recall = 40/45 = 88.89%. F1 = 88.89%.</p>
+      <h4>5. Real-world example</h4>
+      <p>A spam filter's confusion matrix shows how many real spam mails it caught (TP) and how many good mails it wrongly blocked (FP).</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li>Store all training examples (no real training step: "lazy learner").</li>
-        <li>For a new point, compute its distance to every training point (Euclidean, see 3.2).</li>
-        <li>Pick the k closest points; assign the majority class.</li>
-        <li><b>Choice of k:</b> small k is sensitive to noise; large k blurs class borders. Use odd k for two classes.</li>
+        <li><b>Advantages:</b> automated categorisation; supports decisions.</li>
+        <li><b>Disadvantages:</b> accuracy alone can mislead with imbalanced classes.</li>
+        <li><b>Applications:</b> spam, disease, loan approval, fraud, sentiment analysis, image recognition.</li>
       </ul>
+      <h4>7. Conclusion</h4>
+      <p>Classification predicts predefined labels, and its quality is judged with the confusion matrix.</p>
+    </div>
+  </details>
 
-      <h4>4. Statistical-based classifiers</h4>
-      <ul>
-        <li>Use class probabilities and distributions of attributes, e.g. the Bayesian approach (see 4.5).</li>
-        <li>Work well when the attribute distributions are known or can be estimated.</li>
-      </ul>
-
+  <details class="topic">
+    <summary><span>4.3 Statistical-Based Classification</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Statistical classifiers use probability and statistical models of how attributes relate to class labels. Main methods: <b>LDA</b>, <b>Logistic regression</b> and <b>QDA</b>.</p>
+      <h4>2. Boxed diagram: logistic regression (sigmoid)</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  z = b0 + b1 x1 + ... + bn xn                                           |
+|  P(Y=1 | X) = 1 / (1 + e^(-z))      output always between 0 and 1       |
+|  Threshold 0.5: probability above 0.5 -> class 1                        |
++-------------------------------------------------------------------------+
+</pre>
+      <p><b>Example:</b> P(Spam) = 0.85 > 0.5, so the email is Spam.</p>
+      <h4>3. Linear discriminant analysis (LDA)</h4>
+      <p>Finds a projection w that maximises between-class scatter over within-class scatter: J(w) = (w^T S_B w) / (w^T S_W w). It gives a linear boundary. Assumes roughly normal features with equal class covariance.</p>
+      <h4>4. Quadratic discriminant analysis (QDA)</h4>
+      <p>Like LDA but each class has its own covariance matrix, so the boundary can be quadratic.</p>
       <h4>5. Comparison table</h4>
       <table>
-        <tr><th>Basis</th><th>Statistical-based</th><th>Distance-based (k-NN)</th></tr>
-        <tr><td>Basis</td><td>Probability and distributions</td><td>Distance between points</td></tr>
-        <tr><td>Training</td><td>Estimates parameters</td><td>Stores data (lazy)</td></tr>
-        <tr><td>Speed at prediction</td><td>Fast</td><td>Slow for big data</td></tr>
-        <tr><td>Needs scaling</td><td>Less</td><td>Yes</td></tr>
+        <tr><th>Basis</th><th>LDA</th><th>QDA</th><th>Logistic regression</th></tr>
+        <tr><td>Boundary</td><td>Linear</td><td>Quadratic</td><td>Linear in log-odds</td></tr>
+        <tr><td>Covariance</td><td>Shared</td><td>Per class</td><td>Not modelled</td></tr>
+        <tr><td>Output</td><td>Class</td><td>Class</td><td>Probability</td></tr>
       </table>
-
       <h4>6. Real-world example</h4>
-      <p>A library recommends a book by finding the 5 users with the most similar reading history and taking the majority of their favourite genre.</p>
-
+      <p>A college classifies students as Pass or Fail from attendance and internal marks with LDA or logistic regression.</p>
       <h4>7. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages (k-NN):</b> simple, no training, works for many-class problems.</li>
-        <li><b>Disadvantages:</b> slow for large data, sensitive to irrelevant attributes and scale, needs memory.</li>
-        <li><b>Applications:</b> recommendations, pattern recognition, medical diagnosis support.</li>
+        <li><b>Advantages:</b> efficient; interpretable; logistic regression gives probabilities.</li>
+        <li><b>Disadvantages:</b> assumes linear or normal structure; weak on complex boundaries.</li>
+        <li><b>Applications:</b> medical diagnosis, credit risk, churn, student performance.</li>
       </ul>
-
-      <div class="pq"><b>Likely questions:</b> Describe the k-Nearest Neighbors (k-NN) algorithm and its role in classification. (Dec 2025 Q5b)</div>
+      <h4>8. Conclusion</h4>
+      <p>Statistical classifiers separate classes with probability and linear or quadratic boundaries.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>4.3 Decision tree-based and neural network-based algorithms</span><span class="pri vh">Very High</span></summary>
+    <summary><span>4.4 Distance-Based Classification: k-NN</span><span class="pri vh">Very High · PYQ Dec 2025 Q5(b)</span></summary>
     <div class="ans">
-      <h4>A. Decision tree-based algorithms</h4>
-      <p>A decision tree splits data by attribute tests; internal nodes test attributes, branches are outcomes and leaves are classes. Splits are chosen by <b>information gain</b> (ID3, C4.5) or the <b>Gini index</b> (CART).</p>
+      <h4>1. Definition</h4>
+      <p><b>k-Nearest Neighbours</b> classifies a new record by majority vote of its k closest training records (by distance). It is a lazy learner: it stores the data and computes at prediction time.</p>
+      <h4>2. Boxed diagram: working</h4>
 <pre>
-  [Age < 30 ?]
-    yes -> [Income high?]
-              yes -> CLASS: buys
-              no  -> CLASS: does not buy
-    no  -> CLASS: buys
++-------------------------------------------------------------------------+
+|  Choose k -> compute distance to every training record (Euclidean)      |
+|          -> pick k nearest -> majority vote -> predicted class          |
++-------------------------------------------------------------------------+
 </pre>
-      <p><b>Example:</b> a loan tree tests income, then credit history, then employment, and gives "approve" or "reject".</p>
-      <ul>
-        <li><b>Advantages:</b> easy to read, needs little preparation, handles mixed data.</li>
-        <li><b>Disadvantages:</b> over-fitting (prune the tree), unstable with small changes in data.</li>
-      </ul>
-
-      <h4>B. Neural network-based algorithms</h4>
-      <p>A neural network has layers of connected units (neurons). Each connection has a weight; the network adjusts weights by <b>backpropagation</b> to reduce prediction error.</p>
-<pre>
-  INPUT layer     HIDDEN layer     OUTPUT layer
-   x1 ----+-----> h1 ----+
-   x2 ----+-----> h2 ----+-----> class
-   x3 ----+-----> h3 ----+
-  weights on every link, adjusted by backpropagation
-</pre>
-      <ul>
-        <li><b>Perceptron:</b> one neuron, linear separation.</li>
-        <li><b>Multilayer perceptron:</b> hidden layers learn non-linear patterns.</li>
-        <li><b>Advantages:</b> very accurate on complex data (images, speech).</li>
-        <li><b>Disadvantages:</b> needs much data and computation; hard to interpret.</li>
-      </ul>
-
-      <h4>C. Comparison</h4>
+      <h4>3. Worked example (k = 3)</h4>
       <table>
-        <tr><th>Basis</th><th>Decision tree</th><th>Neural network</th></tr>
-        <tr><td>Interpretability</td><td>High</td><td>Low</td></tr>
-        <tr><td>Data needed</td><td>Moderate</td><td>Large</td></tr>
-        <tr><td>Non-linear patterns</td><td>Through many splits</td><td>Naturally</td></tr>
+        <tr><th>Student</th><th>Attendance</th><th>Marks</th><th>Class</th><th>Distance to (82, 82)</th></tr>
+        <tr><td>A</td><td>80</td><td>80</td><td>Pass</td><td>2.83</td></tr>
+        <tr><td>B</td><td>85</td><td>90</td><td>Pass</td><td>8.54</td></tr>
+        <tr><td>C</td><td>60</td><td>50</td><td>Fail</td><td>38.83</td></tr>
+        <tr><td>D</td><td>70</td><td>60</td><td>Fail</td><td>25.06</td></tr>
+        <tr><td>E</td><td>90</td><td>85</td><td>Pass</td><td>8.54</td></tr>
       </table>
-
-      <div class="pq"><b>Likely questions:</b> Short note: Neural network-based algorithms. (Dec 2025 Q8d) Explain decision tree classification with an example.</div>
+      <p>Three nearest: A, B, E (all Pass). Prediction: <b>PASS</b>.</p>
+      <h4>4. Choosing k</h4>
+      <ul>
+        <li>Small k: sensitive to noise.</li>
+        <li>Large k: smooths away local detail.</li>
+        <li>Odd k avoids ties in two-class problems. Use cross-validation to choose.</li>
+      </ul>
+      <h4>5. Real-world example</h4>
+      <p>A recommendation system suggests what the most similar customers bought.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> simple; no training phase; handles non-linear boundaries.</li>
+        <li><b>Disadvantages:</b> slow prediction on large data; needs feature scaling; weak in high dimensions.</li>
+        <li><b>Applications:</b> recommendation, pattern recognition, medical diagnosis, handwriting recognition.</li>
+      </ul>
+      <h4>7. Conclusion</h4>
+      <p>k-NN predicts by looking at the neighbours, so the distance measure and scaling matter a lot.</p>
+      <div class="pq"><b>Likely questions:</b> Describe the k-Nearest Neighbours algorithm and its role in classification. (Dec 2025 Q5b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>4.4 Rule-based classifiers</span><span class="pri vh">Very High</span></summary>
+    <summary><span>4.5 Decision Tree-Based Classification</span><span class="pri vh">Very High · Numerical</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>A <b>rule-based classifier</b> uses <b>IF-THEN</b> rules. The IF part tests attribute values; the THEN part gives the class.</p>
-
-      <h4>2. How rules are derived from data</h4>
-      <ul>
-        <li><b>Sequential covering:</b> learn one rule that covers many examples of one class, remove the covered examples, and repeat (RIPPER, CN2 use this idea).</li>
-        <li><b>From a decision tree:</b> each root-to-leaf path becomes one rule.</li>
-        <li><b>Quality of a rule:</b> <i>coverage</i> (how many examples it applies to) and <i>accuracy</i> (how many of those it gets right).</li>
-      </ul>
-
+      <h4>1. Definition</h4>
+      <p>A decision tree splits the data by attribute tests until each leaf holds one class. The splits are chosen by Information Gain (ID3), Gain Ratio (C4.5) or Gini Index (CART).</p>
+      <h4>2. Boxed diagram: tree structure</h4>
 <pre>
-  R1: IF Age < 25 AND Income = low  THEN class = reject      (coverage 30, accuracy 90%)
-  R2: IF Income = high              THEN class = approve     (coverage 50, accuracy 95%)
-  DEFAULT: class = approve
++-------------------------------------------------------------------------+
+|                    [ Attendance >= 75%? ]   <- root node               |
+|                     /                \                                  |
+|                  Yes                  No                                |
+|                  /                      \                               |
+|          [ Marks >= 40? ]             FAIL   <- leaf                    |
+|            /         \                                                  |
+|          Yes          No                                                |
+|          PASS         FAIL    <- leaves                                 |
++-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Real-world example</h4>
-      <p>A hospital derives rules such as "IF fever > 38 AND cough = yes THEN suspect infection" from past patient records, then checks new patients against them.</p>
-
-      <h4>4. Advantages, disadvantages and applications</h4>
+      <h4>3. Formulas</h4>
       <ul>
-        <li><b>Advantages:</b> very readable, easy to check and explain.</li>
-        <li><b>Disadvantages:</b> rules may conflict or overlap; may miss complex patterns.</li>
-        <li><b>Applications:</b> medical decision support, credit scoring, fraud rules.</li>
+        <li>Entropy(S) = - sum p_i log2 p_i</li>
+        <li>Gain(S, A) = Entropy(S) - sum (|S_v| / |S|) Entropy(S_v)</li>
+        <li>GainRatio(A) = Gain(S, A) / SplitInformation(A)</li>
+        <li>Gini(S) = 1 - sum p_i^2</li>
       </ul>
-
-      <div class="pq"><b>Likely questions:</b> What are rule-based classifiers? Explain how they derive classification rules from data. (Dec 2025 Q6a)</div>
+      <h4>4. Worked numerical</h4>
+      <p>10 students: 6 Pass, 4 Fail. Entropy(S) = -(0.6 log2 0.6) - (0.4 log2 0.4) = <b>0.971</b>.</p>
+      <p>An attribute splits them into subset A (4 Pass, 0 Fail, entropy 0) and subset B (2 Pass, 4 Fail, entropy 0.918). Weighted entropy = (4/10)(0) + (6/10)(0.918) = <b>0.551</b>.</p>
+      <p>Information gain = 0.971 - 0.551 = <b>0.420</b>.</p>
+      <h4>5. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>ID3</th><th>C4.5</th><th>CART</th></tr>
+        <tr><td>Split measure</td><td>Information gain</td><td>Gain ratio</td><td>Gini index</td></tr>
+        <tr><td>Tree</td><td>Multiway</td><td>Multiway</td><td>Binary</td></tr>
+        <tr><td>Continuous data</td><td>Limited</td><td>Supported</td><td>Supported</td></tr>
+        <tr><td>Task</td><td>Classification</td><td>Classification</td><td>Classification and regression</td></tr>
+      </table>
+      <h4>6. Real-world example</h4>
+      <p>A bank approves or rejects loans by testing income, credit score and existing debt in turn.</p>
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> easy to read; handles numeric and categorical data; gives rules.</li>
+        <li><b>Disadvantages:</b> overfits; small data changes can change the tree; greedy splitting.</li>
+        <li><b>Applications:</b> loan approval, medical diagnosis, fraud, credit risk.</li>
+      </ul>
+      <h4>8. Conclusion</h4>
+      <p>Decision trees classify by a sequence of tests; information gain or Gini chooses the best test at each step.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>4.5 Probabilistic classifiers</span><span class="pri vh">Very High</span></summary>
+    <summary><span>4.6 Neural Network-Based Classification</span><span class="pri vh">Very High · PYQ Dec 2025 Q8(d)</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>A <b>probabilistic classifier</b> computes the probability that an object belongs to each class and picks the most probable one. The core rule is <b>Bayes' theorem</b>:</p>
+      <h4>1. Definition</h4>
+      <p>An artificial neural network is made of interconnected neurons that learn weights and biases from training data. It is inspired by the brain, and classifies by passing inputs through layers.</p>
+      <h4>2. Boxed diagram: architecture</h4>
 <pre>
-  P(C | X) = P(X | C) x P(C) / P(X)
-
-  C = class, X = observed attributes
-  P(C|X) = posterior (probability of class given data)
-  Naive Bayes assumes attributes are independent given the class
++-------------------------------------------------------------------------+
+|   Input layer          Hidden layer          Output layer               |
+|   (age, salary,   -->  (weights, bias,  -->  (Pass / Fail,             |
+|    attendance)          activation)           probabilities)            |
+|                                                                         |
+|   Training: forward pass -> error -> backpropagation -> update weights  |
++-------------------------------------------------------------------------+
 </pre>
-
-      <h4>2. Example</h4>
-      <p>Spam filter: the word "free" appears in 80% of spam and 10% of normal mail, and 40% of all mail is spam. For a mail containing "free", the spam probability is high, so it is classed as spam.</p>
-
-      <h4>3. Why useful in uncertain environments</h4>
+      <h4>3. Neuron and activations</h4>
       <ul>
-        <li>Gives a probability, not only a label, so confidence is known.</li>
-        <li>Combines prior knowledge (base rates) with new evidence.</li>
-        <li>Handles missing or noisy attributes gracefully.</li>
-        <li>Updates easily as new data arrives.</li>
+        <li>z = sum w_i x_i + b; output y = f(z)</li>
+        <li><b>Sigmoid:</b> 1 / (1 + e^(-x)), range 0 to 1</li>
+        <li><b>ReLU:</b> max(0, x)</li>
+        <li><b>Tanh:</b> range -1 to +1</li>
+        <li><b>Softmax:</b> normalised class probabilities for multiclass output</li>
       </ul>
-
-      <h4>4. Advantages, disadvantages and applications</h4>
+      <h4>4. Perceptron, MLP and backpropagation</h4>
       <ul>
-        <li><b>Advantages:</b> fast, simple, good with small data, explains uncertainty.</li>
-        <li><b>Disadvantages:</b> independence assumption is often false; needs enough data per class.</li>
-        <li><b>Applications:</b> spam filtering, medical diagnosis, text classification, risk assessment.</li>
+        <li><b>Perceptron:</b> single layer; output 1 if w.x + b >= 0, else 0; separates linearly separable data.</li>
+        <li><b>MLP:</b> one or more hidden layers; learns non-linear boundaries.</li>
+        <li><b>Backpropagation:</b> forward pass, compute loss, propagate gradients backward, update w_new = w_old - eta dL/dw.</li>
       </ul>
+      <h4>5. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Perceptron</th><th>MLP</th></tr>
+        <tr><td>Layers</td><td>Single</td><td>Multiple</td></tr>
+        <tr><td>Boundary</td><td>Linear</td><td>Non-linear</td></tr>
+        <tr><td>Learning</td><td>Perceptron rule</td><td>Backpropagation</td></tr>
+      </table>
+      <h4>6. Real-world example</h4>
+      <p>Handwritten digit or face recognition: pixel values go in, a class label comes out.</p>
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> learns complex patterns; works on images, speech and text.</li>
+        <li><b>Disadvantages:</b> needs much data; hard to interpret; can overfit.</li>
+        <li><b>Applications:</b> face and handwriting recognition, speech, medical images, fraud.</li>
+      </ul>
+      <h4>8. Conclusion</h4>
+      <p>Neural networks learn weights through backpropagation to map inputs to classes.</p>
+    </div>
+  </details>
 
-      <div class="pq"><b>Likely questions:</b> Define probabilistic classifiers and explain how they differ. Why are they useful in uncertain environments? (Dec 2025 Q6b)</div>
+  <details class="topic">
+    <summary><span>4.7 Rule-Based Classification</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Rule-based classification uses IF-THEN rules: IF condition THEN class.</p>
+      <h4>2. Boxed diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Rule base: R1 IF marks >= 40 THEN PASS | R2 IF marks < 40 THEN FAIL    |
+|  Input record -> rule matching -> conflict resolution -> class          |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Rule generation</h4>
+      <ul>
+        <li><b>Direct:</b> rules come straight from data (sequential covering).</li>
+        <li><b>Indirect:</b> build a tree, then turn each root-to-leaf path into a rule.</li>
+      </ul>
+      <h4>4. Measures and worked example</h4>
+      <p>Rule: IF attendance >= 75% AND marks >= 40 THEN PASS. It covers 40 of 100 records; 36 of those 40 are truly PASS.</p>
+      <p>Confidence = 36 / 40 = <b>90%</b>. Coverage = 40 / 100 = <b>40%</b>.</p>
+      <h4>5. Real-world example</h4>
+      <p>An expert system for loan eligibility checks each rule in order and returns the matching decision.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> easy to understand; explains decisions.</li>
+        <li><b>Disadvantages:</b> many rules can conflict; large rule bases are hard to maintain.</li>
+        <li><b>Applications:</b> medical diagnosis, loan approval, fraud, expert systems.</li>
+      </ul>
+      <h4>7. Conclusion</h4>
+      <p>Rules give explainable classification when transparency matters.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.8 Probabilistic Classifiers (Bayes and Naive Bayes)</span><span class="pri vh">Very High · PYQ Dec 2025 Q6(b)</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>A probabilistic classifier estimates the probability of each class and picks the highest. Based on Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B).</p>
+      <h4>2. Boxed diagram: Naive Bayes</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Class score:  P(C | X)  is proportional to  P(C) x product P(xi | C)   |
+|  Features assumed conditionally independent given the class             |
+|  Predict the class with the highest score                               |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Worked example: spam</h4>
+      <p>P(Spam) = 0.6, P(Not Spam) = 0.4. P(Offer | Spam) = 0.8, P(Offer | Not Spam) = 0.2.</p>
+      <ul>
+        <li>Spam score = 0.6 x 0.8 = 0.48</li>
+        <li>Not Spam score = 0.4 x 0.2 = 0.08</li>
+        <li>Evidence = 0.48 + 0.08 = 0.56</li>
+        <li>P(Spam | Offer) = 0.48 / 0.56 = <b>85.71%</b>; P(Not Spam | Offer) = <b>14.29%</b></li>
+      </ul>
+      <p>Prediction: <b>SPAM</b>.</p>
+      <h4>4. Variants</h4>
+      <table>
+        <tr><th>Type</th><th>Feature type</th><th>Example</th></tr>
+        <tr><td>Gaussian NB</td><td>Continuous</td><td>Blood pressure, temperature</td></tr>
+        <tr><td>Multinomial NB</td><td>Word counts</td><td>Spam by word frequency</td></tr>
+        <tr><td>Bernoulli NB</td><td>Binary present/absent</td><td>Word present or not</td></tr>
+      </table>
+      <p><b>Bayesian network:</b> a directed acyclic graph of variables that models their dependencies (for example disease, symptoms and tests).</p>
+      <h4>5. Real-world example</h4>
+      <p>A mail provider filters spam with Naive Bayes on word frequencies.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> fast; needs little data; good for text.</li>
+        <li><b>Disadvantages:</b> independence assumption may be false; zero probabilities (fix with Laplace smoothing).</li>
+        <li><b>Applications:</b> spam filtering, sentiment analysis, document classification, medical diagnosis.</li>
+      </ul>
+      <h4>7. Conclusion</h4>
+      <p>Probabilistic classifiers choose the most likely class by Bayes' theorem.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Unit IV quick revision</span><span class="pri vh">Revise before exam</span></summary>
+    <div class="ans">
+      <table>
+        <tr><th>Algorithm</th><th>Category</th><th>Main principle</th></tr>
+        <tr><td>LDA, logistic regression, QDA</td><td>Statistical</td><td>Linear boundary, sigmoid probability, class covariance</td></tr>
+        <tr><td>k-NN</td><td>Distance</td><td>Majority of k nearest</td></tr>
+        <tr><td>ID3, C4.5, CART</td><td>Decision tree</td><td>Information gain, gain ratio, Gini</td></tr>
+        <tr><td>Perceptron, MLP</td><td>Neural network</td><td>Weights, activation, backpropagation</td></tr>
+        <tr><td>Rule-based</td><td>Rules</td><td>IF-THEN conditions</td></tr>
+        <tr><td>Naive Bayes, Bayesian network</td><td>Probabilistic</td><td>Bayes theorem, dependencies</td></tr>
+      </table>
+      <div class="pq"><b>Priority:</b> k-NN numerical, entropy and information gain, Naive Bayes numerical, neural network architecture and backpropagation, statistical classifiers.</div>
     </div>
   </details>
 </section>
 
 <!-- ================= UNIT 5 ================= -->
 <section id="u5">
-  <h2>Unit V · Clustering and association rule mining</h2>
-  <p class="small">Clustering groups similar objects without labels. Association rules find items that occur together.</p>
+  <h2>Unit V · Clustering and Association Rule Mining</h2>
+  <p class="small">All syllabus topics, RGPV 7-mark format. Source: your Unit 5 notes (paste). The K-Means and association numericals were rechecked.</p>
 
   <details class="topic" open>
-    <summary><span>5.1 Clustering: definition, importance and methods (hierarchical and partitional)</span><span class="pri vh">Very High</span></summary>
+    <summary><span>5.1 Hierarchical Clustering</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Clustering</b> divides objects into groups (clusters) so that objects in one cluster are similar and objects in different clusters are different. It is unsupervised: no labels are given.</p>
-
-      <h4>2. Importance in unsupervised learning</h4>
-      <ul>
-        <li>Reveals natural groups in unlabelled data.</li>
-        <li>Prepares data for other tasks (e.g. segment-wise classification).</li>
-        <li>Finds outliers that belong to no cluster.</li>
-      </ul>
-
-      <h4>3. Labelled diagrams</h4>
+      <h4>1. Definition</h4>
+      <p>Clustering groups similar objects without class labels. Hierarchical clustering builds a tree of clusters (a dendrogram) by merging or splitting.</p>
+      <h4>2. Boxed diagram: agglomerative vs divisive</h4>
 <pre>
- HIERARCHICAL (agglomerative: merge the two closest clusters at each step)
-
-   points:   a b   c d e    f
-   step 1:  (ab)  (cd)  (e)   f
-   step 2:  (ab)  (cde)        f
-   step 3:  (abcde)            f  ... dendrogram shows the merge heights
-
- PARTITIONAL (k-means, k = 2): choose k centres, assign each point to the
- nearest centre, recompute centres, repeat until stable.
++-------------------------------------------------------------------------+
+|  AGGLOMERATIVE (bottom-up): each point is a cluster; merge the two      |
+|                             nearest clusters, repeat                    |
+|  DIVISIVE (top-down):       all points in one cluster; split repeatedly |
+|                                                                         |
+|  Dendrogram:   A B C D E   (heights show the merge distance)            |
++-------------------------------------------------------------------------+
 </pre>
-
-      <h4>4. Comparison table</h4>
+      <h4>3. Linkage methods</h4>
       <table>
-        <tr><th>Basis</th><th>Hierarchical</th><th>Partitional</th></tr>
-        <tr><td>Number of clusters</td><td>Not fixed in advance (cut dendrogram)</td><td>Fixed k chosen first</td></tr>
-        <tr><td>Method</td><td>Merge (agglomerative) or split (divisive)</td><td>Move objects between k groups</td></tr>
-        <tr><td>Examples</td><td>Single, complete, average linkage</td><td>k-means, k-medoids</td></tr>
-        <tr><td>Cost</td><td>High for large data</td><td>Faster</td></tr>
+        <tr><th>Linkage</th><th>Distance between clusters</th></tr>
+        <tr><td>Single</td><td>Minimum pairwise distance</td></tr>
+        <tr><td>Complete</td><td>Maximum pairwise distance</td></tr>
+        <tr><td>Average</td><td>Average of all pairs</td></tr>
+        <tr><td>Centroid</td><td>Distance between centroids</td></tr>
       </table>
+      <h4>4. Real-world example</h4>
+      <p>Students grouped by marks: high, average and low performers, with the dendrogram showing the nested relations.</p>
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> no need to fix k first; dendrogram helps visualisation.</li>
+        <li><b>Disadvantages:</b> expensive on large data; merges cannot be undone; sensitive to outliers.</li>
+        <li><b>Applications:</b> biological classification, customer segmentation, document grouping.</li>
+      </ul>
+      <h4>6. Conclusion</h4>
+      <p>Hierarchical clustering reveals nested groups, at a cost in speed.</p>
+    </div>
+  </details>
 
+  <details class="topic">
+    <summary><span>5.2 Partitional Clustering: K-Means and K-Medoids</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Partitional clustering divides n objects into k non-overlapping clusters, each object in exactly one cluster.</p>
+      <h4>2. K-Means steps</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  1. Choose k          2. Pick k random centroids                        |
+|  3. Assign each point to its nearest centroid (Euclidean)               |
+|  4. Recompute each centroid as the mean of its points                   |
+|  5. Repeat 3-4 until the clusters stop changing                         |
+|                                                                         |
+|  Objective: minimise WCSS = sum over clusters of ||x - mu_j||^2         |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Worked example (k = 2)</h4>
+      <p>Points A(1,1), B(1,2), C(2,1) and D(8,8), E(8,9), F(9,8).</p>
+      <ul>
+        <li>Cluster 1 = {A, B, C}; centroid = ((1+1+2)/3, (1+2+1)/3) = <b>(1.33, 1.33)</b></li>
+        <li>Cluster 2 = {D, E, F}; centroid = ((8+8+9)/3, (8+9+8)/3) = <b>(8.33, 8.33)</b></li>
+      </ul>
+      <h4>4. K-Medoids and PAM</h4>
+      <p>K-Medoids uses an actual data object as the centre (medoid), so it resists outliers better. PAM (Partitioning Around Medoids) swaps medoids to improve clustering.</p>
       <h4>5. Real-world example</h4>
-      <p>An e-commerce site clusters customers into "budget", "regular" and "premium" groups using k-means on spending and visit frequency, then targets offers per group.</p>
-
+      <p>A retailer segments customers into k groups by spending and visits, then targets each group.</p>
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> no labels needed; simple to understand.</li>
-        <li><b>Disadvantages:</b> must choose k or cut point; sensitive to initial centres and outliers.</li>
-        <li><b>Applications:</b> market segmentation, image grouping, document grouping, anomaly detection.</li>
+        <li><b>Advantages:</b> simple; efficient; easy to interpret.</li>
+        <li><b>Disadvantages:</b> k must be chosen; sensitive to initial centroids and outliers; assumes compact round clusters.</li>
+        <li><b>Applications:</b> customer segmentation, image compression, market analysis, document clustering.</li>
       </ul>
-
-      <div class="pq"><b>Likely questions:</b> Define clustering and explain its importance in unsupervised learning. Describe hierarchical and partitional algorithms.</div>
+      <h4>7. Conclusion</h4>
+      <p>K-Means is the standard partitional method; K-Medoids trades speed for robustness.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>5.2 Clustering large databases: BIRCH, DBSCAN and CURE</span><span class="pri vh">Very High</span></summary>
+    <summary><span>5.3 Clustering Large Databases: BIRCH</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>Ordinary clustering methods are slow or poor on very large databases, with arbitrary shapes or outliers. <b>BIRCH, DBSCAN and CURE</b> address these problems.</p>
-
-      <h4>2. BIRCH (Balanced Iterative Reducing and Clustering using Hierarchies)</h4>
-      <ul>
-        <li>Summarises data into <b>clustering features</b> CF = (N, linear sum, squared sum) stored in a height-balanced <b>CF tree</b>.</li>
-        <li>Scans the data once (or a few times), so it is fast for large data.</li>
-        <li>Works best with spherical clusters; a clustering step refines the result.</li>
-      </ul>
-
-      <h4>3. DBSCAN (Density-Based Spatial Clustering of Applications with Noise)</h4>
-      <ul>
-        <li>Parameters: <b>eps</b> (neighbourhood radius) and <b>MinPts</b> (minimum points).</li>
-        <li><b>Core point:</b> has at least MinPts neighbours within eps. <b>Border point:</b> near a core point but not core. <b>Noise:</b> neither.</li>
-        <li>Finds clusters of any shape; marks noise automatically.</li>
-      </ul>
-
+      <h4>1. Definition</h4>
+      <p>BIRCH (Balanced Iterative Reducing and Clustering using Hierarchies) summarises large data into Clustering Features and organises them in a CF tree, so it does not need every raw point again and again.</p>
+      <h4>2. Clustering Feature</h4>
+      <p>CF = (N, LS, SS): N = number of points, LS = linear sum, SS = sum of squares. Centroid = LS / N.</p>
+      <h4>3. Boxed diagram: CF tree</h4>
 <pre>
-  eps = 1.0, MinPts = 4
-  o o o o       cluster 1 (dense region, core points)
-  o o o o
-        .       noise (isolated point, not in any cluster)
-          o o o
-          o o o  cluster 2
++-------------------------------------------------------------------------+
+|                         [ ROOT NODE ]                                   |
+|                        /             \                                  |
+|             [ Internal A ]        [ Internal B ]                        |
+|              /        \             /        \                          |
+|         [Leaf 1]   [Leaf 2]    [Leaf 3]   [Leaf 4]                      |
+|         CF entries hold (N, LS, SS) summaries                           |
++-------------------------------------------------------------------------+
 </pre>
-
-      <h4>4. CURE (Clustering Using REpresentatives)</h4>
+      <h4>4. Four phases</h4>
       <ul>
-        <li>Each cluster is represented by several <b>scattered representative points</b>, shrunk toward the centre by a factor.</li>
-        <li>Handles non-spherical shapes and reduces the effect of outliers.</li>
-        <li>Uses random sampling and partitioning to scale to large data.</li>
+        <li><b>Phase 1:</b> scan data and build the CF tree.</li>
+        <li><b>Phase 2:</b> condense the tree; handle outliers.</li>
+        <li><b>Phase 3:</b> cluster the leaf entries globally.</li>
+        <li><b>Phase 4:</b> optionally rescan to refine assignments.</li>
       </ul>
-
-      <h4>5. Comparison table</h4>
-      <table>
-        <tr><th>Basis</th><th>BIRCH</th><th>DBSCAN</th><th>CURE</th></tr>
-        <tr><td>Approach</td><td>Hierarchical summary (CF tree)</td><td>Density</td><td>Representative points</td></tr>
-        <tr><td>Cluster shape</td><td>Mainly spherical</td><td>Any shape</td><td>Arbitrary shape</td></tr>
-        <tr><td>Outliers</td><td>Limited handling</td><td>Marks as noise</td><td>Reduced by shrinking</td></tr>
-        <tr><td>Input needed</td><td>Threshold, branching factor</td><td>eps, MinPts</td><td>Number of clusters, representatives</td></tr>
-        <tr><td>Scalability</td><td>High</td><td>Medium (index helps)</td><td>High with sampling</td></tr>
-      </table>
-
-      <h4>6. Real-world example</h4>
-      <p>A city uses DBSCAN on GPS records of accidents: dense spots become hotspots and scattered reports are treated as noise.</p>
-
-      <h4>7. Advantages, disadvantages and applications</h4>
+      <h4>5. Real-world example</h4>
+      <p>A retailer with 10 lakh customers summarises nearby customers in CF entries and clusters the summaries into high-value, regular and occasional groups.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> scale to large data (BIRCH, CURE), find arbitrary shapes and noise (DBSCAN, CURE).</li>
-        <li><b>Disadvantages:</b> parameter tuning (eps, MinPts); BIRCH struggles with non-spherical clusters.</li>
-        <li><b>Applications:</b> geographic data, customer segments, image and sensor data.</li>
+        <li><b>Advantages:</b> scales to very large data; low memory; incremental.</li>
+        <li><b>Disadvantages:</b> sensitive to input order and parameters; favours compact clusters.</li>
+        <li><b>Applications:</b> large customer databases, geographic data, transaction data.</li>
       </ul>
-
-      <div class="pq"><b>Likely questions:</b> Explain BIRCH, DBSCAN and CURE algorithms for clustering large databases.</div>
+      <h4>7. Conclusion</h4>
+      <p>BIRCH makes clustering feasible on huge data by working on summaries.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>5.3 Association rules: Apriori and FP-growth</span><span class="pri vh">Very High</span></summary>
+    <summary><span>5.4 Clustering Large Databases: DBSCAN</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Association rules</b> find relationships of the form "if A is bought, B is also bought" (A → B) in transaction data, such as market basket analysis.</p>
-
-      <h4>2. Measures</h4>
+      <h4>1. Definition</h4>
+      <p>DBSCAN (Density-Based Spatial Clustering of Applications with Noise) groups densely packed points and marks sparse points as noise. It needs no preset k.</p>
+      <h4>2. Parameters and point types</h4>
+      <ul>
+        <li><b>Epsilon:</b> neighbourhood radius.</li>
+        <li><b>MinPts:</b> minimum neighbours within epsilon for a core point.</li>
+        <li><b>Core point:</b> has at least MinPts neighbours.</li>
+        <li><b>Border point:</b> near a core point but not core itself.</li>
+        <li><b>Noise point:</b> neither core nor border.</li>
+      </ul>
+      <h4>3. Boxed diagram</h4>
 <pre>
-  Support(A -> B)    = transactions containing A and B / all transactions
-  Confidence(A -> B) = transactions containing A and B / transactions containing A
-  Lift(A -> B)       = Confidence / Support(B)   (lift > 1 means a real positive link)
-
-  Example: 100 transactions, 20 contain bread and butter, 40 contain bread
-  Support = 20%, Confidence = 20/40 = 50%
++-------------------------------------------------------------------------+
+|   . . .          Core (dense neighbourhood)                             |
+|   . C .  o       Border (near a core)                                   |
+|   . . .          Noise (isolated, marked as outlier)  x                  |
+|                                                                         |
+|  Steps: pick unvisited point -> count epsilon-neighbours -> if fewer    |
+|  than MinPts mark as noise, else start cluster and expand density-      |
+|  reachable points.                                                      |
++-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Apriori algorithm</h4>
-      <ul>
-        <li>Find frequent 1-item sets (support >= minimum support).</li>
-        <li>Generate candidate 2-item sets from frequent 1-item sets; count and keep frequent ones; repeat for k-item sets.</li>
-        <li><b>Apriori property:</b> every subset of a frequent item set is frequent, so candidates with an infrequent subset are pruned.</li>
-        <li>Generates many candidates and scans the database once per level.</li>
-      </ul>
-
-      <h4>4. FP-growth algorithm</h4>
-      <ul>
-        <li>Scans the database twice: once to count items, once to build a compact <b>FP-tree</b> (frequent-pattern tree) of transactions sorted by frequency.</li>
-        <li>Mines the tree recursively using conditional pattern bases; <b>no candidate generation</b>.</li>
-      </ul>
-
-      <h4>5. Comparison: Apriori vs FP-growth</h4>
+      <h4>4. Comparison with K-Means</h4>
       <table>
-        <tr><th>Basis</th><th>Apriori</th><th>FP-growth</th></tr>
-        <tr><td>Method</td><td>Candidate generate-and-test</td><td>Tree-based pattern growth</td></tr>
-        <tr><td>Database scans</td><td>One per level (many)</td><td>Two in total</td></tr>
-        <tr><td>Candidates</td><td>Many (costly)</td><td>None generated</td></tr>
-        <tr><td>Memory</td><td>Lower structure, more time</td><td>FP-tree in memory</td></tr>
-        <tr><td>Speed</td><td>Slower on dense data</td><td>Faster</td></tr>
+        <tr><th>Feature</th><th>K-Means</th><th>DBSCAN</th></tr>
+        <tr><td>Approach</td><td>Centroid</td><td>Density</td></tr>
+        <tr><td>k needed</td><td>Yes</td><td>No</td></tr>
+        <tr><td>Noise</td><td>Not handled</td><td>Detected</td></tr>
+        <tr><td>Shape</td><td>Round</td><td>Arbitrary</td></tr>
       </table>
-
-      <h4>6. Real-world example</h4>
-      <p>A supermarket finds that customers who buy coffee and sugar also buy milk (confidence 70%). It places milk near coffee to boost sales.</p>
-
-      <h4>7. Advantages, disadvantages and applications</h4>
+      <h4>5. Real-world example</h4>
+      <p>Customer locations: dense areas become clusters, isolated addresses are flagged as noise.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> easy to understand; gives actionable rules.</li>
-        <li><b>Disadvantages:</b> many rules, most trivial; threshold choice matters; Apriori is slow on large data.</li>
-        <li><b>Applications:</b> market basket analysis, web usage, medical co-occurrence, recommendations.</li>
+        <li><b>Advantages:</b> arbitrary shapes; finds noise; no k needed.</li>
+        <li><b>Disadvantages:</b> sensitive to epsilon and MinPts; struggles with varying density; costly in high dimensions without indexing.</li>
+        <li><b>Applications:</b> geographic analysis, fraud and anomaly detection, spatial databases.</li>
       </ul>
-
-      <div class="pq"><b>Likely questions:</b> What are association rules? Differentiate Apriori and FP-growth algorithms. (Dec 2025 Q7b)</div>
+      <h4>7. Conclusion</h4>
+      <p>DBSCAN finds dense regions and isolates outliers without fixing the number of clusters.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>5.4 Parallel and distributed association rule algorithms</span><span class="pri h">High</span></summary>
+    <summary><span>5.5 Clustering Large Databases: CURE</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>When transaction data is too large for one machine, association rule mining is split across several processors or nodes. Parallel (shared memory or cluster) and distributed (data on separate sites) versions run the same ideas in parallel.</p>
-
-      <h4>2. Main strategies</h4>
-      <table>
-        <tr><th>Strategy</th><th>What is divided</th><th>How it works</th></tr>
-        <tr><td>Count distribution</td><td>Data across nodes; candidates copied</td><td>Each node counts candidates on its data; counts are summed</td></tr>
-        <tr><td>Data distribution</td><td>Candidates across nodes; data exchanged</td><td>Each node counts its own candidate set over all data</td></tr>
-        <tr><td>Candidate distribution</td><td>Candidates split by prefix</td><td>Nodes work on different parts of the search space</td></tr>
-        <tr><td>Partition-based</td><td>Database split into partitions</td><td>Frequent sets found per partition, then verified globally</td></tr>
-      </table>
-
+      <h4>1. Definition</h4>
+      <p>CURE (Clustering Using REpresentatives) represents each cluster with several representative points, not one centroid. The points are shrunk toward the centroid by a fixed factor, so irregular shapes are captured.</p>
+      <h4>2. Working</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Random sample -> partition -> cluster each part (hierarchical)         |
+|     -> pick scattered representative points per cluster                 |
+|     -> shrink them toward the centroid                                  |
+|     -> merge clusters by closest representative pairs                    |
+|     -> assign remaining points                                          |
++-------------------------------------------------------------------------+
+</pre>
       <h4>3. Real-world example</h4>
-      <p>A retail chain has transaction logs in 10 regional servers. Each server counts item pairs on its own logs (count distribution); the totals are combined to find rules for the whole chain.</p>
-
+      <p>Customer locations along a curved road: K-Means would cut the curve badly, while CURE's representative points follow it.</p>
       <h4>4. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> scales to very large data; faster with more nodes.</li>
-        <li><b>Disadvantages:</b> communication cost between nodes; load balancing; synchronisation.</li>
-        <li><b>Applications:</b> large e-commerce logs, telecom records, web mining.</li>
+        <li><b>Advantages:</b> arbitrary shapes; less sensitive to outliers; scales through sampling.</li>
+        <li><b>Disadvantages:</b> more complex; needs sampling and parameter choice; merging can be costly.</li>
+        <li><b>Applications:</b> spatial databases, geographic analysis, large-scale segmentation.</li>
       </ul>
+      <h4>5. Conclusion</h4>
+      <p>CURE uses multiple representatives to describe cluster shape accurately.</p>
+    </div>
+  </details>
 
-      <div class="pq"><b>Likely questions:</b> Explain parallel and distributed algorithms for association rule mining, such as Apriori and FP-growth.</div>
+  <details class="topic">
+    <summary><span>5.6 Comparison: BIRCH, DBSCAN and CURE</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <table>
+        <tr><th>Feature</th><th>BIRCH</th><th>DBSCAN</th><th>CURE</th></tr>
+        <tr><td>Approach</td><td>Hierarchical</td><td>Density-based</td><td>Hierarchical</td></tr>
+        <tr><td>Main concept</td><td>CF tree</td><td>Epsilon and MinPts</td><td>Representative points</td></tr>
+        <tr><td>Cluster shape</td><td>Mainly compact</td><td>Arbitrary</td><td>Arbitrary</td></tr>
+        <tr><td>Noise</td><td>Limited</td><td>Explicit</td><td>Resists outliers</td></tr>
+        <tr><td>Large data</td><td>Designed for it</td><td>Needs indexing</td><td>Uses sampling</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.7 Association Rules: Basic Concepts</span><span class="pri vh">Very High · PYQ Dec 2025 Q7(b)</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Association rule mining finds items that occur together in transactions. A rule X to Y means: if X is bought, Y is also likely bought.</p>
+      <h4>2. Measures</h4>
+      <ul>
+        <li><b>Support</b> (X) = transactions containing X / total transactions</li>
+        <li><b>Confidence</b> (X to Y) = Support(X and Y) / Support(X)</li>
+        <li><b>Lift</b> (X to Y) = Confidence / Support(Y); above 1 is positive association, below 1 is negative</li>
+      </ul>
+      <h4>3. Worked example</h4>
+      <table>
+        <tr><th>Transaction</th><th>Items</th></tr>
+        <tr><td>T1</td><td>Bread, Milk</td></tr>
+        <tr><td>T2</td><td>Bread, Butter</td></tr>
+        <tr><td>T3</td><td>Bread, Milk, Butter</td></tr>
+        <tr><td>T4</td><td>Milk, Butter</td></tr>
+        <tr><td>T5</td><td>Bread, Milk</td></tr>
+      </table>
+      <p>Bread appears in 4, Milk in 4, Bread and Milk together in 3 of 5 transactions.</p>
+      <ul>
+        <li>Support(Bread to Milk) = 3/5 = <b>60%</b></li>
+        <li>Confidence = 3/4 = <b>75%</b></li>
+        <li>Lift = 0.75 / 0.80 = <b>0.9375</b>, below 1, so a weak negative association</li>
+      </ul>
+      <h4>4. Real-world example</h4>
+      <p>Market basket analysis: finding products bought together to place them near each other or offer bundles.</p>
+      <h4>5. Applications</h4>
+      <p>Retail basket analysis, recommendations, web usage patterns, symptom analysis.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.8 Apriori Algorithm</span><span class="pri vh">Very High · PYQ Dec 2025 Q7(b)</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Apriori finds frequent itemsets by generating candidates level by level. It relies on the <b>Apriori property</b>: every subset of a frequent itemset is frequent, so an infrequent itemset's supersets can be pruned.</p>
+      <h4>2. Boxed diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  C1 (candidate 1-itemsets) -> count -> L1 (frequent 1-itemsets)         |
+|  C2 = join L1 -> prune -> count -> L2 (frequent 2-itemsets)             |
+|  C3 = join L2 -> prune -> count -> L3 ...                               |
+|  Stop when no new frequent itemsets. Then generate rules with min conf. |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Worked example (minimum support count = 2)</h4>
+      <table>
+        <tr><th>TID</th><th>Items</th></tr>
+        <tr><td>T1</td><td>A, B, C</td></tr>
+        <tr><td>T2</td><td>A, B</td></tr>
+        <tr><td>T3</td><td>A, C</td></tr>
+        <tr><td>T4</td><td>B, C</td></tr>
+        <tr><td>T5</td><td>A, B, C</td></tr>
+      </table>
+      <ul>
+        <li>L1: A = 4, B = 4, C = 4; all frequent.</li>
+        <li>C2 and L2: AB = 3, AC = 3, BC = 3; all frequent.</li>
+        <li>C3 and L3: ABC = 2; frequent.</li>
+        <li>Rule A to B: confidence = Support(AB) / Support(A) = 3 / 4 = <b>75%</b>. With minimum confidence 70%, the rule is accepted.</li>
+      </ul>
+      <h4>4. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> simple; uses the Apriori property to prune.</li>
+        <li><b>Disadvantages:</b> many database scans; large candidate sets; slow for dense data or low support.</li>
+        <li><b>Applications:</b> retail analysis, recommendation, web usage mining.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.9 FP-Growth Algorithm</span><span class="pri vh">Very High · PYQ Dec 2025 Q7(b)</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>FP-Growth (Frequent Pattern Growth) mines frequent itemsets without candidate generation, by compressing the transactions into an FP-tree.</p>
+      <h4>2. Boxed diagram: FP-tree</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Root                                                                   |
+|   +-- A:4                                                               |
+|   |    +-- B:3 --- C:2                                                  |
+|   |    +-- C:1                                                          |
+|   +-- B:1                                                               |
+|                                                                         |
+|  Shared prefixes are stored once with counts; a header table links      |
+|  each item to its nodes.                                                |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Steps</h4>
+      <ul>
+        <li><b>Scan 1:</b> count items; drop those below minimum support.</li>
+        <li><b>Sort:</b> order frequent items by descending support.</li>
+        <li><b>Scan 2:</b> insert sorted transactions into the FP-tree, sharing prefixes.</li>
+        <li><b>Mine:</b> for each item from the least frequent, build its conditional pattern base and conditional FP-tree, then grow patterns recursively.</li>
+        <li><b>Rules:</b> generate rules from frequent itemsets and filter by confidence.</li>
+      </ul>
+      <h4>4. Worked example (same data as Apriori)</h4>
+      <p>Frequent items A, B, C each have count 4. Mining the same data gives patterns A, B, C, AB, AC, BC and ABC, without generating candidates level by level.</p>
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> no candidate generation; about two database scans; efficient on dense data.</li>
+        <li><b>Disadvantages:</b> tree construction is complex; can use much memory; harder to implement.</li>
+        <li><b>Applications:</b> market basket analysis, recommendation, web usage mining.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.10 Parallel and Distributed Association Rule Mining</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Parallel and distributed mining split the work across processors or machines, so huge transaction databases can be mined faster.</p>
+      <h4>2. Boxed diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Large transaction database -> partition / distribute                   |
+|     Node 1 local counts | Node 2 local counts | Node 3 local counts       |
+|                        -> combine into global support counts           |
+|                        -> global frequent itemsets -> association rules |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Parallel Apriori and Parallel FP-Growth</h4>
+      <ul>
+        <li><b>Parallel Apriori:</b> each processor counts candidates on its partition; local counts are summed to global counts.</li>
+        <li><b>Parallel FP-Growth:</b> frequent items are found first, then conditional mining tasks are assigned to different processors.</li>
+      </ul>
+      <table>
+        <tr><th>Feature</th><th>Parallel Apriori</th><th>Parallel FP-Growth</th></tr>
+        <tr><td>Technique</td><td>Candidate generation</td><td>Pattern growth</td></tr>
+        <tr><td>Data structure</td><td>Candidates and counts</td><td>FP-tree</td></tr>
+        <tr><td>Main challenge</td><td>Large candidate sets</td><td>Tree construction and task distribution</td></tr>
+      </table>
+      <h4>4. Real-world example</h4>
+      <p>A database of one million transactions is split into four partitions of 250,000 each; counts from the four processors are combined to find global frequent itemsets.</p>
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> scales to big data; faster; uses resources well.</li>
+        <li><b>Disadvantages:</b> communication overhead; synchronisation; load balancing.</li>
+        <li><b>Applications:</b> large retail, e-commerce, banking transactions, web mining.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.11 Apriori vs FP-Growth</span><span class="pri vh">Very High · PYQ Dec 2025 Q7(b)</span></summary>
+    <div class="ans">
+      <table>
+        <tr><th>Basis</th><th>Apriori</th><th>FP-Growth</th></tr>
+        <tr><td>Approach</td><td>Generate and test candidates</td><td>Pattern growth</td></tr>
+        <tr><td>Candidate generation</td><td>Required</td><td>Not required</td></tr>
+        <tr><td>Data structure</td><td>Candidate itemsets</td><td>FP-tree</td></tr>
+        <tr><td>Database scans</td><td>Multiple</td><td>About two</td></tr>
+        <tr><td>Dense data</td><td>Slow</td><td>Often faster</td></tr>
+        <tr><td>Implementation</td><td>Simpler</td><td>More complex</td></tr>
+      </table>
+      <div class="pq"><b>Likely questions:</b> What are association rules? Differentiate Apriori and FP-Growth algorithms. (Dec 2025 Q7b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Unit V quick revision</span><span class="pri vh">Revise before exam</span></summary>
+    <div class="ans">
+      <ul>
+        <li><b>Hierarchical:</b> agglomerative (bottom-up) and divisive (top-down); dendrogram.</li>
+        <li><b>Partitional:</b> K-Means (centroids, WCSS) and K-Medoids (PAM).</li>
+        <li><b>BIRCH:</b> CF = (N, LS, SS), CF tree, four phases.</li>
+        <li><b>DBSCAN:</b> epsilon, MinPts, core, border, noise.</li>
+        <li><b>CURE:</b> representative points shrunk toward centroid.</li>
+        <li><b>Association:</b> support, confidence, lift.</li>
+        <li><b>Apriori:</b> candidate generation and pruning via the Apriori property.</li>
+        <li><b>FP-Growth:</b> FP-tree and conditional pattern mining; no candidates.</li>
+        <li><b>Parallel mining:</b> local counts combined into global counts.</li>
+      </ul>
+      <div class="pq"><b>Priority:</b> K-Means worked example, BIRCH CF tree, DBSCAN point types, Apriori worked example, FP-Growth steps, Apriori vs FP-Growth.</div>
     </div>
   </details>
 </section>
