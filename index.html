@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD-703 Data Mining and Warehousing · RGPV 7-mark Answer Guide</title>
+<meta name="claude:search" content="Study guide for the RGPV CD-703 (D) Data Mining and Warehousing exam. Covers all five units with 7-mark answers, labelled diagrams, comparison tables, past-paper questions and an exam plan. Also called a revision guide or answer-writing notes." />
+<style>
+  :root { --ink:#141414; --paper:#fff; --bg:#fbf8f1; --yellow:#f5c85c; --red:#b5363c; --muted:#5b5852; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:var(--ink); color:#fff; padding:22px 24px; }
+  header h1 { margin:0; font-size:1.55rem; }
+  header p { margin:6px 0 0; color:#d8d2c4; }
+  nav { position:sticky; top:0; background:var(--paper); border-bottom:2.5px solid var(--ink); display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px; z-index:5; }
+  nav a { font-weight:700; text-decoration:none; color:var(--ink); border:2px solid var(--ink); padding:5px 10px; background:var(--bg); font-size:.9rem; }
+  nav a.on, nav a:hover { background:var(--yellow); }
+  main { max-width:960px; margin:0 auto; padding:24px 18px 60px; }
+  section { display:none; }
+  section.on { display:block; }
+  h2 { font-size:1.5rem; margin:4px 0 6px; }
+  h4 { font-size:.98rem; margin:16px 0 6px; border-left:4px solid var(--yellow); padding-left:8px; }
+  p, li { font-size:.98rem; }
+  .box { background:var(--paper); border:2.5px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:16px 18px; margin:14px 0; }
+  .tip { background:#e6f3ea; }
+  .exam { background:#fff4d6; }
+  .label { font-family:ui-monospace,Menlo,monospace; font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; background:var(--yellow); border:2px solid var(--ink); padding:2px 8px; display:inline-block; margin-bottom:8px; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; background:var(--paper); font-size:.92rem; }
+  th, td { border:2px solid var(--ink); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--ink); color:#fff; }
+  pre { background:#111; color:#f4f1e8; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.35; border:2.5px solid var(--ink); }
+  .small { color:var(--muted); font-size:.88rem; }
+  details.topic { background:var(--paper); border:2.5px solid var(--ink); box-shadow:4px 4px 0 var(--ink); margin:18px 0; }
+  details.topic > summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 16px; font-weight:800; font-size:1.02rem; }
+  details.topic > summary::-webkit-details-marker { display:none; }
+  details.topic > summary::after { content:"+"; font-size:1.3rem; font-weight:900; }
+  details.topic[open] > summary::after { content:"−"; }
+  details.topic[open] > summary { border-bottom:2px solid var(--ink); }
+  .ans { padding:4px 18px 16px; }
+  .pri { font-family:ui-monospace,Menlo,monospace; font-size:.72rem; font-weight:700; text-transform:uppercase; border:2px solid var(--ink); padding:2px 7px; white-space:nowrap; }
+  .pri.vh { background:var(--red); color:#fff; border-color:var(--red); }
+  .pri.h { background:var(--yellow); }
+  .pq { margin-top:14px; background:#f3efe4; border:2px dashed var(--ink); padding:10px 12px; font-size:.92rem; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:640px) { .grid2 { grid-template-columns:1fr; } }
+  @media print { nav { display:none; } section { display:block !important; } details.topic { display:block; } details.topic > *:not(summary) { display:block; } details.topic > summary::after { content:""; } body { background:#fff; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CD-703 (D) · Data Mining and Warehousing · B.Tech VII Sem (RGPV)</h1>
+  <p>Syllabus-wise topics, 7-mark answers in RGPV format, past-paper map (Dec 2025) and exam plan.</p>
+</header>
+
+<nav id="nav">
+  <a href="#syllabus" class="on" data-t="syllabus">Syllabus</a>
+  <a href="#u1" data-t="u1">Unit 1</a>
+  <a href="#u2" data-t="u2">Unit 2</a>
+  <a href="#u3" data-t="u3">Unit 3</a>
+  <a href="#u4" data-t="u4">Unit 4</a>
+  <a href="#u5" data-t="u5">Unit 5</a>
+  <a href="#papers" data-t="papers">Past papers</a>
+  <a href="#plan" data-t="plan">Exam plan</a>
+</nav>
+
+<main>
+
+<!-- ================= SYLLABUS ================= -->
+<section id="syllabus" class="on">
+  <h2>Complete syllabus · CD-703 (D) Data Mining and Warehousing</h2>
+  <p class="small">Source: CD703 (D) syllabus (course objectives and five units). Priority is based on the Dec 2025 paper.</p>
+
+  <div class="box">
+    <span class="label">Course objectives</span>
+    <ul>
+      <li>Understand the value of historical data and data mining in solving real-world problems.</li>
+      <li>Become familiar with basic supervised and unsupervised learning algorithms used in data mining.</li>
+      <li>Develop skill in using data mining for real-world problems.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <span class="label">Unit I · Data warehousing</span>
+    <ul>
+      <li>Introduction, delivery process, data warehouse architecture <span class="pri vh">Very High</span></li>
+      <li>Data preprocessing: cleaning, integration and transformation, reduction <span class="pri vh">Very High</span></li>
+      <li>Data warehouse design: schema, partitioning strategy, implementation <span class="pri h">High</span></li>
+      <li>Data marts, metadata, multidimensional data model <span class="pri h">High</span></li>
+      <li>Introduction to pattern warehousing</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <span class="label">Unit II · OLAP systems and warehouse operations</span>
+    <ul>
+      <li>OLAP basic concepts, OLAP queries, types of OLAP servers <span class="pri vh">Very High</span></li>
+      <li>OLAP operations (roll-up, drill-down, slice, dice, pivot) <span class="pri vh">Very High</span></li>
+      <li>Data warehouse hardware and operational design <span class="pri h">High</span></li>
+      <li>Security, backup and recovery <span class="pri h">High</span></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <span class="label">Unit III · Data and data mining introduction</span>
+    <ul>
+      <li>Data types, quality of data, data preprocessing <span class="pri h">High</span></li>
+      <li>Similarity measures; summary statistics; data distributions <span class="pri vh">Very High</span></li>
+      <li>Basic data mining tasks; data mining vs knowledge discovery in databases (KDD) <span class="pri vh">Very High</span></li>
+      <li>Issues in data mining</li>
+      <li>Fuzzy sets and fuzzy logic <span class="pri h">High</span></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <span class="label">Unit IV · Supervised learning (classification)</span>
+    <ul>
+      <li>Statistical-based and distance-based algorithms (k-NN) <span class="pri vh">Very High</span></li>
+      <li>Decision tree-based and neural network-based algorithms <span class="pri vh">Very High</span></li>
+      <li>Rule-based algorithms <span class="pri h">High</span></li>
+      <li>Probabilistic classifiers <span class="pri vh">Very High</span></li>
+      <li>Supervised vs unsupervised learning <span class="pri h">High</span></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <span class="label">Unit V · Clustering and association rule mining</span>
+    <ul>
+      <li>Hierarchical and partitional clustering algorithms <span class="pri vh">Very High</span></li>
+      <li>Clustering large databases: BIRCH, DBSCAN, CURE <span class="pri vh">Very High</span></li>
+      <li>Association rules; Apriori and FP-growth <span class="pri vh">Very High</span></li>
+      <li>Parallel and distributed association rule algorithms <span class="pri h">High</span></li>
+    </ul>
+  </div>
+
+  <div class="box exam">
+    <span class="label">Most important topics (study these first)</span>
+    <ol>
+      <li>Data warehouse architecture and preprocessing steps</li>
+      <li>Star, snowflake and fact-constellation schemas</li>
+      <li>OLAP servers (MOLAP, ROLAP, HOLAP) and OLAP operations</li>
+      <li>Data mining vs KDD; similarity measures</li>
+      <li>k-NN, decision trees, probabilistic classifiers, rule-based classifiers</li>
+      <li>Clustering (BIRCH, DBSCAN, CURE) and Apriori vs FP-growth</li>
+    </ol>
+  </div>
+
+  <div class="box tip">
+    <span class="label">How to answer (RGPV 7 marks, ~2.5 to 3 pages)</span>
+    <ol>
+      <li>Definition and introduction</li>
+      <li>Neatly boxed, labelled diagram</li>
+      <li>Point-wise explanation</li>
+      <li>Comparison or summary table</li>
+      <li>Real-world or worked example</li>
+      <li>Advantages, disadvantages and applications</li>
+      <li>Short conclusion</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= UNIT 1 ================= -->
+<section id="u1">
+  <h2>Unit I · Data warehousing</h2>
+  <p class="small">Open each topic, read the answer, then say the headings out loud.</p>
+
+  <details class="topic" open>
+    <summary><span>1.1 Data warehousing: definition, delivery process and architecture</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Data warehousing</b> is the process of collecting data from many operational sources into one integrated, historical store that supports analysis and decisions. A data warehouse (Inmon) is <b>subject-oriented, integrated, time-variant and non-volatile</b>.</p>
+
+      <h4>2. Labelled diagram: architecture (three tiers)</h4>
+<pre>
+  BOTTOM TIER (data sources and back-end)
+  +------------+  +-----------+  +----------+
+  | ERP / OLTP |  | Files     |  | External |
+  +-----+------+  +-----+-----+  +----+-----+
+        +---------------+-------------+
+                        |
+                 +------v------+
+                 |     ETL     | extract, clean, transform, load
+                 +------+------+
+                        |
+   +--------------------v--------------------+
+   | DATA WAREHOUSE | DATA MARTS | METADATA  |
+   +--------------------+--------------------+
+  MIDDLE TIER (OLAP server: ROLAP / MOLAP)
+                        |
+  TOP TIER (front end: query, reports, dashboards, data mining)
+</pre>
+
+      <h4>3. Delivery process</h4>
+      <ul>
+        <li><b>Data sourcing:</b> identify and connect operational sources.</li>
+        <li><b>Extraction:</b> pull the required data.</li>
+        <li><b>Transformation and cleaning:</b> make data consistent (see 1.2).</li>
+        <li><b>Loading:</b> store data in the warehouse in batches.</li>
+        <li><b>Refresh:</b> update the warehouse on a schedule.</li>
+        <li><b>Access and delivery:</b> users query through OLAP or reports.</li>
+      </ul>
+
+      <h4>4. Comparison: OLTP vs data warehouse</h4>
+      <table>
+        <tr><th>Basis</th><th>OLTP (operational)</th><th>Data warehouse</th></tr>
+        <tr><td>Purpose</td><td>Run daily transactions</td><td>Analyse and support decisions</td></tr>
+        <tr><td>Data</td><td>Current, detailed</td><td>Historical, summarised</td></tr>
+        <tr><td>Operations</td><td>Many short reads and writes</td><td>Mostly complex reads</td></tr>
+        <tr><td>Users</td><td>Clerks, applications</td><td>Managers, analysts</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A retail chain pulls sales from its billing system, stock from its inventory system and customer data from its CRM each night. After cleaning, the data loads into the warehouse, where managers see last year's sales by region and product.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> one integrated view, historical analysis, does not slow operational systems, better decisions.</li>
+        <li><b>Disadvantages:</b> costly to build, long load times, data can be outdated between refreshes.</li>
+        <li><b>Applications:</b> retail, banking, telecom, healthcare, government reporting.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>A data warehouse turns scattered operational data into one reliable base for analysis. Its architecture (sources, ETL, storage, OLAP, front end) makes that possible.</p>
+
+      <div class="pq"><b>Likely questions:</b> Define data warehousing. Explain the architecture of a data warehouse with a suitable diagram. (Dec 2025 Q1a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>1.2 Data preprocessing: cleaning, integration, transformation and reduction</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Data preprocessing</b> prepares raw data for warehousing and mining. Real data is incomplete, noisy and inconsistent, so it must be fixed before analysis.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  RAW DATA (incomplete, noisy, inconsistent)
+        |
+  1. CLEANING        : fill missing values, smooth noise, remove outliers
+        |
+  2. INTEGRATION     : merge sources, resolve duplicates and naming conflicts
+        |
+  3. TRANSFORMATION  : normalise, aggregate, discretise, generalise
+        |
+  4. REDUCTION       : fewer rows or attributes, same analytical result
+        |
+  CLEAN, COMPACT DATA READY FOR WAREHOUSE / MINING
+</pre>
+
+      <h4>3. Techniques</h4>
+      <ul>
+        <li><b>Cleaning:</b> fill missing values (mean, median, most frequent); smooth noise (binning, regression); detect outliers.</li>
+        <li><b>Integration:</b> combine databases; resolve entity identification (e.g. "Cust_ID" vs "CustomerNo"); remove redundancy.</li>
+        <li><b>Transformation:</b> min-max or z-score normalisation; aggregation (daily to monthly); discretisation (age into ranges).</li>
+        <li><b>Reduction:</b> dimensionality reduction (PCA), attribute subset selection, numerosity reduction (sampling, histograms), data compression.</li>
+      </ul>
+
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Step</th><th>Problem solved</th><th>Example</th></tr>
+        <tr><td>Cleaning</td><td>Errors and gaps</td><td>Blank age filled with the median age</td></tr>
+        <tr><td>Integration</td><td>Different sources</td><td>Two systems merged on one customer key</td></tr>
+        <tr><td>Transformation</td><td>Different scales and forms</td><td>Income scaled to 0 to 1</td></tr>
+        <tr><td>Reduction</td><td>Too much data</td><td>200 attributes reduced to 15 important ones</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A bank merges card, loan and account tables. It fills missing incomes with the median, converts all amounts to one currency, aggregates transactions per month and removes unneeded columns before loading.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> better quality, faster mining, more accurate models.</li>
+        <li><b>Disadvantages:</b> time-consuming; wrong cleaning can remove real signals.</li>
+        <li><b>Applications:</b> every warehouse load and every mining project.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Describe the techniques used for data preprocessing in data warehousing. (Dec 2025 Q1b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>1.3 Data warehouse schemas: star, snowflake and fact constellation</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>A <b>schema</b> is the logical design of a warehouse. Most warehouses use a <b>multidimensional model</b>: a central <b>fact table</b> holds measures (e.g. sales amount), surrounded by <b>dimension tables</b> that describe them (time, product, store).</p>
+
+      <h4>2. Labelled diagrams</h4>
+<pre>
+ STAR SCHEMA: one fact table, denormalised dimensions
+
+          Time_dim      Product_dim
+              \            /
+               \          /
+              +-----------------+
+              |  SALES (fact)    |  units, amount
+              +-----------------+
+               /          \
+              /            \
+          Store_dim     Customer_dim
+
+ SNOWFLAKE SCHEMA: dimensions normalised into sub-tables
+
+   Product_dim --> Category_dim --> Supplier_dim
+   (the same fact table at the centre)
+
+ FACT CONSTELLATION (galaxy): several fact tables share dimensions
+
+   SALES(fact) ----+---- Time_dim ----+---- SHIPMENTS(fact)
+                   |                   |
+              Product_dim         Store_dim
+</pre>
+
+      <h4>3. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Star</th><th>Snowflake</th><th>Fact constellation</th></tr>
+        <tr><td>Fact tables</td><td>One</td><td>One</td><td>Several</td></tr>
+        <tr><td>Dimensions</td><td>Denormalised</td><td>Normalised</td><td>Shared across facts</td></tr>
+        <tr><td>Query speed</td><td>Fastest (fewer joins)</td><td>Slower (more joins)</td><td>Depends on design</td></tr>
+        <tr><td>Storage</td><td>More redundancy</td><td>Less redundancy</td><td>Moderate</td></tr>
+        <tr><td>Use</td><td>Simple reporting</td><td>Large, detailed dimensions</td><td>Multi-subject warehouses</td></tr>
+      </table>
+
+      <h4>4. Real-world example</h4>
+      <p>A retailer's star schema has a SALES fact with dimensions Time, Product, Store and Customer. A query "sales by product in Delhi last quarter" needs only one join per dimension.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> star: simple and fast; snowflake: saves space; constellation: supports many business processes.</li>
+        <li><b>Disadvantages:</b> star: redundancy; snowflake: more joins; constellation: complex to maintain.</li>
+        <li><b>Applications:</b> sales, inventory, finance and HR analytics.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> What are the different types of data warehouse schemas? Explain with examples. (Dec 2025 Q2a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>1.4 Partitioning, data marts, metadata and the multidimensional data model</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Partitioning</b> splits large tables into smaller pieces. A <b>data mart</b> is a small, subject-focused warehouse (e.g. sales only). <b>Metadata</b> is data about data. The <b>multidimensional model</b> views data as a cube of dimensions and measures.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  ENTERPRISE DATA WAREHOUSE
+     |            |             |
+  SALES MART   FINANCE MART   HR MART       <- data marts (subject-specific)
+
+  DATA CUBE (multidimensional model)
+     Dimensions: Time x Product x Region
+     Measure:    Sales amount in each cell
+
+  METADATA: source definitions, transformation rules, schema, refresh times
+</pre>
+
+      <h4>3. Key points</h4>
+      <ul>
+        <li><b>Partitioning strategies:</b> by range (dates), by list (region), by hash (even spread). Improves load, query and backup speed.</li>
+        <li><b>Data mart types:</b> dependent (fed from warehouse) and independent (fed directly from sources).</li>
+        <li><b>Metadata types:</b> business metadata (meaning), technical metadata (schema, ETL rules), operational metadata (load logs).</li>
+        <li><b>Pattern warehousing (introduction):</b> storing discovered patterns and rules in a warehouse-like repository for reuse.</li>
+      </ul>
+
+      <h4>4. Real-world example</h4>
+      <p>A telecom company partitions its call-record table by month. Queries for one month read only that partition, and old partitions can be archived separately.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> faster queries, easier maintenance, quicker department-level answers, clear documentation through metadata.</li>
+        <li><b>Disadvantages:</b> many marts can create inconsistency; metadata must be kept current.</li>
+        <li><b>Applications:</b> enterprise reporting, departmental analytics, governance.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain data marts, metadata and the multidimensional data model with an example.</div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= UNIT 2 ================= -->
+<section id="u2">
+  <h2>Unit II · OLAP systems and warehouse operations</h2>
+  <p class="small">OLAP servers and operations are asked almost every year.</p>
+
+  <details class="topic" open>
+    <summary><span>2.1 OLAP: basic concepts, queries and types of OLAP servers</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>OLAP (Online Analytical Processing)</b> lets users analyse multidimensional data quickly with queries from many viewpoints. An <b>OLAP server</b> sits between the warehouse and the user and answers those queries.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  WAREHOUSE / DATA MARTS
+        |
+  OLAP SERVER
+    +---------+----------+----------+
+    | ROLAP   | MOLAP    | HOLAP    |
+    | (SQL on | (cube    | (mix of  |
+    | tables) | arrays)  | both)    |
+    +---------+----------+----------+
+        |
+  FRONT END: reports, dashboards, pivot tables
+</pre>
+
+      <h4>3. OLAP queries</h4>
+      <ul>
+        <li>"Total sales of product X in each region for 2026."</li>
+        <li>"Compare this quarter's sales with the same quarter last year."</li>
+        <li>Queries use dimensions (time, place, product) and aggregate measures (sum, average, count).</li>
+      </ul>
+
+      <h4>4. Comparison of OLAP servers</h4>
+      <table>
+        <tr><th>Basis</th><th>ROLAP</th><th>MOLAP</th><th>HOLAP</th></tr>
+        <tr><td>Full form</td><td>Relational OLAP</td><td>Multidimensional OLAP</td><td>Hybrid OLAP</td></tr>
+        <tr><td>Storage</td><td>Relational tables</td><td>Multidimensional arrays (pre-computed cube)</td><td>Detail in tables, summaries in cube</td></tr>
+        <tr><td>Query speed</td><td>Slower on big data</td><td>Fast</td><td>Fast for summaries</td></tr>
+        <tr><td>Scalability</td><td>High</td><td>Limited by cube size</td><td>Good balance</td></tr>
+        <tr><td>Load time</td><td>Low</td><td>High (cube building)</td><td>Medium</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A bank uses MOLAP for fast monthly branch dashboards, ROLAP for detailed transaction audits on huge tables, and HOLAP for a mix of both.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> fast multidimensional analysis, flexible views, supports decisions.</li>
+        <li><b>Disadvantages:</b> MOLAP needs storage and reload time; ROLAP can be slow; setup cost.</li>
+        <li><b>Applications:</b> sales analysis, finance, budgeting, performance dashboards.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Define OLAP and compare different types of OLAP servers. (Dec 2025 Q2b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.2 OLAP operations: roll-up, drill-down, slice, dice and pivot</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>OLAP operations</b> change the view of a data cube so the user can move from summary to detail and from one angle to another.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  Cube: Time (Q1..Q4) x Region (N, S, E, W) x Product (A, B, C)
+
+  ROLL-UP      : months -> quarters -> years           (summarise)
+  DRILL-DOWN   : year -> quarter -> month              (detail)
+  SLICE        : fix Time = Q1        -> one 2-D plane
+  DICE         : Time in {Q1,Q2}, Region in {N,S}, Product in {A,B}
+  PIVOT        : rotate axes, e.g. Product x Region instead of Region x Time
+</pre>
+
+      <h4>3. Comparison table</h4>
+      <table>
+        <tr><th>Operation</th><th>What it does</th><th>Example</th></tr>
+        <tr><td>Roll-up</td><td>Climbs a hierarchy, aggregates</td><td>Daily sales to monthly</td></tr>
+        <tr><td>Drill-down</td><td>Goes to finer detail</td><td>Yearly to monthly</td></tr>
+        <tr><td>Slice</td><td>Fixes one dimension</td><td>Only Q1 sales</td></tr>
+        <tr><td>Dice</td><td>Selects ranges on several dimensions</td><td>Two products, two regions, two quarters</td></tr>
+        <tr><td>Pivot</td><td>Rotates the view</td><td>Swap rows and columns</td></tr>
+      </table>
+
+      <h4>4. Real-world example</h4>
+      <p>A manager sees national sales by year (roll-up), drills into a weak region, slices to one quarter, dices to two products, and pivots to compare products against regions.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> intuitive analysis, quick answers, no programming needed for each view.</li>
+        <li><b>Disadvantages:</b> too many views can confuse; depends on well-designed hierarchies.</li>
+        <li><b>Applications:</b> management reporting, sales and operations analysis.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Short note: OLAP queries and operations. (Dec 2025 Q8a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.3 Data warehouse hardware and operational design</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Operational design</b> is the planning of hardware, software, security, backup and monitoring so the warehouse runs reliably for its users. Hardware must handle large loads, big storage and parallel queries.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  USERS / BI TOOLS
+        |
+  NETWORK (switches, firewalls)
+        |
+  +-----------------+     +------------------+
+  | DATABASE SERVER |<--->| STORAGE (RAID,   |
+  | CPU, RAM, OS    |     | SAN / NAS)        |
+  +-----------------+     +------------------+
+        |
+  ETL SERVER  |  BACKUP SERVER / TAPE  |  MONITORING
+</pre>
+
+      <h4>3. Role of hardware components</h4>
+      <ul>
+        <li><b>Processors:</b> parallel processing for large queries (SMP or MPP systems).</li>
+        <li><b>Memory:</b> caches frequently used data and aggregates.</li>
+        <li><b>Storage:</b> RAID for speed and fault tolerance; SAN or NAS for shared, scalable storage.</li>
+        <li><b>Network:</b> high-bandwidth links between sources, ETL and users.</li>
+        <li><b>Backup devices:</b> tape libraries or disk targets for recovery copies.</li>
+      </ul>
+
+      <h4>4. Real-world example</h4>
+      <p>A retail warehouse uses RAID-10 disks for fast reads, separate ETL servers so loading does not slow reports, and a backup server that copies data every night.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> performance, reliability, easy scaling.</li>
+        <li><b>Disadvantages:</b> high cost; hardware fails and must be maintained.</li>
+        <li><b>Applications:</b> enterprise, government and banking warehouses.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain the role of hardware components in operational design of a data warehouse. (Dec 2025 Q3b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.4 Security, backup and recovery strategies</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Security</b> protects warehouse data from unauthorised access. <b>Backup</b> makes copies of data; <b>recovery</b> restores the warehouse after a failure, error or attack.</p>
+
+      <h4>2. Security measures</h4>
+      <ul>
+        <li>Role-based access control; row- and column-level restrictions.</li>
+        <li>Encryption of data at rest and in transit; audit logs of queries.</li>
+        <li>Firewalls and network segmentation between sources, ETL and users.</li>
+      </ul>
+
+      <h4>3. Backup types</h4>
+      <table>
+        <tr><th>Type</th><th>What is copied</th><th>Speed to back up</th><th>Speed to restore</th></tr>
+        <tr><td>Full</td><td>Everything</td><td>Slowest</td><td>Fastest (one set)</td></tr>
+        <tr><td>Incremental</td><td>Changes since last backup of any kind</td><td>Fast</td><td>Slow (needs whole chain)</td></tr>
+        <tr><td>Differential</td><td>Changes since last full backup</td><td>Medium</td><td>Medium (full + one diff)</td></tr>
+      </table>
+
+      <h4>4. Recovery strategies</h4>
+      <ul>
+        <li><b>Restore from the latest full backup</b>, then apply incremental or differential backups.</li>
+        <li><b>Log replay:</b> apply transaction logs to reach the exact time before failure (point-in-time recovery).</li>
+        <li><b>Replication and a disaster recovery site:</b> a standby copy takes over if the main site fails.</li>
+        <li><b>Cold, warm and hot standby:</b> from slow and cheap to fast and costly.</li>
+      </ul>
+
+      <h4>5. Real-world example</h4>
+      <p>A bank takes a full backup each Sunday, differential backups on other nights and keeps transaction logs. After a disk failure on Wednesday, it restores Sunday's full backup, applies Tuesday's differential, and replays logs to the failure time.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> data is protected, downtime is shorter, compliance is supported.</li>
+        <li><b>Disadvantages:</b> backups use storage and time; recovery tests are often skipped.</li>
+        <li><b>Applications:</b> banks, hospitals, government data, any business warehouse.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Describe backup and recovery strategies in data warehouse environments. (Dec 2025 Q3a)</div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= UNIT 3 ================= -->
+<section id="u3">
+  <h2>Unit III · Data and data mining introduction</h2>
+  <p class="small">Core concepts: data types, similarity, summary statistics, data mining vs KDD, and fuzzy logic.</p>
+
+  <details class="topic" open>
+    <summary><span>3.1 Data types, quality of data and data preprocessing</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>Data mining works on <b>attributes</b> of <b>objects</b>. An attribute's <b>type</b> decides which operations and statistics make sense, and <b>data quality</b> decides how far results can be trusted.</p>
+
+      <h4>2. Data types</h4>
+      <table>
+        <tr><th>Type</th><th>Meaning</th><th>Example</th><th>Valid operations</th></tr>
+        <tr><td>Nominal</td><td>Names, categories</td><td>Colour, city</td><td>Equal or not</td></tr>
+        <tr><td>Ordinal</td><td>Ordered categories</td><td>Grade A, B, C</td><td>Order, median</td></tr>
+        <tr><td>Interval</td><td>Ordered, equal gaps, no true zero</td><td>Temperature in °C</td><td>Difference, mean</td></tr>
+        <tr><td>Ratio</td><td>Ordered, equal gaps, true zero</td><td>Height, income</td><td>All arithmetic</td></tr>
+      </table>
+
+      <h4>3. Quality of data</h4>
+      <ul>
+        <li><b>Accuracy</b> (correct values), <b>completeness</b> (no gaps), <b>consistency</b> (same across sources), <b>timeliness</b>, <b>validity</b>, <b>uniqueness</b>.</li>
+        <li><b>Problems:</b> noise, outliers, missing values, duplicates.</li>
+      </ul>
+
+      <h4>4. Preprocessing</h4>
+      <p>Same steps as in topic 1.2: cleaning, integration, transformation and reduction, applied before mining.</p>
+
+      <h4>5. Example</h4>
+      <p>A hospital dataset has blood pressure (ratio), blood group (nominal) and disease severity (ordinal). Before mining, missing blood pressure values are filled and severity is encoded as 1, 2, 3.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain data types and quality of data with examples.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.2 Similarity measures and their role in clustering and classification</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>A <b>similarity measure</b> gives a number showing how alike two objects are (higher = more alike). A <b>dissimilarity or distance</b> does the opposite (lower = more alike). Both drive clustering and k-NN classification.</p>
+
+      <h4>2. Common measures</h4>
+      <table>
+        <tr><th>Measure</th><th>Formula idea</th><th>Used for</th></tr>
+        <tr><td>Euclidean distance</td><td>Square root of sum of squared differences</td><td>Numeric data, k-means</td></tr>
+        <tr><td>Manhattan distance</td><td>Sum of absolute differences</td><td>Numeric data, grid-like data</td></tr>
+        <tr><td>Minkowski distance</td><td>General form; Euclidean (p=2), Manhattan (p=1)</td><td>Numeric data</td></tr>
+        <tr><td>Cosine similarity</td><td>Cosine of the angle between vectors</td><td>Text, documents</td></tr>
+        <tr><td>Jaccard similarity</td><td>Common items / all items</td><td>Binary and set data</td></tr>
+        <tr><td>Hamming distance</td><td>Number of positions that differ</td><td>Categorical, binary strings</td></tr>
+      </table>
+
+      <h4>3. Role in clustering and classification</h4>
+      <ul>
+        <li><b>Clustering:</b> groups objects whose distances are small; the measure decides the shape of clusters.</li>
+        <li><b>Classification (k-NN):</b> the class of a new point comes from its nearest neighbours under the chosen measure.</li>
+      </ul>
+
+      <h4>4. Example</h4>
+      <p>Two customers with purchase vectors (2, 0, 5) and (1, 0, 4) have a small Euclidean distance, so they fall in the same cluster.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> simple, meaningful for many data types.</li>
+        <li><b>Disadvantages:</b> scale-sensitive (normalise first); high dimensions make distances less useful.</li>
+        <li><b>Applications:</b> recommender systems, document search, customer segmentation.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Describe similarity measures and their role in clustering and classification. (Dec 2025 Q4b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.3 Summary statistics and data distributions</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Summary statistics</b> describe a dataset with a few numbers. <b>Data distribution</b> describes how values spread across their range.</p>
+
+      <h4>2. Key measures</h4>
+      <table>
+        <tr><th>Measure</th><th>Meaning</th></tr>
+        <tr><td>Mean</td><td>Average value</td></tr>
+        <tr><td>Median</td><td>Middle value when sorted</td></tr>
+        <tr><td>Mode</td><td>Most frequent value</td></tr>
+        <tr><td>Range, variance, standard deviation</td><td>How spread out values are</td></tr>
+        <tr><td>Quartiles, IQR</td><td>Middle 50% spread (Q3 minus Q1)</td></tr>
+      </table>
+
+      <h4>3. Distributions</h4>
+<pre>
+  Symmetric (normal):  mean = median = mode   (bell shape)
+  Right-skewed:        mean > median          (long tail to the right)
+  Left-skewed:         mean < median          (long tail to the left)
+  Boxplot: min | Q1 | median | Q3 | max, outliers shown as points
+</pre>
+
+      <h4>4. Example</h4>
+      <p>For salaries 20, 22, 25, 30, 200 (in thousands), the mean is 59.4 but the median is 25. The mean is pulled up by one outlier, so the median better describes a typical salary.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> quick overview, finds outliers and skew.</li>
+        <li><b>Disadvantages:</b> summaries hide shape; mean is sensitive to outliers.</li>
+        <li><b>Applications:</b> data profiling before mining, quality checks, reporting.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Short note: Summary statistics and data distributions. (Dec 2025 Q8b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.4 Data mining, KDD, basic mining tasks and issues</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Data mining</b> is the extraction of useful, previously unknown patterns from large datasets. <b>Knowledge discovery in databases (KDD)</b> is the whole process that turns raw data into knowledge; data mining is its core step.</p>
+
+      <h4>2. Labelled diagram: KDD process</h4>
+<pre>
+  DATABASES
+     |
+  1. SELECTION       : pick relevant data
+     |
+  2. PREPROCESSING   : clean and integrate
+     |
+  3. TRANSFORMATION  : reduce and encode
+     |
+  4. DATA MINING     : find patterns (the core step)
+     |
+  5. INTERPRETATION  : evaluate and visualise
+     |
+  KNOWLEDGE
+</pre>
+
+      <h4>3. Data mining vs KDD</h4>
+      <table>
+        <tr><th>Basis</th><th>KDD</th><th>Data mining</th></tr>
+        <tr><td>Scope</td><td>Whole process</td><td>One step (pattern extraction)</td></tr>
+        <tr><td>Includes</td><td>Selection, cleaning, mining, evaluation</td><td>Algorithms that find patterns</td></tr>
+        <tr><td>Output</td><td>Validated knowledge</td><td>Patterns, rules, clusters</td></tr>
+      </table>
+
+      <h4>4. Basic data mining tasks</h4>
+      <ul>
+        <li><b>Classification:</b> assign a known class (spam or not).</li>
+        <li><b>Regression:</b> predict a number (house price).</li>
+        <li><b>Clustering:</b> group similar objects without labels.</li>
+        <li><b>Association rule mining:</b> find items bought together.</li>
+        <li><b>Anomaly detection:</b> find unusual records (fraud).</li>
+      </ul>
+
+      <h4>5. Issues in data mining</h4>
+      <ul>
+        <li>Data quality and missing values; high dimensionality.</li>
+        <li>Privacy and security; scalability to very large data.</li>
+        <li>Over-fitting (model learns noise); interpretability of results.</li>
+      </ul>
+
+      <h4>6. Example and applications</h4>
+      <p>A supermarket runs KDD on till data: it selects last year's sales, cleans errors, mines frequent item sets, and interprets rules such as "bread and butter are bought together", which drive shelf placement.</p>
+      <p><b>Applications:</b> banking, retail, healthcare, telecom, science.</p>
+
+      <div class="pq"><b>Likely questions:</b> Define data mining and differentiate it from knowledge discovery in databases. (Dec 2025 Q4a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.5 Fuzzy sets and fuzzy logic</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>In a <b>crisp set</b>, an element is either in (1) or out (0). In a <b>fuzzy set</b>, each element has a <b>membership degree</b> between 0 and 1. <b>Fuzzy logic</b> reasons with such degrees, which suits vague ideas like "warm" or "high".</p>
+
+      <h4>2. Membership example</h4>
+<pre>
+  Temperature "warm" membership:
+  1.0 |          /\
+      |         /  \
+  0.5 |        /    \
+      |       /      \
+  0.0 +------/--------\------ temperature
+            20   25   30
+  Triangular membership function: rises 20->25, falls 25->30
+</pre>
+
+      <h4>3. Comparison</h4>
+      <table>
+        <tr><th>Basis</th><th>Crisp logic</th><th>Fuzzy logic</th></tr>
+        <tr><td>Truth values</td><td>0 or 1</td><td>Any value from 0 to 1</td></tr>
+        <tr><td>Boundaries</td><td>Sharp</td><td>Gradual</td></tr>
+        <tr><td>Use</td><td>Exact rules</td><td>Vague, human-like rules</td></tr>
+      </table>
+
+      <h4>4. Example</h4>
+      <p>A fuzzy rule: IF temperature is high AND humidity is high THEN fan speed is high. Membership values decide how strongly each rule fires.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> handles uncertainty; easy to explain rules.</li>
+        <li><b>Disadvantages:</b> membership functions are chosen by experts; tuning is needed.</li>
+        <li><b>Applications:</b> control systems, washing machines, data mining with vague attributes.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Introduce fuzzy sets and fuzzy logic with a membership example.</div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= UNIT 4 ================= -->
+<section id="u4">
+  <h2>Unit IV · Supervised learning (classification)</h2>
+  <p class="small">Supervised learning uses labelled data to learn a rule that predicts the class of new data.</p>
+
+  <details class="topic" open>
+    <summary><span>4.1 Supervised vs unsupervised learning</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Supervised learning</b> learns from data with known labels (input and correct output). <b>Unsupervised learning</b> finds structure in data without labels.</p>
+
+      <h4>2. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Supervised</th><th>Unsupervised</th></tr>
+        <tr><td>Data</td><td>Labelled</td><td>Unlabelled</td></tr>
+        <tr><td>Goal</td><td>Predict a label or value</td><td>Discover groups or rules</td></tr>
+        <tr><td>Tasks</td><td>Classification, regression</td><td>Clustering, association</td></tr>
+        <tr><td>Evaluation</td><td>Accuracy on known labels</td><td>Cluster quality, rule support</td></tr>
+        <tr><td>Example</td><td>Email labelled spam or not</td><td>Grouping customers by buying habits</td></tr>
+      </table>
+
+      <h4>3. Real-world example</h4>
+      <p>A bank trains a supervised model on past loans labelled "repaid" or "defaulted" to score new applicants. An unsupervised method groups customers by spending pattern without any labels.</p>
+
+      <h4>4. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Supervised:</b> accurate when labels exist; labelling is costly.</li>
+        <li><b>Unsupervised:</b> needs no labels; results are harder to judge.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Discuss the key differences between supervised and unsupervised learning with examples. (Dec 2025 Q5a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.2 Classification: statistical-based and distance-based algorithms (k-NN)</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Classification</b> assigns a new object to one of several known classes, learned from labelled training data. <b>Statistical-based</b> classifiers use probability and statistics; <b>distance-based</b> classifiers use similarity between objects.</p>
+
+      <h4>2. Labelled diagram: k-NN</h4>
+<pre>
+  Training points: o = class A,  x = class B      ? = new point
+
+        x   x
+      x     x    o
+        ?        o   o
+      o     o      o
+     o   o         o
+
+  k = 3: look at 3 nearest points to ?
+  two are "o" and one is "x"  ->  ? is class A (majority vote)
+</pre>
+
+      <h4>3. k-Nearest Neighbours (k-NN) algorithm</h4>
+      <ul>
+        <li>Store all training examples (no real training step: "lazy learner").</li>
+        <li>For a new point, compute its distance to every training point (Euclidean, see 3.2).</li>
+        <li>Pick the k closest points; assign the majority class.</li>
+        <li><b>Choice of k:</b> small k is sensitive to noise; large k blurs class borders. Use odd k for two classes.</li>
+      </ul>
+
+      <h4>4. Statistical-based classifiers</h4>
+      <ul>
+        <li>Use class probabilities and distributions of attributes, e.g. the Bayesian approach (see 4.5).</li>
+        <li>Work well when the attribute distributions are known or can be estimated.</li>
+      </ul>
+
+      <h4>5. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Statistical-based</th><th>Distance-based (k-NN)</th></tr>
+        <tr><td>Basis</td><td>Probability and distributions</td><td>Distance between points</td></tr>
+        <tr><td>Training</td><td>Estimates parameters</td><td>Stores data (lazy)</td></tr>
+        <tr><td>Speed at prediction</td><td>Fast</td><td>Slow for big data</td></tr>
+        <tr><td>Needs scaling</td><td>Less</td><td>Yes</td></tr>
+      </table>
+
+      <h4>6. Real-world example</h4>
+      <p>A library recommends a book by finding the 5 users with the most similar reading history and taking the majority of their favourite genre.</p>
+
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages (k-NN):</b> simple, no training, works for many-class problems.</li>
+        <li><b>Disadvantages:</b> slow for large data, sensitive to irrelevant attributes and scale, needs memory.</li>
+        <li><b>Applications:</b> recommendations, pattern recognition, medical diagnosis support.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Describe the k-Nearest Neighbors (k-NN) algorithm and its role in classification. (Dec 2025 Q5b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.3 Decision tree-based and neural network-based algorithms</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>A. Decision tree-based algorithms</h4>
+      <p>A decision tree splits data by attribute tests; internal nodes test attributes, branches are outcomes and leaves are classes. Splits are chosen by <b>information gain</b> (ID3, C4.5) or the <b>Gini index</b> (CART).</p>
+<pre>
+  [Age < 30 ?]
+    yes -> [Income high?]
+              yes -> CLASS: buys
+              no  -> CLASS: does not buy
+    no  -> CLASS: buys
+</pre>
+      <p><b>Example:</b> a loan tree tests income, then credit history, then employment, and gives "approve" or "reject".</p>
+      <ul>
+        <li><b>Advantages:</b> easy to read, needs little preparation, handles mixed data.</li>
+        <li><b>Disadvantages:</b> over-fitting (prune the tree), unstable with small changes in data.</li>
+      </ul>
+
+      <h4>B. Neural network-based algorithms</h4>
+      <p>A neural network has layers of connected units (neurons). Each connection has a weight; the network adjusts weights by <b>backpropagation</b> to reduce prediction error.</p>
+<pre>
+  INPUT layer     HIDDEN layer     OUTPUT layer
+   x1 ----+-----> h1 ----+
+   x2 ----+-----> h2 ----+-----> class
+   x3 ----+-----> h3 ----+
+  weights on every link, adjusted by backpropagation
+</pre>
+      <ul>
+        <li><b>Perceptron:</b> one neuron, linear separation.</li>
+        <li><b>Multilayer perceptron:</b> hidden layers learn non-linear patterns.</li>
+        <li><b>Advantages:</b> very accurate on complex data (images, speech).</li>
+        <li><b>Disadvantages:</b> needs much data and computation; hard to interpret.</li>
+      </ul>
+
+      <h4>C. Comparison</h4>
+      <table>
+        <tr><th>Basis</th><th>Decision tree</th><th>Neural network</th></tr>
+        <tr><td>Interpretability</td><td>High</td><td>Low</td></tr>
+        <tr><td>Data needed</td><td>Moderate</td><td>Large</td></tr>
+        <tr><td>Non-linear patterns</td><td>Through many splits</td><td>Naturally</td></tr>
+      </table>
+
+      <div class="pq"><b>Likely questions:</b> Short note: Neural network-based algorithms. (Dec 2025 Q8d) Explain decision tree classification with an example.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.4 Rule-based classifiers</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>A <b>rule-based classifier</b> uses <b>IF-THEN</b> rules. The IF part tests attribute values; the THEN part gives the class.</p>
+
+      <h4>2. How rules are derived from data</h4>
+      <ul>
+        <li><b>Sequential covering:</b> learn one rule that covers many examples of one class, remove the covered examples, and repeat (RIPPER, CN2 use this idea).</li>
+        <li><b>From a decision tree:</b> each root-to-leaf path becomes one rule.</li>
+        <li><b>Quality of a rule:</b> <i>coverage</i> (how many examples it applies to) and <i>accuracy</i> (how many of those it gets right).</li>
+      </ul>
+
+<pre>
+  R1: IF Age < 25 AND Income = low  THEN class = reject      (coverage 30, accuracy 90%)
+  R2: IF Income = high              THEN class = approve     (coverage 50, accuracy 95%)
+  DEFAULT: class = approve
+</pre>
+
+      <h4>3. Real-world example</h4>
+      <p>A hospital derives rules such as "IF fever > 38 AND cough = yes THEN suspect infection" from past patient records, then checks new patients against them.</p>
+
+      <h4>4. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> very readable, easy to check and explain.</li>
+        <li><b>Disadvantages:</b> rules may conflict or overlap; may miss complex patterns.</li>
+        <li><b>Applications:</b> medical decision support, credit scoring, fraud rules.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> What are rule-based classifiers? Explain how they derive classification rules from data. (Dec 2025 Q6a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.5 Probabilistic classifiers</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>A <b>probabilistic classifier</b> computes the probability that an object belongs to each class and picks the most probable one. The core rule is <b>Bayes' theorem</b>:</p>
+<pre>
+  P(C | X) = P(X | C) x P(C) / P(X)
+
+  C = class, X = observed attributes
+  P(C|X) = posterior (probability of class given data)
+  Naive Bayes assumes attributes are independent given the class
+</pre>
+
+      <h4>2. Example</h4>
+      <p>Spam filter: the word "free" appears in 80% of spam and 10% of normal mail, and 40% of all mail is spam. For a mail containing "free", the spam probability is high, so it is classed as spam.</p>
+
+      <h4>3. Why useful in uncertain environments</h4>
+      <ul>
+        <li>Gives a probability, not only a label, so confidence is known.</li>
+        <li>Combines prior knowledge (base rates) with new evidence.</li>
+        <li>Handles missing or noisy attributes gracefully.</li>
+        <li>Updates easily as new data arrives.</li>
+      </ul>
+
+      <h4>4. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> fast, simple, good with small data, explains uncertainty.</li>
+        <li><b>Disadvantages:</b> independence assumption is often false; needs enough data per class.</li>
+        <li><b>Applications:</b> spam filtering, medical diagnosis, text classification, risk assessment.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Define probabilistic classifiers and explain how they differ. Why are they useful in uncertain environments? (Dec 2025 Q6b)</div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= UNIT 5 ================= -->
+<section id="u5">
+  <h2>Unit V · Clustering and association rule mining</h2>
+  <p class="small">Clustering groups similar objects without labels. Association rules find items that occur together.</p>
+
+  <details class="topic" open>
+    <summary><span>5.1 Clustering: definition, importance and methods (hierarchical and partitional)</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Clustering</b> divides objects into groups (clusters) so that objects in one cluster are similar and objects in different clusters are different. It is unsupervised: no labels are given.</p>
+
+      <h4>2. Importance in unsupervised learning</h4>
+      <ul>
+        <li>Reveals natural groups in unlabelled data.</li>
+        <li>Prepares data for other tasks (e.g. segment-wise classification).</li>
+        <li>Finds outliers that belong to no cluster.</li>
+      </ul>
+
+      <h4>3. Labelled diagrams</h4>
+<pre>
+ HIERARCHICAL (agglomerative: merge the two closest clusters at each step)
+
+   points:   a b   c d e    f
+   step 1:  (ab)  (cd)  (e)   f
+   step 2:  (ab)  (cde)        f
+   step 3:  (abcde)            f  ... dendrogram shows the merge heights
+
+ PARTITIONAL (k-means, k = 2): choose k centres, assign each point to the
+ nearest centre, recompute centres, repeat until stable.
+</pre>
+
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Hierarchical</th><th>Partitional</th></tr>
+        <tr><td>Number of clusters</td><td>Not fixed in advance (cut dendrogram)</td><td>Fixed k chosen first</td></tr>
+        <tr><td>Method</td><td>Merge (agglomerative) or split (divisive)</td><td>Move objects between k groups</td></tr>
+        <tr><td>Examples</td><td>Single, complete, average linkage</td><td>k-means, k-medoids</td></tr>
+        <tr><td>Cost</td><td>High for large data</td><td>Faster</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>An e-commerce site clusters customers into "budget", "regular" and "premium" groups using k-means on spending and visit frequency, then targets offers per group.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> no labels needed; simple to understand.</li>
+        <li><b>Disadvantages:</b> must choose k or cut point; sensitive to initial centres and outliers.</li>
+        <li><b>Applications:</b> market segmentation, image grouping, document grouping, anomaly detection.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Define clustering and explain its importance in unsupervised learning. Describe hierarchical and partitional algorithms.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.2 Clustering large databases: BIRCH, DBSCAN and CURE</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>Ordinary clustering methods are slow or poor on very large databases, with arbitrary shapes or outliers. <b>BIRCH, DBSCAN and CURE</b> address these problems.</p>
+
+      <h4>2. BIRCH (Balanced Iterative Reducing and Clustering using Hierarchies)</h4>
+      <ul>
+        <li>Summarises data into <b>clustering features</b> CF = (N, linear sum, squared sum) stored in a height-balanced <b>CF tree</b>.</li>
+        <li>Scans the data once (or a few times), so it is fast for large data.</li>
+        <li>Works best with spherical clusters; a clustering step refines the result.</li>
+      </ul>
+
+      <h4>3. DBSCAN (Density-Based Spatial Clustering of Applications with Noise)</h4>
+      <ul>
+        <li>Parameters: <b>eps</b> (neighbourhood radius) and <b>MinPts</b> (minimum points).</li>
+        <li><b>Core point:</b> has at least MinPts neighbours within eps. <b>Border point:</b> near a core point but not core. <b>Noise:</b> neither.</li>
+        <li>Finds clusters of any shape; marks noise automatically.</li>
+      </ul>
+
+<pre>
+  eps = 1.0, MinPts = 4
+  o o o o       cluster 1 (dense region, core points)
+  o o o o
+        .       noise (isolated point, not in any cluster)
+          o o o
+          o o o  cluster 2
+</pre>
+
+      <h4>4. CURE (Clustering Using REpresentatives)</h4>
+      <ul>
+        <li>Each cluster is represented by several <b>scattered representative points</b>, shrunk toward the centre by a factor.</li>
+        <li>Handles non-spherical shapes and reduces the effect of outliers.</li>
+        <li>Uses random sampling and partitioning to scale to large data.</li>
+      </ul>
+
+      <h4>5. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>BIRCH</th><th>DBSCAN</th><th>CURE</th></tr>
+        <tr><td>Approach</td><td>Hierarchical summary (CF tree)</td><td>Density</td><td>Representative points</td></tr>
+        <tr><td>Cluster shape</td><td>Mainly spherical</td><td>Any shape</td><td>Arbitrary shape</td></tr>
+        <tr><td>Outliers</td><td>Limited handling</td><td>Marks as noise</td><td>Reduced by shrinking</td></tr>
+        <tr><td>Input needed</td><td>Threshold, branching factor</td><td>eps, MinPts</td><td>Number of clusters, representatives</td></tr>
+        <tr><td>Scalability</td><td>High</td><td>Medium (index helps)</td><td>High with sampling</td></tr>
+      </table>
+
+      <h4>6. Real-world example</h4>
+      <p>A city uses DBSCAN on GPS records of accidents: dense spots become hotspots and scattered reports are treated as noise.</p>
+
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> scale to large data (BIRCH, CURE), find arbitrary shapes and noise (DBSCAN, CURE).</li>
+        <li><b>Disadvantages:</b> parameter tuning (eps, MinPts); BIRCH struggles with non-spherical clusters.</li>
+        <li><b>Applications:</b> geographic data, customer segments, image and sensor data.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain BIRCH, DBSCAN and CURE algorithms for clustering large databases.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.3 Association rules: Apriori and FP-growth</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Association rules</b> find relationships of the form "if A is bought, B is also bought" (A → B) in transaction data, such as market basket analysis.</p>
+
+      <h4>2. Measures</h4>
+<pre>
+  Support(A -> B)    = transactions containing A and B / all transactions
+  Confidence(A -> B) = transactions containing A and B / transactions containing A
+  Lift(A -> B)       = Confidence / Support(B)   (lift > 1 means a real positive link)
+
+  Example: 100 transactions, 20 contain bread and butter, 40 contain bread
+  Support = 20%, Confidence = 20/40 = 50%
+</pre>
+
+      <h4>3. Apriori algorithm</h4>
+      <ul>
+        <li>Find frequent 1-item sets (support >= minimum support).</li>
+        <li>Generate candidate 2-item sets from frequent 1-item sets; count and keep frequent ones; repeat for k-item sets.</li>
+        <li><b>Apriori property:</b> every subset of a frequent item set is frequent, so candidates with an infrequent subset are pruned.</li>
+        <li>Generates many candidates and scans the database once per level.</li>
+      </ul>
+
+      <h4>4. FP-growth algorithm</h4>
+      <ul>
+        <li>Scans the database twice: once to count items, once to build a compact <b>FP-tree</b> (frequent-pattern tree) of transactions sorted by frequency.</li>
+        <li>Mines the tree recursively using conditional pattern bases; <b>no candidate generation</b>.</li>
+      </ul>
+
+      <h4>5. Comparison: Apriori vs FP-growth</h4>
+      <table>
+        <tr><th>Basis</th><th>Apriori</th><th>FP-growth</th></tr>
+        <tr><td>Method</td><td>Candidate generate-and-test</td><td>Tree-based pattern growth</td></tr>
+        <tr><td>Database scans</td><td>One per level (many)</td><td>Two in total</td></tr>
+        <tr><td>Candidates</td><td>Many (costly)</td><td>None generated</td></tr>
+        <tr><td>Memory</td><td>Lower structure, more time</td><td>FP-tree in memory</td></tr>
+        <tr><td>Speed</td><td>Slower on dense data</td><td>Faster</td></tr>
+      </table>
+
+      <h4>6. Real-world example</h4>
+      <p>A supermarket finds that customers who buy coffee and sugar also buy milk (confidence 70%). It places milk near coffee to boost sales.</p>
+
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> easy to understand; gives actionable rules.</li>
+        <li><b>Disadvantages:</b> many rules, most trivial; threshold choice matters; Apriori is slow on large data.</li>
+        <li><b>Applications:</b> market basket analysis, web usage, medical co-occurrence, recommendations.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> What are association rules? Differentiate Apriori and FP-growth algorithms. (Dec 2025 Q7b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.4 Parallel and distributed association rule algorithms</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>When transaction data is too large for one machine, association rule mining is split across several processors or nodes. Parallel (shared memory or cluster) and distributed (data on separate sites) versions run the same ideas in parallel.</p>
+
+      <h4>2. Main strategies</h4>
+      <table>
+        <tr><th>Strategy</th><th>What is divided</th><th>How it works</th></tr>
+        <tr><td>Count distribution</td><td>Data across nodes; candidates copied</td><td>Each node counts candidates on its data; counts are summed</td></tr>
+        <tr><td>Data distribution</td><td>Candidates across nodes; data exchanged</td><td>Each node counts its own candidate set over all data</td></tr>
+        <tr><td>Candidate distribution</td><td>Candidates split by prefix</td><td>Nodes work on different parts of the search space</td></tr>
+        <tr><td>Partition-based</td><td>Database split into partitions</td><td>Frequent sets found per partition, then verified globally</td></tr>
+      </table>
+
+      <h4>3. Real-world example</h4>
+      <p>A retail chain has transaction logs in 10 regional servers. Each server counts item pairs on its own logs (count distribution); the totals are combined to find rules for the whole chain.</p>
+
+      <h4>4. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> scales to very large data; faster with more nodes.</li>
+        <li><b>Disadvantages:</b> communication cost between nodes; load balancing; synchronisation.</li>
+        <li><b>Applications:</b> large e-commerce logs, telecom records, web mining.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain parallel and distributed algorithms for association rule mining, such as Apriori and FP-growth.</div>
+    </div>
+  </details>
+</section>
+
+
+
+<!-- ================= PAPERS ================= -->
+<section id="papers">
+  <h2>Past papers · CD-703 (D) / CS-703 (B) Data Mining and Warehousing</h2>
+  <p class="small">Dec 2025 paper: 8 questions, attempt any five. Q8 has 14 marks; attempt any two short notes.</p>
+  <div class="box">
+    <span class="label">Dec 2025 (Grading System)</span>
+    <table>
+      <tr><th>Q</th><th>Part a</th><th>Part b</th></tr>
+      <tr><td>1</td><td>Data warehousing definition and architecture with diagram</td><td>Data preprocessing techniques</td></tr>
+      <tr><td>2</td><td>Types of data warehouse schemas with examples</td><td>Define OLAP; compare OLAP servers</td></tr>
+      <tr><td>3</td><td>Backup and recovery strategies in warehouse environments</td><td>Role of hardware components in operational design</td></tr>
+      <tr><td>4</td><td>Data mining vs knowledge discovery in databases</td><td>Similarity measures in clustering and classification</td></tr>
+      <tr><td>5</td><td>Supervised vs unsupervised learning</td><td>k-NN algorithm and its role in classification</td></tr>
+      <tr><td>6</td><td>Rule-based classifiers and rule derivation</td><td>Probabilistic classifiers and uncertainty</td></tr>
+      <tr><td>7</td><td>Define clustering; importance in unsupervised learning</td><td>Association rules; Apriori vs FP-growth</td></tr>
+      <tr><td>8</td><td colspan="2">Short notes on any two: (a) OLAP queries and operations, (b) Summary statistics and data distributions, (c) Multidimensional data model, (d) Neural network-based algorithms (14 marks)</td></tr>
+    </table>
+  </div>
+  <div class="box exam">
+    <span class="label">Repeated and high-yield topics</span>
+    <ul>
+      <li><b>Data warehouse architecture</b> (Q1a) and <b>preprocessing</b> (Q1b).</li>
+      <li><b>Schemas and OLAP servers</b> (Q2a, Q2b, Q8a).</li>
+      <li><b>Backup, recovery and hardware</b> (Q3a, Q3b).</li>
+      <li><b>Data mining vs KDD, similarity measures</b> (Q4a, Q4b, Q8b).</li>
+      <li><b>Classifiers</b>: k-NN, rule-based, probabilistic, neural networks (Q5b, Q6a, Q6b, Q8d).</li>
+      <li><b>Clustering and association rules</b> (Q7a, Q7b).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="plan">
+  <h2>Exam plan · how to score in 3 hours</h2>
+  <div class="grid2">
+    <div class="box tip">
+      <span class="label">Choose 5 of 8</span>
+      <ol>
+        <li>Take Q1 and Q2 first (architecture, preprocessing, schemas, OLAP).</li>
+        <li>Pick two from Q3 to Q7 whose topics you know best. Q5 (supervised) and Q7 (clustering, Apriori) are high-yield.</li>
+        <li>Q8: choose two of four short notes. OLAP operations and summary statistics are quick scoring picks.</li>
+      </ol>
+    </div>
+    <div class="box exam">
+      <span class="label">Time per question</span>
+      <ul>
+        <li>Each 7-mark part: about 15 to 18 minutes.</li>
+        <li>Short notes: about 12 minutes each.</li>
+        <li>Keep 10 minutes at the end to check diagrams and tables.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box">
+    <span class="label">Priority study order</span>
+    <ol>
+      <li>Warehouse architecture, preprocessing, schemas (Unit I).</li>
+      <li>OLAP servers and operations; backup and recovery (Unit II).</li>
+      <li>Data mining vs KDD; similarity; summary statistics (Unit III).</li>
+      <li>k-NN, decision trees, rule-based, probabilistic (Unit IV).</li>
+      <li>BIRCH, DBSCAN, CURE, Apriori vs FP-growth (Unit V).</li>
+    </ol>
+  </div>
+  <div class="box tip">
+    <span class="label">Writing tips for RGPV 7 marks</span>
+    <ul>
+      <li>Start with a 2 to 3 line definition.</li>
+      <li>Draw one neat boxed diagram and label every block.</li>
+      <li>Use a table for every comparison question.</li>
+      <li>Give one simple example (retail, bank, hospital) in each answer.</li>
+      <li>Finish with a one-line conclusion.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const links = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section');
+  function show() {
+    const id = (location.hash || '#syllabus').slice(1);
+    sections.forEach(s => s.classList.toggle('on', s.id === id));
+    links.forEach(a => a.classList.toggle('on', a.dataset.t === id));
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>
