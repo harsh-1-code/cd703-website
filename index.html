@@ -233,61 +233,61 @@
     <summary><span>1.2 Delivery Process</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>The delivery process is an iterative, phased method to plan, design, build, deploy and expand a warehouse. It avoids a risky "big bang" launch by delivering the warehouse one version at a time, so business value appears early.</p>
+      <p>The data warehouse delivery process is a systematic approach to plan, design, develop, implement and maintain a warehouse. It makes sure relevant, accurate and integrated data reaches users for reporting, analysis and decisions. It covers requirement analysis, source identification, design, ETL, construction, testing, deployment and maintenance.</p>
 
       <h4>2. Boxed labelled diagram</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                 DATA WAREHOUSE DELIVERY PROCESS CYCLE                   |
+|              DATA WAREHOUSE DELIVERY PROCESS (8 STAGES)                 |
 |                                                                         |
-|  [1. IT Strategy] --> [2. Business Case] --> [3. Education & Prototype] |
-|                                                       |                 |
-|                                                       v                 |
-|  [6. Build Version] <-- [5. Tech Blueprint] <-- [4. Business Reqs.]     |
-|          |                                                              |
-|          v                                                              |
-|  [7. History Load] --> [8. Ad-Hoc Query] --> [9. Automation]            |
-|                                                       |                 |
-|                                                       v                 |
-|               (Iterative Feedback Loop) <--- [10. Extending Scope]      |
+|  [1] Requirement Analysis --> [2] Business & Technical Design           |
+|                                              |                          |
+|                                              v                          |
+|  [3] Data Source Identification --> [4] ETL Development                 |
+|                                              |                          |
+|                                              v                          |
+|  [5] Warehouse Construction --> [6] Testing & Validation                |
+|                                              |                          |
+|                                              v                          |
+|  [7] Deployment & Delivery  --> [8] Maintenance & Improvement           |
+|                                              |                          |
+|            (feedback loop: new requirements restart stage 1)            |
 +-------------------------------------------------------------------------+
 </pre>
 
-      <h4>3. Point-wise explanation: the 10 stages</h4>
+      <h4>3. Point-wise explanation</h4>
       <ul>
-        <li><b>IT strategy:</b> align the warehouse with long-term IT goals and secure sponsorship and funding.</li>
-        <li><b>Business case:</b> estimate ROI, cost, timeline and benefits for management approval.</li>
-        <li><b>Education and prototype:</b> teach stakeholders and build a small proof of concept.</li>
-        <li><b>Business requirements:</b> capture KPIs, reporting frequency, security rules and SLAs.</li>
-        <li><b>Technical blueprint:</b> hardware sizing, DBMS choice, network, retention policy and ETL design.</li>
-        <li><b>Build version:</b> physical schema, ETL scripts, BI tool set-up for the first increment.</li>
-        <li><b>History load:</b> load past 3 to 5 years so early trend queries are meaningful.</li>
-        <li><b>Ad-hoc query:</b> set up query tools, query governance (to stop runaway queries) and analyst training.</li>
-        <li><b>Automation:</b> scheduled nightly ETL, data-quality audits, backups and summary refreshes.</li>
-        <li><b>Extending scope:</b> add subject areas (Sales, then Inventory, then HR) and new user groups.</li>
+        <li><b>Requirement analysis:</b> business objectives, what managers and analysts need, reporting and performance targets.</li>
+        <li><b>Business and technical design:</b> facts, dimensions, relationships, database technology, storage and hardware sizing.</li>
+        <li><b>Source identification:</b> operational DBs, ERP and CRM, spreadsheets and files, external data; check formats and quality.</li>
+        <li><b>ETL development:</b> extract, clean, transform, resolve duplicates and inconsistencies, load.</li>
+        <li><b>Construction:</b> create tables, implement the schema, define indexes and partitions.</li>
+        <li><b>Testing:</b> data accuracy and completeness, ETL correctness, query performance and security.</li>
+        <li><b>Deployment:</b> give authorised users access, connect BI and OLAP tools, dashboards, user training.</li>
+        <li><b>Maintenance:</b> monitor performance, update history, take backups, improve with changing needs.</li>
       </ul>
 
-      <h4>4. Summary table: phases and deliverables</h4>
+      <h4>4. Comparison table: phase groups</h4>
       <table>
         <tr><th>Phase group</th><th>Stages</th><th>Main deliverable</th></tr>
-        <tr><td>Initiation and justification</td><td>IT strategy, business case</td><td>Charter and ROI proposal</td></tr>
-        <tr><td>Discovery and design</td><td>Prototype, requirements, blueprint</td><td>Architecture and prototype</td></tr>
-        <tr><td>Construction and rollout</td><td>Build version, history load, ad-hoc query</td><td>Live version 1.0 with user access</td></tr>
-        <tr><td>Operations and growth</td><td>Automation, extending scope</td><td>Scheduled ETL and next subject area</td></tr>
+        <tr><td>Initiation and design</td><td>Requirements, design, source identification</td><td>Blueprint and source list</td></tr>
+        <tr><td>Build</td><td>ETL, construction, testing</td><td>Tested warehouse</td></tr>
+        <tr><td>Rollout and growth</td><td>Deployment, maintenance</td><td>Live, improving warehouse</td></tr>
       </table>
 
       <h4>5. Real-world example</h4>
-      <p>A regional bank does not move Loans, Cards, Deposits and Wealth into one warehouse at once. Version 1 delivers Credit Card spend analytics with three years of history and nightly automated loads. Later, the same cycle is repeated for Home Loans.</p>
+      <p>A bank builds a warehouse for customer transaction analysis. It first defines loan and spending requirements, then collects data from core banking, ATM and mobile banking systems. ETL cleans and integrates the data, the history is loaded, and managers use dashboards to spot spending trends.</p>
 
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> early business value; lower risk through prototyping; user feedback shapes later versions.</li>
-        <li><b>Disadvantages:</b> needs governance to stop schema drift between versions; weak early blueprints cause rework.</li>
-        <li><b>Applications:</b> enterprise BI rollouts, bank regulatory reporting, telecom data platforms, phased cloud migrations.</li>
+        <li><b>Advantages:</b> systematic development; lower risk; consistent, good-quality data; scalable.</li>
+        <li><b>Disadvantages:</b> high initial investment; long build time; heterogeneous sources are hard to integrate; needs skilled staff.</li>
+        <li><b>Applications:</b> banking, retail reporting, healthcare management, education analytics, CRM.</li>
       </ul>
 
       <h4>7. Conclusion</h4>
-      <p>Building the warehouse in small, tested increments reduces failure risk and shows value at each step.</p>
+      <p>The delivery process turns a business need into a maintained warehouse, one tested stage at a time.</p>
+      <div class="pq"><b>Likely questions:</b> Explain the data warehouse delivery process with a diagram.</div>
     </div>
   </details>
 
@@ -364,7 +364,7 @@
   </details>
 
   <details class="topic">
-    <summary><span>1.4 Data Preprocessing: Cleaning, Integration, Transformation and Reduction</span><span class="pri vh">Very High · PYQ Dec 2025 Q1(b)</span></summary>
+    <summary><span>1.4 Data Preprocessing: Overview</span><span class="pri vh">Very High · PYQ Dec 2025 Q1(b)</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
       <p>Real data is often incomplete (missing values), noisy (errors and outliers) and inconsistent (conflicting codes or duplicates). <b>Data preprocessing</b> cleans, combines, converts and reduces it before loading or mining. The rule is "garbage in, garbage out".</p>
@@ -438,7 +438,237 @@
   </details>
 
   <details class="topic">
-    <summary><span>1.5 Data Warehouse Design: Schemas (Star, Snowflake, Fact Constellation)</span><span class="pri vh">Very High · PYQ Dec 2025 Q2(a)</span></summary>
+    <summary><span>1.5 Data Cleaning</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>Data cleaning finds and corrects or removes inaccurate, incomplete, duplicate, inconsistent and noisy data. It is the first preprocessing step and decides how reliable later analysis is.</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-----------------------------------------------------------------------+
+|                          DATA CLEANING                                |
+|                                                                       |
+|  Dirty data --> [ Missing values ] --> fill / ignore / impute          |
+|            --> [ Noisy data      ] --> binning / regression / clusters |
+|            --> [ Duplicates      ] --> remove repeated records          |
+|            --> [ Inconsistency   ] --> one standard format             |
+|            --> [ Outliers        ] --> detect with statistics / boxplot |
+|                                  |                                    |
+|                                  v                                    |
+|                       Clean, reliable data                            |
++-----------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Missing values:</b> ignore the record, fill manually, replace with mean, median or mode, or predict the value with a model. Example: 10, 20, NULL, 30 gives mean (10+20+30)/3 = 20.</li>
+        <li><b>Noise:</b> random error, removed by binning, regression, clustering or filtering.</li>
+        <li><b>Duplicates:</b> repeated records are found and removed (Student 101 Rahul appears twice, so keep one).</li>
+        <li><b>Inconsistency:</b> Male, M and m become M; 01/12/2026 and 2026-12-01 become one date format.</li>
+        <li><b>Outliers:</b> values far from the normal pattern, found with statistics, box plots or clustering.</li>
+      </ul>
+
+      <h4>4. Comparison table: problem and cleaning method</h4>
+      <table>
+        <tr><th>Data problem</th><th>Example</th><th>Cleaning method</th></tr>
+        <tr><td>Missing</td><td>Blank marks</td><td>Mean, median or mode imputation</td></tr>
+        <tr><td>Noisy</td><td>Random sensor error</td><td>Binning, regression</td></tr>
+        <tr><td>Duplicate</td><td>Same student twice</td><td>Duplicate removal</td></tr>
+        <tr><td>Inconsistent</td><td>M, Male, m</td><td>Standard coding</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A hospital merges patient records from two clinics. Some ages are blank, some dates are in two formats, and one patient appears twice. Cleaning fills the ages with the median, converts the dates and removes the duplicate before the data is loaded.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> accuracy, fewer errors, consistency, better models and reports.</li>
+        <li><b>Disadvantages:</b> time-consuming; needs domain knowledge; wrong cleaning can delete real information.</li>
+        <li><b>Applications:</b> customer databases, healthcare records, financial transactions, ML datasets.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Cleaning raises the correctness, completeness and consistency of data before analysis.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>1.6 Data Integration</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>Data integration combines data from several heterogeneous sources into one unified, consistent view. Warehouses need it because organisations keep information in many separate systems.</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-----------------------------------------------------------------------+
+|                          DATA INTEGRATION                             |
+|                                                                       |
+|   [Database A]    [Database B]    [Database C]                        |
+|        \              |              /                               |
+|         \             |             /                                |
+|          +-----------v------------+                                  |
+|          |  INTEGRATION PROCESS   |                                  |
+|          |  schema matching       |                                  |
+|          |  entity resolution     |                                  |
+|          |  redundancy detection  |                                  |
+|          |  conflict resolution   |                                  |
+|          +-----------+------------+                                  |
+|                      v                                               |
+|          [ UNIFIED INTEGRATED DATABASE ]                              |
++-----------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Schema integration:</b> Customer_Name and Cust_Name map to one attribute.</li>
+        <li><b>Entity identification:</b> "Rahul Sharma" and "R. Sharma" may be the same customer.</li>
+        <li><b>Redundancy detection:</b> the same attribute (age) stored in two databases is found and kept once.</li>
+        <li><b>Conflict resolution:</b> weight stored in kg in one system and lb in another is converted to one unit.</li>
+        <li><b>Consolidation:</b> results combined into one repository.</li>
+      </ul>
+
+      <h4>4. Comparison table: before and after integration</h4>
+      <table>
+        <tr><th>Basis</th><th>Before</th><th>After</th></tr>
+        <tr><td>Names</td><td>Cust_Name, Customer_Name</td><td>Customer_Name</td></tr>
+        <tr><td>Units</td><td>kg and lb</td><td>kg</td></tr>
+        <tr><td>Records</td><td>Same person in 3 systems</td><td>One profile</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A university keeps admission, examination and fee systems separately. Integration joins them on the student ID to create one student profile that shows admission details, results and dues.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> unified view; less redundancy; consistent data; better enterprise reports.</li>
+        <li><b>Disadvantages:</b> complex mapping; conflicts; extra processing; can be costly.</li>
+        <li><b>Applications:</b> enterprise reporting, university systems, banking, healthcare data exchange.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Integration turns scattered sources into one coherent base for the warehouse.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>1.7 Data Transformation</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>Data transformation converts data from its original form or structure into a form suitable for storage, analysis and mining.</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-----------------------------------------------------------------------+
+|                         DATA TRANSFORMATION                           |
+|                                                                       |
+|   Original data                                                       |
+|        |                                                              |
+|        +--> Smoothing (remove noise: binning, regression)             |
+|        +--> Aggregation (daily sales -> monthly sales)               |
+|        +--> Generalisation (Bhopal -> Madhya Pradesh -> India)        |
+|        +--> Normalisation (scale to a fixed range)                    |
+|        +--> Attribute construction (Total = Quantity x Price)         |
+|        +--> Discretisation (Age -> Young / Adult / Senior)            |
+|        |                                                              |
+|        v                                                              |
+|   Transformed data                                                    |
++-----------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation: techniques</h4>
+      <ul>
+        <li><b>Smoothing:</b> removes noise using binning or regression.</li>
+        <li><b>Aggregation:</b> summarises values (daily to monthly).</li>
+        <li><b>Generalisation:</b> replaces low-level values with higher-level ones (city to state to country).</li>
+        <li><b>Normalisation:</b> min-max: v' = (v - min) / (max - min). Example: v = 50, min = 0, max = 100 gives v' = 0.5.</li>
+        <li><b>Attribute construction:</b> new attribute from old ones: Total Amount = Quantity x Price.</li>
+        <li><b>Discretisation:</b> continuous values to intervals: 0 to 18 Young, 19 to 40 Adult, 41 and above Senior.</li>
+      </ul>
+
+      <h4>4. Comparison table: transformation techniques</h4>
+      <table>
+        <tr><th>Technique</th><th>Input</th><th>Output</th></tr>
+        <tr><td>Aggregation</td><td>Daily sales</td><td>Monthly sales</td></tr>
+        <tr><td>Generalisation</td><td>City</td><td>State or country</td></tr>
+        <tr><td>Normalisation</td><td>Salary in rupees</td><td>Value between 0 and 1</td></tr>
+        <tr><td>Discretisation</td><td>Exact age</td><td>Age group</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A retailer stores sales per transaction. For the warehouse it computes Total Amount, aggregates to monthly totals, generalises stores to states, and normalises revenue before clustering stores.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> consistent data; suitable for mining; simpler analysis; better efficiency.</li>
+        <li><b>Disadvantages:</b> wrong binning or aggregation can hide detail; choosing the method needs judgement.</li>
+        <li><b>Applications:</b> machine learning, statistics, BI, predictive analytics.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Transformation makes raw values comparable and meaningful for analysis.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>1.8 Data Reduction</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>Data reduction shrinks a dataset while keeping its analytical value. It saves storage and speeds up queries and mining.</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-----------------------------------------------------------------------+
+|                           DATA REDUCTION                              |
+|                                                                       |
+|   Large dataset (many rows, many attributes)                          |
+|        |                                                              |
+|        +--> Dimensionality reduction (PCA, attribute subset selection)|
+|        +--> Numerosity reduction (regression, histograms, clustering)  |
+|        +--> Sampling (e.g. 1,000 of 1,00,000 records)                 |
+|        +--> Aggregation (daily -> monthly)                            |
+|        +--> Compression (lossless or lossy)                           |
+|        |                                                              |
+|        v                                                              |
+|   Reduced dataset: less storage, faster processing, value kept        |
++-----------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Dimensionality reduction:</b> fewer attributes. PCA builds new components; feature selection drops irrelevant columns.</li>
+        <li><b>Numerosity reduction:</b> replace data by a model or summary: regression, clusters, histograms.</li>
+        <li><b>Sampling:</b> a representative subset (for example 1,000 of 1,00,000 records).</li>
+        <li><b>Aggregation:</b> detailed data summarised to a higher level.</li>
+        <li><b>Compression:</b> lossless keeps everything exactly; lossy drops some information for a smaller size.</li>
+      </ul>
+
+      <h4>4. Comparison table: reduction methods</h4>
+      <table>
+        <tr><th>Method</th><th>What is reduced</th><th>Information loss</th></tr>
+        <tr><td>PCA / feature selection</td><td>Attributes</td><td>Low if chosen well</td></tr>
+        <tr><td>Sampling</td><td>Rows</td><td>Some, if sample is biased</td></tr>
+        <tr><td>Histograms, clustering</td><td>Values replaced by summary</td><td>Moderate</td></tr>
+        <tr><td>Lossless compression</td><td>Storage size</td><td>None</td></tr>
+        <tr><td>Lossy compression</td><td>Storage size</td><td>Some</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A telecom company has 100 million call records. It samples a fraction to test a churn model, aggregates daily usage to monthly totals, and drops columns that do not help prediction.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> less storage; faster queries; lower computation; easier mining.</li>
+        <li><b>Disadvantages:</b> loss of detail; biased samples mislead; technique choice is hard.</li>
+        <li><b>Applications:</b> big data analytics, image processing, machine learning, large database management.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Reduction keeps the analytical result while cutting the cost of handling the data.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>1.9 Data Warehouse Design: Schemas (Star, Snowflake, Fact Constellation)</span><span class="pri vh">Very High · PYQ Dec 2025 Q2(a)</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
       <p>A schema is the logical blueprint of a warehouse. It has a central <b>fact table</b> holding numeric measures (sales amount, units) and <b>dimension tables</b> holding context (time, item, location). Three schemas are used: star, snowflake and fact constellation.</p>
@@ -526,7 +756,7 @@
   </details>
 
   <details class="topic">
-    <summary><span>1.6 Partitioning Strategy</span><span class="pri h">High</span></summary>
+    <summary><span>1.10 Partitioning Strategy</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
       <p><b>Partitioning</b> splits very large tables (especially fact tables) and their indexes into smaller physical segments, while queries still see one logical table. It improves speed through partition pruning, makes backup and purge easier, and allows parallel processing.</p>
@@ -584,7 +814,7 @@
   </details>
 
   <details class="topic">
-    <summary><span>1.7 Data Warehouse Implementation</span><span class="pri h">High</span></summary>
+    <summary><span>1.11 Data Warehouse Implementation</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
       <p>Implementation techniques make complex OLAP queries, which aggregate millions of rows, run in seconds. The main techniques are data cube computation, materialised views, OLAP indexes (bitmap and join), and query optimisation.</p>
@@ -653,7 +883,7 @@
   </details>
 
   <details class="topic">
-    <summary><span>1.8 Data Marts</span><span class="pri vh">Very High</span></summary>
+    <summary><span>1.12 Data Marts</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
       <p>A data mart is a small, subject-specific subset of a warehouse built for one department or business area (Sales, Finance, Marketing, HR). It is faster and cheaper to build than an enterprise warehouse.</p>
@@ -694,6 +924,14 @@
         <tr><td>Schema</td><td>Constellation or normalised</td><td>Usually star</td></tr>
       </table>
 
+      <h4>4b. Approaches to implementation</h4>
+      <table>
+        <tr><th>Approach</th><th>Idea</th></tr>
+        <tr><td>Top-down</td><td>Build the enterprise warehouse first, then data marts</td></tr>
+        <tr><td>Bottom-up</td><td>Build department marts first, then integrate them</td></tr>
+        <tr><td>Hybrid</td><td>Enterprise plan, built in increments</td></tr>
+      </table>
+
       <h4>5. Real-world example</h4>
       <p>A hospital group keeps patient records, billing and pharmacy data in one warehouse. For billing staff it builds a Finance mart with insurance claims and payment dates only, so they get faster reports and do not see clinical notes.</p>
 
@@ -711,7 +949,7 @@
   </details>
 
   <details class="topic">
-    <summary><span>1.9 Metadata</span><span class="pri h">High</span></summary>
+    <summary><span>1.13 Metadata</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
       <p><b>Metadata</b> is data about data. It describes the structure, meaning, origin, transformation rules, refresh history and access rules of warehouse data. Without it, neither ETL developers nor users can navigate or trust a large warehouse.</p>
@@ -769,7 +1007,7 @@
   </details>
 
   <details class="topic">
-    <summary><span>1.10 Example of a Multidimensional Data Model</span><span class="pri vh">Very High · PYQ Dec 2025 Q8(c)</span></summary>
+    <summary><span>1.14 Example of a Multidimensional Data Model</span><span class="pri vh">Very High · PYQ Dec 2025 Q8(c)</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
       <p>The multidimensional model views data as an n-dimensional <b>data cube</b> instead of flat tables. It has two primitives: <b>dimensions</b> (Time, Item, Location) that give perspective, and <b>facts</b> (measures such as sales and units) that are analysed.</p>
@@ -838,7 +1076,7 @@
   </details>
 
   <details class="topic">
-    <summary><span>1.11 Introduction to Pattern Warehousing</span><span class="pri h">High</span></summary>
+    <summary><span>1.15 Introduction to Pattern Warehousing</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
       <p>A <b>pattern warehouse</b> stores, indexes and queries the patterns found by data mining (association rules, clusters, decision trees, models) as database objects. It is managed by a pattern-base management system (PBMS). Analysts can compare patterns over time without re-mining the raw data.</p>
@@ -894,6 +1132,30 @@
 
       <h4>7. Conclusion</h4>
       <p>A pattern warehouse keeps mined knowledge as a queryable asset, so it can be compared and reused instead of being re-derived each time.</p>
+    </div>
+  </details>
+  <details class="topic">
+    <summary><span>Unit I quick revision</span><span class="pri vh">Revise before exam</span></summary>
+    <div class="ans">
+      <table>
+        <tr><th>No.</th><th>Topic</th><th>Key terms</th></tr>
+        <tr><td>1.1</td><td>Introduction</td><td>Subject-oriented, integrated, time-variant, non-volatile</td></tr>
+        <tr><td>1.2</td><td>Delivery process</td><td>Requirements, design, ETL, testing, deployment</td></tr>
+        <tr><td>1.3</td><td>Architecture</td><td>Three tiers: warehouse server, OLAP server, front end</td></tr>
+        <tr><td>1.4</td><td>Preprocessing</td><td>Cleaning, integration, transformation, reduction</td></tr>
+        <tr><td>1.5</td><td>Cleaning</td><td>Missing, noise, duplicates, outliers</td></tr>
+        <tr><td>1.6</td><td>Integration</td><td>Schema matching, entity resolution</td></tr>
+        <tr><td>1.7</td><td>Transformation</td><td>Smoothing, aggregation, normalisation, discretisation</td></tr>
+        <tr><td>1.8</td><td>Reduction</td><td>PCA, sampling, compression</td></tr>
+        <tr><td>1.9</td><td>Schemas</td><td>Star, snowflake, fact constellation</td></tr>
+        <tr><td>1.10</td><td>Partitioning</td><td>Horizontal, vertical, range, hash</td></tr>
+        <tr><td>1.11</td><td>Implementation</td><td>Cube computation, bitmap and join indexes</td></tr>
+        <tr><td>1.12</td><td>Data marts</td><td>Dependent, independent, hybrid</td></tr>
+        <tr><td>1.13</td><td>Metadata</td><td>Business, technical, operational</td></tr>
+        <tr><td>1.14</td><td>Multidimensional model</td><td>Facts, dimensions, cube, OLAP operations</td></tr>
+        <tr><td>1.15</td><td>Pattern warehousing</td><td>Pattern repository, rules, knowledge reuse</td></tr>
+      </table>
+      <div class="pq"><b>Previous-year mapping (Dec 2025):</b> Q1(a) architecture (1.1, 1.3) · Q1(b) preprocessing (1.4 to 1.8) · Q2(a) schemas (1.9) · Q8(c) multidimensional model (1.14).</div>
     </div>
   </details>
 </section>
