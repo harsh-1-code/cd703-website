@@ -1134,391 +1134,705 @@
 </section>
 
 <section id="u2">
-  <h2>Unit II · OLAP systems and warehouse operations</h2>
-  <p class="small">OLAP servers and operations are asked almost every year.</p>
+  <h2>Unit II · OLAP Systems and Operational Design</h2>
+  <p class="small">Syllabus: basic concepts, OLAP queries, types of OLAP servers, OLAP operations; warehouse hardware and operational design; security, backup and recovery. Written from general knowledge, not yet verified against a source.</p>
 
   <details class="topic" open>
-    <summary><span>2.1 OLAP: basic concepts, queries and types of OLAP servers</span><span class="pri vh">Very High</span></summary>
+    <summary><span>2.1 Basic Concepts of OLAP</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>OLAP (Online Analytical Processing)</b> lets users analyse multidimensional data quickly with queries from many viewpoints. An <b>OLAP server</b> sits between the warehouse and the user and answers those queries.</p>
+      <p><b>OLAP (Online Analytical Processing)</b> lets users analyse large, multidimensional, historical data interactively. It is built on the warehouse and answers "why" and "what if" questions that transaction systems cannot answer quickly.</p>
 
-      <h4>2. Labelled diagram</h4>
+      <h4>2. Boxed labelled diagram</h4>
 <pre>
-  WAREHOUSE / DATA MARTS
-        |
-  OLAP SERVER
-    +---------+----------+----------+
-    | ROLAP   | MOLAP    | HOLAP    |
-    | (SQL on | (cube    | (mix of  |
-    | tables) | arrays)  | both)    |
-    +---------+----------+----------+
-        |
-  FRONT END: reports, dashboards, pivot tables
++-------------------------------------------------------------------------+
+|                         OLAP BASIC CONCEPT                              |
+|                                                                         |
+|   Data warehouse (fact + dimension tables)                              |
+|            |                                                            |
+|            v                                                            |
+|   OLAP server (builds the cube, aggregates, indexes)                    |
+|            |                                                            |
+|            v                                                            |
+|   Multidimensional view: dimensions (Time, Item, Location)              |
+|                          measures   (Sales, Units, Profit)              |
+|            |                                                            |
+|            v                                                            |
+|   Users: slice, dice, roll-up, drill-down, pivot, reports               |
++-------------------------------------------------------------------------+
 </pre>
 
-      <h4>3. OLAP queries</h4>
+      <h4>3. Point-wise explanation</h4>
       <ul>
-        <li>"Total sales of product X in each region for 2026."</li>
-        <li>"Compare this quarter's sales with the same quarter last year."</li>
-        <li>Queries use dimensions (time, place, product) and aggregate measures (sum, average, count).</li>
+        <li><b>Multidimensional view:</b> data is seen as a cube, not as flat tables.</li>
+        <li><b>Aggregation:</b> totals and averages are pre-computed at several levels.</li>
+        <li><b>Interactive:</b> users change the view and get answers in seconds.</li>
+        <li><b>Read-mostly:</b> the cube is refreshed after each batch load.</li>
       </ul>
 
-      <h4>4. Comparison of OLAP servers</h4>
+      <h4>4. Comparison table: OLTP vs OLAP</h4>
+      <table>
+        <tr><th>Basis</th><th>OLTP</th><th>OLAP</th></tr>
+        <tr><td>Purpose</td><td>Run transactions</td><td>Analyse history</td></tr>
+        <tr><td>Work</td><td>Short updates</td><td>Long, complex reads</td></tr>
+        <tr><td>Data</td><td>Current, detailed</td><td>Historical, summarised</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A sales manager asks: "Which product sold most in the south region in the last three quarters, compared with last year?" OLAP answers this from the cube without writing a new SQL join for each question.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> fast analysis; flexible views; supports decisions.</li>
+        <li><b>Disadvantages:</b> cube storage cost; needs a refresh cycle; data is not live.</li>
+        <li><b>Applications:</b> sales analysis, budgeting, finance, healthcare reporting.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>OLAP turns the warehouse into an interactive analysis tool built on the multidimensional model.</p>
+      <div class="pq"><b>Likely questions:</b> Define OLAP and explain its basic concepts. (Dec 2025 Q2b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.2 OLAP Queries and OLAP Operations</span><span class="pri vh">Very High · PYQ Dec 2025 Q8(a)</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>An <b>OLAP query</b> asks for aggregated values across dimensions, for example "total sales by region and year". <b>OLAP operations</b> are the actions that change the view of the cube: roll-up, drill-down, slice, dice and pivot.</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|                         OLAP OPERATIONS                                 |
+|                                                                         |
+|   ROLL-UP      : City -> State -> Country      (zoom out, summarise)    |
+|   DRILL-DOWN   : Year -> Quarter -> Month      (zoom in, detail)        |
+|   SLICE        : fix one dimension (Year = 2026)                        |
+|   DICE         : choose ranges on several dimensions                    |
+|                  (Laptop and Phone, Bhopal and Indore, Q1 and Q2)       |
+|   PIVOT        : rotate axes (product rows -> location rows)            |
++-------------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Roll-up:</b> climbs a concept hierarchy and aggregates. Daily sales become monthly sales.</li>
+        <li><b>Drill-down:</b> the reverse. Yearly totals split into months or days.</li>
+        <li><b>Slice:</b> one value on one dimension gives a sub-cube.</li>
+        <li><b>Dice:</b> a sub-cube using a range of values on two or more dimensions.</li>
+        <li><b>Pivot:</b> swaps dimensions on the axes to get a different report view.</li>
+      </ul>
+
+      <h4>4. Comparison table: operations</h4>
+      <table>
+        <tr><th>Operation</th><th>Dimensions changed</th><th>Result</th></tr>
+        <tr><td>Roll-up</td><td>Level goes up</td><td>Less detail</td></tr>
+        <tr><td>Drill-down</td><td>Level goes down</td><td>More detail</td></tr>
+        <tr><td>Slice</td><td>One fixed</td><td>Sub-cube, one fewer dimension</td></tr>
+        <tr><td>Dice</td><td>Ranges on several</td><td>Smaller cube, same dimensions</td></tr>
+        <tr><td>Pivot</td><td>None, only the view</td><td>Rotated report</td></tr>
+      </table>
+
+      <h4>5. Worked example</h4>
+      <p>Sales cube: Bhopal Q1 = 65, Bhopal Q2 = 85, Indore Q1 = 95, Indore Q2 = 115 (in lakhs, for Laptop plus Phone). Slice Q1 gives 160. Roll-up over cities gives Q1 + Q2 = 360. Dice to Bhopal, Q2 gives 85.</p>
+
+      <h4>6. Real-world example</h4>
+      <p>A retailer starts with yearly sales, drills down to the month with the sharpest fall, slices to one store, and pivots the report from product-wise to store-wise.</p>
+
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> instant re-views; no new SQL needed for each view; intuitive for managers.</li>
+        <li><b>Disadvantages:</b> depends on pre-built hierarchies; many operations on huge cubes can be slow without indexes.</li>
+        <li><b>Applications:</b> management dashboards, financial variance analysis, sales reviews.</li>
+      </ul>
+
+      <h4>8. Conclusion</h4>
+      <p>Roll-up, drill-down, slice, dice and pivot let users move around the cube. Each one answers a different analytical question.</p>
+      <div class="pq"><b>Likely questions:</b> Explain OLAP queries and OLAP operations with examples. (Dec 2025 Q8a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>2.3 Types of OLAP Servers: ROLAP, MOLAP, HOLAP</span><span class="pri vh">Very High · PYQ Dec 2025 Q2(b)</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>An <b>OLAP server</b> is the middle tier that gives multidimensional access to warehouse data. It comes in three main types: <b>ROLAP</b> (relational), <b>MOLAP</b> (multidimensional) and <b>HOLAP</b> (hybrid).</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|                         TYPES OF OLAP SERVER                            |
+|                                                                         |
+|  ROLAP : users --> OLAP engine --> SQL on relational warehouse          |
+|          (detail data stays in relational tables)                       |
+|                                                                         |
+|  MOLAP : users --> OLAP engine --> pre-built multidimensional cube      |
+|          (data stored in cube arrays, very fast)                        |
+|                                                                         |
+|  HOLAP : users --> OLAP engine --+--> cube for summaries (fast)         |
+|                                  +--> relational tables for detail      |
++-------------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>ROLAP:</b> maps cube queries to SQL. Scales to very large data and uses familiar RDBMS tools, but is slower for complex calculations.</li>
+        <li><b>MOLAP:</b> stores pre-aggregated cubes. Very fast queries, but cube build time and storage grow with data size.</li>
+        <li><b>HOLAP:</b> keeps summaries in a cube and detail in relational tables. A balance of speed and scale.</li>
+      </ul>
+
+      <h4>4. Comparison table</h4>
       <table>
         <tr><th>Basis</th><th>ROLAP</th><th>MOLAP</th><th>HOLAP</th></tr>
-        <tr><td>Full form</td><td>Relational OLAP</td><td>Multidimensional OLAP</td><td>Hybrid OLAP</td></tr>
-        <tr><td>Storage</td><td>Relational tables</td><td>Multidimensional arrays (pre-computed cube)</td><td>Detail in tables, summaries in cube</td></tr>
-        <tr><td>Query speed</td><td>Slower on big data</td><td>Fast</td><td>Fast for summaries</td></tr>
-        <tr><td>Scalability</td><td>High</td><td>Limited by cube size</td><td>Good balance</td></tr>
-        <tr><td>Load time</td><td>Low</td><td>High (cube building)</td><td>Medium</td></tr>
+        <tr><td>Storage</td><td>Relational tables</td><td>Multidimensional arrays</td><td>Both</td></tr>
+        <tr><td>Query speed</td><td>Moderate</td><td>Fastest</td><td>Fast</td></tr>
+        <tr><td>Data volume</td><td>Very large</td><td>Limited by cube size</td><td>Large</td></tr>
+        <tr><td>Load time</td><td>Short</td><td>Long (cube build)</td><td>Medium</td></tr>
+        <tr><td>Typical use</td><td>Huge detail, ad-hoc SQL</td><td>Fixed, fast reports</td><td>Mixed workloads</td></tr>
       </table>
 
       <h4>5. Real-world example</h4>
-      <p>A bank uses MOLAP for fast monthly branch dashboards, ROLAP for detailed transaction audits on huge tables, and HOLAP for a mix of both.</p>
+      <p>A telecom company with billions of call records uses ROLAP for detail drill-through. Its finance team uses MOLAP cubes for fast monthly reports. HOLAP suits a bank whose summaries must be instant but whose transaction detail is huge.</p>
 
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> fast multidimensional analysis, flexible views, supports decisions.</li>
-        <li><b>Disadvantages:</b> MOLAP needs storage and reload time; ROLAP can be slow; setup cost.</li>
-        <li><b>Applications:</b> sales analysis, finance, budgeting, performance dashboards.</li>
+        <li><b>ROLAP advantages:</b> scale and standard SQL. <b>Disadvantages:</b> slower complex queries.</li>
+        <li><b>MOLAP advantages:</b> speed. <b>Disadvantages:</b> cube size limits, long refresh.</li>
+        <li><b>HOLAP advantages:</b> balance. <b>Disadvantages:</b> two storage systems to manage.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> Define OLAP and compare different types of OLAP servers. (Dec 2025 Q2b)</div>
+      <h4>7. Conclusion</h4>
+      <p>ROLAP favours scale, MOLAP favours speed, and HOLAP mixes the two. The choice depends on data size and query pattern.</p>
+      <div class="pq"><b>Likely questions:</b> Define OLAP and compare the different types of OLAP servers. (Dec 2025 Q2b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>2.2 OLAP operations: roll-up, drill-down, slice, dice and pivot</span><span class="pri vh">Very High</span></summary>
+    <summary><span>2.4 Data Warehouse Hardware and Operational Design</span><span class="pri vh">Very High · PYQ Dec 2025 Q3(b)</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>OLAP operations</b> change the view of a data cube so the user can move from summary to detail and from one angle to another.</p>
+      <p>Hardware and operational design decide how the warehouse runs day to day: servers, storage, network, the loading window, and how users connect. Warehouses handle heavy batch loads and large reads, so the hardware must be sized for both.</p>
 
-      <h4>2. Labelled diagram</h4>
+      <h4>2. Boxed labelled diagram</h4>
 <pre>
-  Cube: Time (Q1..Q4) x Region (N, S, E, W) x Product (A, B, C)
-
-  ROLL-UP      : months -> quarters -> years           (summarise)
-  DRILL-DOWN   : year -> quarter -> month              (detail)
-  SLICE        : fix Time = Q1        -> one 2-D plane
-  DICE         : Time in {Q1,Q2}, Region in {N,S}, Product in {A,B}
-  PIVOT        : rotate axes, e.g. Product x Region instead of Region x Time
++-------------------------------------------------------------------------+
+|              WAREHOUSE HARDWARE AND OPERATIONAL DESIGN                  |
+|                                                                         |
+|  Source systems --> ETL server --> Warehouse DB server                  |
+|                                        |                                |
+|                 +----------------------+---------------+               |
+|                 |                      |               |               |
+|            Storage array         OLAP / BI servers   Backup server     |
+|          (disks, RAID, SAN)     (query, cube build)  (tape / cloud)     |
+|                                        |                                |
+|                              Network (LAN / WAN, firewall)              |
+|                                        |                                |
+|                              Users (dashboards, reports)                |
++-------------------------------------------------------------------------+
 </pre>
 
-      <h4>3. Comparison table</h4>
-      <table>
-        <tr><th>Operation</th><th>What it does</th><th>Example</th></tr>
-        <tr><td>Roll-up</td><td>Climbs a hierarchy, aggregates</td><td>Daily sales to monthly</td></tr>
-        <tr><td>Drill-down</td><td>Goes to finer detail</td><td>Yearly to monthly</td></tr>
-        <tr><td>Slice</td><td>Fixes one dimension</td><td>Only Q1 sales</td></tr>
-        <tr><td>Dice</td><td>Selects ranges on several dimensions</td><td>Two products, two regions, two quarters</td></tr>
-        <tr><td>Pivot</td><td>Rotates the view</td><td>Swap rows and columns</td></tr>
-      </table>
-
-      <h4>4. Real-world example</h4>
-      <p>A manager sees national sales by year (roll-up), drills into a weak region, slices to one quarter, dices to two products, and pivots to compare products against regions.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>3. Point-wise explanation: hardware components</h4>
       <ul>
-        <li><b>Advantages:</b> intuitive analysis, quick answers, no programming needed for each view.</li>
-        <li><b>Disadvantages:</b> too many views can confuse; depends on well-designed hierarchies.</li>
-        <li><b>Applications:</b> management reporting, sales and operations analysis.</li>
+        <li><b>Processors and memory:</b> enough CPU and RAM for large joins and aggregations, often in parallel.</li>
+        <li><b>Storage:</b> disk arrays with RAID for speed and redundancy; SAN or NAS for shared access.</li>
+        <li><b>Network:</b> bandwidth for loads and user queries; firewall for security.</li>
+        <li><b>ETL and OLAP servers:</b> separate from the query server to avoid interference.</li>
+        <li><b>Backup hardware:</b> tape or cloud backup storage.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> Short note: OLAP queries and operations. (Dec 2025 Q8a)</div>
+      <h4>4. Operational design: key decisions</h4>
+      <ul>
+        <li><b>Load window:</b> the time each night when the warehouse is loaded and not queried.</li>
+        <li><b>Refresh policy:</b> full, incremental or near-real-time refresh.</li>
+        <li><b>Capacity planning:</b> data growth per year, peak users and query time limits.</li>
+        <li><b>Monitoring:</b> job status, storage, query times and alerts.</li>
+      </ul>
+
+      <h4>5. Comparison table: sizing factors</h4>
+      <table>
+        <tr><th>Factor</th><th>Design question</th><th>Typical choice</th></tr>
+        <tr><td>Data growth</td><td>How much per year?</td><td>Scalable storage, partitions</td></tr>
+        <tr><td>Load time</td><td>How long is the batch?</td><td>Parallel ETL</td></tr>
+        <tr><td>Query users</td><td>How many at peak?</td><td>Separate BI servers</td></tr>
+        <tr><td>Availability</td><td>How much downtime allowed?</td><td>Redundant storage and servers</td></tr>
+      </table>
+
+      <h4>6. Real-world example</h4>
+      <p>A retail chain loads sales every night from 2 a.m. to 4 a.m. Dashboards are available from 6 a.m. A separate BI server handles user queries, so the ETL server is never slowed by dashboards.</p>
+
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> stable performance; clear load window; room to grow; separate workloads.</li>
+        <li><b>Disadvantages:</b> high cost; capacity planning is hard to get right; many components to maintain.</li>
+        <li><b>Applications:</b> enterprise warehouses, bank reporting, retail analytics, government data platforms.</li>
+      </ul>
+
+      <h4>8. Conclusion</h4>
+      <p>Good hardware and operational design keep the warehouse fast, available and ready for the next load.</p>
+      <div class="pq"><b>Likely questions:</b> Explain the role of hardware components in the operational design of a data warehouse. (Dec 2025 Q3b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>2.3 Data warehouse hardware and operational design</span><span class="pri h">High</span></summary>
+    <summary><span>2.5 Security, Backup and Recovery</span><span class="pri vh">Very High · PYQ Dec 2025 Q3(a)</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Operational design</b> is the planning of hardware, software, security, backup and monitoring so the warehouse runs reliably for its users. Hardware must handle large loads, big storage and parallel queries.</p>
+      <p>Security protects warehouse data from unauthorised access and change. <b>Backup</b> copies data so it can be restored. <b>Recovery</b> brings the warehouse back to a consistent state after a failure.</p>
 
-      <h4>2. Labelled diagram</h4>
+      <h4>2. Boxed labelled diagram</h4>
 <pre>
-  USERS / BI TOOLS
-        |
-  NETWORK (switches, firewalls)
-        |
-  +-----------------+     +------------------+
-  | DATABASE SERVER |<--->| STORAGE (RAID,   |
-  | CPU, RAM, OS    |     | SAN / NAS)        |
-  +-----------------+     +------------------+
-        |
-  ETL SERVER  |  BACKUP SERVER / TAPE  |  MONITORING
++-------------------------------------------------------------------------+
+|                 SECURITY, BACKUP AND RECOVERY                           |
+|                                                                         |
+|  SECURITY                                                               |
+|   Users --> authentication --> role-based access --> audit log          |
+|                                                                         |
+|  BACKUP                                                                 |
+|   Full backup (weekly) + incremental (daily) --> offsite copy           |
+|                                                                         |
+|  RECOVERY                                                               |
+|   Failure --> restore last full backup --> apply incrementals           |
+|           --> reload missed loads from source --> verify                |
++-------------------------------------------------------------------------+
 </pre>
 
-      <h4>3. Role of hardware components</h4>
+      <h4>3. Point-wise explanation</h4>
       <ul>
-        <li><b>Processors:</b> parallel processing for large queries (SMP or MPP systems).</li>
-        <li><b>Memory:</b> caches frequently used data and aggregates.</li>
-        <li><b>Storage:</b> RAID for speed and fault tolerance; SAN or NAS for shared, scalable storage.</li>
-        <li><b>Network:</b> high-bandwidth links between sources, ETL and users.</li>
-        <li><b>Backup devices:</b> tape libraries or disk targets for recovery copies.</li>
+        <li><b>Access control:</b> roles decide who sees which tables and columns; sensitive fields are masked.</li>
+        <li><b>Encryption:</b> data at rest and in transit.</li>
+        <li><b>Audit:</b> logs record who queried or changed what.</li>
+        <li><b>Full backup:</b> the complete warehouse, done at intervals.</li>
+        <li><b>Incremental backup:</b> only changes since the last backup, saving time and space.</li>
+        <li><b>Recovery strategies:</b> restore from backup, roll forward logs, reload from source, and check counts after restore.</li>
       </ul>
 
-      <h4>4. Real-world example</h4>
-      <p>A retail warehouse uses RAID-10 disks for fast reads, separate ETL servers so loading does not slow reports, and a backup server that copies data every night.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> performance, reliability, easy scaling.</li>
-        <li><b>Disadvantages:</b> high cost; hardware fails and must be maintained.</li>
-        <li><b>Applications:</b> enterprise, government and banking warehouses.</li>
-      </ul>
-
-      <div class="pq"><b>Likely questions:</b> Explain the role of hardware components in operational design of a data warehouse. (Dec 2025 Q3b)</div>
-    </div>
-  </details>
-
-  <details class="topic">
-    <summary><span>2.4 Security, backup and recovery strategies</span><span class="pri vh">Very High</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Security</b> protects warehouse data from unauthorised access. <b>Backup</b> makes copies of data; <b>recovery</b> restores the warehouse after a failure, error or attack.</p>
-
-      <h4>2. Security measures</h4>
-      <ul>
-        <li>Role-based access control; row- and column-level restrictions.</li>
-        <li>Encryption of data at rest and in transit; audit logs of queries.</li>
-        <li>Firewalls and network segmentation between sources, ETL and users.</li>
-      </ul>
-
-      <h4>3. Backup types</h4>
+      <h4>4. Comparison table: backup types</h4>
       <table>
-        <tr><th>Type</th><th>What is copied</th><th>Speed to back up</th><th>Speed to restore</th></tr>
-        <tr><td>Full</td><td>Everything</td><td>Slowest</td><td>Fastest (one set)</td></tr>
-        <tr><td>Incremental</td><td>Changes since last backup of any kind</td><td>Fast</td><td>Slow (needs whole chain)</td></tr>
-        <tr><td>Differential</td><td>Changes since last full backup</td><td>Medium</td><td>Medium (full + one diff)</td></tr>
+        <tr><th>Type</th><th>What it copies</th><th>Restore speed</th><th>Storage use</th></tr>
+        <tr><td>Full</td><td>Everything</td><td>Fast</td><td>High</td></tr>
+        <tr><td>Incremental</td><td>Changes since last backup</td><td>Slower (needs chain)</td><td>Low</td></tr>
+        <tr><td>Differential</td><td>Changes since last full</td><td>Medium</td><td>Medium</td></tr>
       </table>
-
-      <h4>4. Recovery strategies</h4>
-      <ul>
-        <li><b>Restore from the latest full backup</b>, then apply incremental or differential backups.</li>
-        <li><b>Log replay:</b> apply transaction logs to reach the exact time before failure (point-in-time recovery).</li>
-        <li><b>Replication and a disaster recovery site:</b> a standby copy takes over if the main site fails.</li>
-        <li><b>Cold, warm and hot standby:</b> from slow and cheap to fast and costly.</li>
-      </ul>
 
       <h4>5. Real-world example</h4>
-      <p>A bank takes a full backup each Sunday, differential backups on other nights and keeps transaction logs. After a disk failure on Wednesday, it restores Sunday's full backup, applies Tuesday's differential, and replays logs to the failure time.</p>
+      <p>A bank's warehouse is corrupted on a Monday. The team restores Sunday's full backup, applies Monday's incremental backup, then reloads the missed Monday feed from source systems and checks the row counts.</p>
 
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> data is protected, downtime is shorter, compliance is supported.</li>
-        <li><b>Disadvantages:</b> backups use storage and time; recovery tests are often skipped.</li>
-        <li><b>Applications:</b> banks, hospitals, government data, any business warehouse.</li>
+        <li><b>Advantages:</b> protects data; supports audit and compliance; reduces downtime.</li>
+        <li><b>Disadvantages:</b> backups cost storage; large restores take hours; security rules add admin work.</li>
+        <li><b>Applications:</b> banking, healthcare, government and any regulated warehouse.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> Describe backup and recovery strategies in data warehouse environments. (Dec 2025 Q3a)</div>
+      <h4>7. Conclusion</h4>
+      <p>Security stops unauthorised use, backup keeps copies, and recovery restores service. All three are needed for a dependable warehouse.</p>
+      <div class="pq"><b>Likely questions:</b> Describe backup and recovery strategies in a data warehouse environment. (Dec 2025 Q3a)</div>
     </div>
   </details>
 </section>
 
 <!-- ================= UNIT 3 ================= -->
 <section id="u3">
-  <h2>Unit III · Data and data mining introduction</h2>
-  <p class="small">Core concepts: data types, similarity, summary statistics, data mining vs KDD, and fuzzy logic.</p>
+  <h2>Unit III · Introduction to Data and Data Mining</h2>
+  <p class="small">Syllabus: data types, quality of data, data preprocessing, similarity measures, summary statistics and distributions, basic mining tasks, data mining vs KDD, issues in data mining, fuzzy sets and fuzzy logic. Written from general knowledge, not yet verified against a source.</p>
 
   <details class="topic" open>
-    <summary><span>3.1 Data types, quality of data and data preprocessing</span><span class="pri h">High</span></summary>
+    <summary><span>3.1 Data Types and Quality of Data</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>Data mining works on <b>attributes</b> of <b>objects</b>. An attribute's <b>type</b> decides which operations and statistics make sense, and <b>data quality</b> decides how far results can be trusted.</p>
+      <p>Mining starts with knowing the <b>type</b> of each attribute and the <b>quality</b> of the values. The type decides which statistics and distances make sense. The quality decides whether results can be trusted.</p>
 
-      <h4>2. Data types</h4>
-      <table>
-        <tr><th>Type</th><th>Meaning</th><th>Example</th><th>Valid operations</th></tr>
-        <tr><td>Nominal</td><td>Names, categories</td><td>Colour, city</td><td>Equal or not</td></tr>
-        <tr><td>Ordinal</td><td>Ordered categories</td><td>Grade A, B, C</td><td>Order, median</td></tr>
-        <tr><td>Interval</td><td>Ordered, equal gaps, no true zero</td><td>Temperature in °C</td><td>Difference, mean</td></tr>
-        <tr><td>Ratio</td><td>Ordered, equal gaps, true zero</td><td>Height, income</td><td>All arithmetic</td></tr>
-      </table>
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|                          DATA TYPES                                     |
+|                                                                         |
+|  Nominal  : names/codes, no order      (colour, city, product ID)       |
+|  Ordinal  : ordered categories         (grade A, B, C; rating 1 to 5)   |
+|  Interval : ordered, equal gaps, no true zero (temperature in C)        |
+|  Ratio    : ordered, equal gaps, true zero   (age, salary, weight)      |
+|                                                                         |
+|  Binary   : two states (yes/no, 0/1), symmetric or asymmetric           |
++-------------------------------------------------------------------------+
+</pre>
 
-      <h4>3. Quality of data</h4>
+      <h4>3. Point-wise explanation: quality problems</h4>
       <ul>
-        <li><b>Accuracy</b> (correct values), <b>completeness</b> (no gaps), <b>consistency</b> (same across sources), <b>timeliness</b>, <b>validity</b>, <b>uniqueness</b>.</li>
-        <li><b>Problems:</b> noise, outliers, missing values, duplicates.</li>
+        <li><b>Accuracy:</b> values are wrong (age = 250).</li>
+        <li><b>Completeness:</b> values missing.</li>
+        <li><b>Consistency:</b> same fact recorded differently.</li>
+        <li><b>Timeliness and believability:</b> data is old or not trusted by users.</li>
+        <li><b>Noise and outliers:</b> random errors and extreme values.</li>
       </ul>
 
-      <h4>4. Preprocessing</h4>
-      <p>Same steps as in topic 1.2: cleaning, integration, transformation and reduction, applied before mining.</p>
+      <h4>4. Comparison table: attribute types</h4>
+      <table>
+        <tr><th>Type</th><th>Order?</th><th>Meaningful difference?</th><th>Meaningful ratio?</th><th>Example</th></tr>
+        <tr><td>Nominal</td><td>No</td><td>No</td><td>No</td><td>Blood group</td></tr>
+        <tr><td>Ordinal</td><td>Yes</td><td>No</td><td>No</td><td>Satisfaction level</td></tr>
+        <tr><td>Interval</td><td>Yes</td><td>Yes</td><td>No</td><td>Temperature</td></tr>
+        <tr><td>Ratio</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Income</td></tr>
+      </table>
 
-      <h4>5. Example</h4>
-      <p>A hospital dataset has blood pressure (ratio), blood group (nominal) and disease severity (ordinal). Before mining, missing blood pressure values are filled and severity is encoded as 1, 2, 3.</p>
+      <h4>5. Real-world example</h4>
+      <p>A hospital dataset holds blood group (nominal), pain score 1 to 10 (ordinal), body temperature (interval) and weight (ratio). Averaging blood group makes no sense, but averaging weight does.</p>
 
-      <div class="pq"><b>Likely questions:</b> Explain data types and quality of data with examples.</div>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> correct choice of methods; trustworthy results.</li>
+        <li><b>Disadvantages:</b> quality checks take time; some errors cannot be fixed without the source.</li>
+        <li><b>Applications:</b> healthcare, finance, census data, sensor data.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Knowing data types and quality decides which methods to use and how far to trust the output.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.2 Similarity measures and their role in clustering and classification</span><span class="pri vh">Very High</span></summary>
+    <summary><span>3.2 Similarity Measures</span><span class="pri vh">Very High · PYQ Dec 2025 Q4(b)</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>A <b>similarity measure</b> gives a number showing how alike two objects are (higher = more alike). A <b>dissimilarity or distance</b> does the opposite (lower = more alike). Both drive clustering and k-NN classification.</p>
+      <p>A <b>similarity measure</b> gives a number showing how alike two records are. A <b>distance</b> is the opposite: a small distance means high similarity. These measures drive clustering (grouping similar records) and classification (k-NN).</p>
 
-      <h4>2. Common measures</h4>
-      <table>
-        <tr><th>Measure</th><th>Formula idea</th><th>Used for</th></tr>
-        <tr><td>Euclidean distance</td><td>Square root of sum of squared differences</td><td>Numeric data, k-means</td></tr>
-        <tr><td>Manhattan distance</td><td>Sum of absolute differences</td><td>Numeric data, grid-like data</td></tr>
-        <tr><td>Minkowski distance</td><td>General form; Euclidean (p=2), Manhattan (p=1)</td><td>Numeric data</td></tr>
-        <tr><td>Cosine similarity</td><td>Cosine of the angle between vectors</td><td>Text, documents</td></tr>
-        <tr><td>Jaccard similarity</td><td>Common items / all items</td><td>Binary and set data</td></tr>
-        <tr><td>Hamming distance</td><td>Number of positions that differ</td><td>Categorical, binary strings</td></tr>
-      </table>
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|                       SIMILARITY AND DISTANCE                           |
+|                                                                         |
+|  Record A (x1, y1)  ----- distance d ----- Record B (x2, y2)            |
+|                                                                         |
+|  Euclidean  : d = sqrt( sum (ai - bi)^2 )                               |
+|  Manhattan  : d = sum |ai - bi|                                         |
+|  Minkowski  : d = ( sum |ai - bi|^p )^(1/p)                              |
+|  Cosine     : sim = (A . B) / (|A| |B|)                                  |
+|  Jaccard    : sim = |A intersect B| / |A union B|   (binary data)       |
++-------------------------------------------------------------------------+
+</pre>
 
-      <h4>3. Role in clustering and classification</h4>
+      <h4>3. Point-wise explanation</h4>
       <ul>
-        <li><b>Clustering:</b> groups objects whose distances are small; the measure decides the shape of clusters.</li>
-        <li><b>Classification (k-NN):</b> the class of a new point comes from its nearest neighbours under the chosen measure.</li>
+        <li><b>Euclidean:</b> straight-line distance; sensitive to scale, so normalise first.</li>
+        <li><b>Manhattan:</b> sum of absolute differences; good for grid-like data.</li>
+        <li><b>Minkowski:</b> general form; p = 1 gives Manhattan and p = 2 gives Euclidean.</li>
+        <li><b>Cosine:</b> compares direction, not size; used for text and document vectors.</li>
+        <li><b>Jaccard:</b> overlap of two sets; used for binary attributes such as "bought item".</li>
       </ul>
 
-      <h4>4. Example</h4>
-      <p>Two customers with purchase vectors (2, 0, 5) and (1, 0, 4) have a small Euclidean distance, so they fall in the same cluster.</p>
+      <h4>4. Worked example</h4>
+      <p>A = (1, 2), B = (4, 6). Euclidean = sqrt(3^2 + 4^2) = 5. Manhattan = 3 + 4 = 7. For binary sets A = {milk, bread, egg}, B = {milk, bread, tea}: Jaccard = 2 / 4 = 0.5.</p>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>5. Role in clustering and classification</h4>
       <ul>
-        <li><b>Advantages:</b> simple, meaningful for many data types.</li>
-        <li><b>Disadvantages:</b> scale-sensitive (normalise first); high dimensions make distances less useful.</li>
-        <li><b>Applications:</b> recommender systems, document search, customer segmentation.</li>
+        <li><b>Clustering:</b> records with small distance are placed in the same cluster.</li>
+        <li><b>Classification:</b> k-NN assigns a new record the class of its nearest neighbours, using distance.</li>
       </ul>
 
+      <h4>6. Real-world example</h4>
+      <p>An online store groups customers by purchase history. Customers with similar baskets have a small Jaccard distance and are placed in one segment for targeted offers.</p>
+
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> simple; intuitive; works for clustering and classification.</li>
+        <li><b>Disadvantages:</b> scale-sensitive; struggles with high dimensions; the wrong measure gives wrong groups.</li>
+        <li><b>Applications:</b> document clustering, recommendation, image search, customer segmentation.</li>
+      </ul>
+
+      <h4>8. Conclusion</h4>
+      <p>Similarity measures turn "how alike" into a number, which is what clustering and k-NN need.</p>
       <div class="pq"><b>Likely questions:</b> Describe similarity measures and their role in clustering and classification. (Dec 2025 Q4b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.3 Summary statistics and data distributions</span><span class="pri vh">Very High</span></summary>
+    <summary><span>3.3 Summary Statistics and Data Distributions</span><span class="pri vh">Very High · PYQ Dec 2025 Q8(b)</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Summary statistics</b> describe a dataset with a few numbers. <b>Data distribution</b> describes how values spread across their range.</p>
+      <p><b>Summary statistics</b> describe a dataset with a few numbers: where the values centre, how spread out they are, and their shape. A <b>distribution</b> shows how often each value or range occurs.</p>
 
-      <h4>2. Key measures</h4>
-      <table>
-        <tr><th>Measure</th><th>Meaning</th></tr>
-        <tr><td>Mean</td><td>Average value</td></tr>
-        <tr><td>Median</td><td>Middle value when sorted</td></tr>
-        <tr><td>Mode</td><td>Most frequent value</td></tr>
-        <tr><td>Range, variance, standard deviation</td><td>How spread out values are</td></tr>
-        <tr><td>Quartiles, IQR</td><td>Middle 50% spread (Q3 minus Q1)</td></tr>
-      </table>
-
-      <h4>3. Distributions</h4>
+      <h4>2. Boxed labelled diagram</h4>
 <pre>
-  Symmetric (normal):  mean = median = mode   (bell shape)
-  Right-skewed:        mean > median          (long tail to the right)
-  Left-skewed:         mean < median          (long tail to the left)
-  Boxplot: min | Q1 | median | Q3 | max, outliers shown as points
++-------------------------------------------------------------------------+
+|                    SUMMARY STATISTICS                                   |
+|                                                                         |
+|  CENTRE:   mean (average), median (middle), mode (most frequent)        |
+|  SPREAD:   range, variance, standard deviation, IQR (Q3 - Q1)           |
+|  SHAPE:    skewness (lean), kurtosis (peakedness)                       |
+|                                                                         |
+|  Box plot:   min | Q1 |----[ median ]----| Q3 | max   (outliers marked)  |
++-------------------------------------------------------------------------+
 </pre>
 
-      <h4>4. Example</h4>
-      <p>For salaries 20, 22, 25, 30, 200 (in thousands), the mean is 59.4 but the median is 25. The mean is pulled up by one outlier, so the median better describes a typical salary.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>3. Point-wise explanation</h4>
       <ul>
-        <li><b>Advantages:</b> quick overview, finds outliers and skew.</li>
-        <li><b>Disadvantages:</b> summaries hide shape; mean is sensitive to outliers.</li>
-        <li><b>Applications:</b> data profiling before mining, quality checks, reporting.</li>
+        <li><b>Mean</b> is pulled by outliers; <b>median</b> is robust.</li>
+        <li><b>Standard deviation</b> is the typical distance from the mean.</li>
+        <li><b>IQR</b> (Q3 minus Q1) holds the middle half of data; values beyond 1.5 x IQR are outliers.</li>
+        <li><b>Skewness:</b> positive means a long right tail; zero means symmetric.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> Short note: Summary statistics and data distributions. (Dec 2025 Q8b)</div>
+      <h4>4. Worked example</h4>
+      <p>Values: 2, 4, 4, 6, 9. Mean = 25 / 5 = 5. Median = 4. Mode = 4. Range = 9 - 2 = 7. Variance (population) = ((2-5)^2 + (4-5)^2 + (4-5)^2 + (6-5)^2 + (9-5)^2) / 5 = (9 + 1 + 1 + 1 + 16) / 5 = 5.6.</p>
+
+      <h4>5. Comparison table: centre measures</h4>
+      <table>
+        <tr><th>Measure</th><th>Best when</th><th>Weakness</th></tr>
+        <tr><td>Mean</td><td>Symmetric data</td><td>Sensitive to outliers</td></tr>
+        <tr><td>Median</td><td>Skewed data</td><td>Ignores exact values</td></tr>
+        <tr><td>Mode</td><td>Categorical data</td><td>May be absent or multiple</td></tr>
+      </table>
+
+      <h4>6. Real-world example</h4>
+      <p>Average house prices in a city are pulled up by a few luxury sales. The median price gives a truer picture of what a typical buyer pays.</p>
+
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> quick overview; detects outliers and skew; guides preprocessing.</li>
+        <li><b>Disadvantages:</b> a few numbers can hide the true shape; outliers distort the mean.</li>
+        <li><b>Applications:</b> data exploration, quality checks, reporting, model input choices.</li>
+      </ul>
+
+      <h4>8. Conclusion</h4>
+      <p>Summary statistics and distribution shapes are the first step in any mining project: they show what the data looks like before a model is built.</p>
+      <div class="pq"><b>Likely questions:</b> Explain summary statistics and data distributions with an example. (Dec 2025 Q8b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.4 Data mining, KDD, basic mining tasks and issues</span><span class="pri vh">Very High</span></summary>
+    <summary><span>3.4 Data Preprocessing (Summary for Mining)</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Data mining</b> is the extraction of useful, previously unknown patterns from large datasets. <b>Knowledge discovery in databases (KDD)</b> is the whole process that turns raw data into knowledge; data mining is its core step.</p>
+      <p>For mining, preprocessing uses the same four steps as in Unit I: cleaning, integration, transformation and reduction. This topic focuses on the mining side: what each step does to the data before a model sees it.</p>
 
-      <h4>2. Labelled diagram: KDD process</h4>
+      <h4>2. Boxed labelled diagram</h4>
 <pre>
-  DATABASES
-     |
-  1. SELECTION       : pick relevant data
-     |
-  2. PREPROCESSING   : clean and integrate
-     |
-  3. TRANSFORMATION  : reduce and encode
-     |
-  4. DATA MINING     : find patterns (the core step)
-     |
-  5. INTERPRETATION  : evaluate and visualise
-     |
-  KNOWLEDGE
++-------------------------------------------------------------------------+
+|              PREPROCESSING BEFORE MINING                                |
+|                                                                         |
+|  Raw data --> cleaning --> integration --> transformation --> reduction |
+|                                                                         |
+|  Cleaning      : fix missing and noisy values                           |
+|  Integration   : one table from many sources                            |
+|  Transformation: normalise (0 to 1), discretise, construct attributes   |
+|  Reduction     : fewer attributes or rows, same patterns                |
++-------------------------------------------------------------------------+
 </pre>
 
-      <h4>3. Data mining vs KDD</h4>
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li>Distance-based methods (k-NN, clustering) need <b>normalised</b> data, otherwise large-scale attributes dominate.</li>
+        <li>Mining algorithms need <b>complete</b> records, so missing values must be handled first.</li>
+        <li>Large data is <b>reduced</b> by sampling or attribute selection before expensive mining.</li>
+      </ul>
+
+      <h4>4. Real-world example</h4>
+      <p>Before clustering customers by age and income, the analyst normalises both to 0 to 1, so income does not dominate age in the distance calculation.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> better model accuracy; faster mining.</li>
+        <li><b>Disadvantages:</b> wrong preprocessing can change results; time-consuming.</li>
+        <li><b>Applications:</b> every mining task in this unit.</li>
+      </ul>
+
+      <h4>6. Conclusion</h4>
+      <p>Mining quality depends on the preprocessing done before it. See Unit I, topics 1.4 to 1.8, for the full techniques.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.5 Basic Data Mining Tasks</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Data mining</b> is the extraction of useful patterns from large data. Its basic tasks are classification, regression, clustering, association rule mining, anomaly detection and sequential pattern mining.</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|                         BASIC MINING TASKS                              |
+|                                                                         |
+|  Classification : predict a category          (spam / not spam)         |
+|  Regression     : predict a number            (house price)             |
+|  Clustering     : group similar records       (customer segments)       |
+|  Association    : find co-occurring items     (bread -> butter)         |
+|  Anomaly detect : find unusual records        (fraud transactions)      |
+|  Sequential     : find ordered events         (phone then case)         |
++-------------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Supervised tasks</b> (classification, regression) learn from labelled examples.</li>
+        <li><b>Unsupervised tasks</b> (clustering, association) find structure without labels.</li>
+      </ul>
+
+      <h4>4. Comparison table</h4>
       <table>
-        <tr><th>Basis</th><th>KDD</th><th>Data mining</th></tr>
-        <tr><td>Scope</td><td>Whole process</td><td>One step (pattern extraction)</td></tr>
-        <tr><td>Includes</td><td>Selection, cleaning, mining, evaluation</td><td>Algorithms that find patterns</td></tr>
-        <tr><td>Output</td><td>Validated knowledge</td><td>Patterns, rules, clusters</td></tr>
+        <tr><th>Task</th><th>Output</th><th>Labels needed?</th></tr>
+        <tr><td>Classification</td><td>Class</td><td>Yes</td></tr>
+        <tr><td>Regression</td><td>Number</td><td>Yes</td></tr>
+        <tr><td>Clustering</td><td>Groups</td><td>No</td></tr>
+        <tr><td>Association</td><td>Rules</td><td>No</td></tr>
       </table>
 
-      <h4>4. Basic data mining tasks</h4>
+      <h4>5. Real-world example</h4>
+      <p>A bank uses classification to label loan applicants low or high risk, regression to estimate the credit limit, and anomaly detection to flag suspicious transactions.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Classification:</b> assign a known class (spam or not).</li>
-        <li><b>Regression:</b> predict a number (house price).</li>
-        <li><b>Clustering:</b> group similar objects without labels.</li>
-        <li><b>Association rule mining:</b> find items bought together.</li>
-        <li><b>Anomaly detection:</b> find unusual records (fraud).</li>
+        <li><b>Advantages:</b> covers most business questions; each task has mature methods.</li>
+        <li><b>Disadvantages:</b> needs the right task for the question; labels are costly for supervised tasks.</li>
+        <li><b>Applications:</b> banking, retail, healthcare, telecom, web analytics.</li>
       </ul>
 
-      <h4>5. Issues in data mining</h4>
+      <h4>7. Conclusion</h4>
+      <p>Choosing the right mining task is the first decision in any project.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.6 Data Mining vs Knowledge Discovery in Databases (KDD)</span><span class="pri vh">Very High · PYQ Dec 2025 Q4(a)</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>KDD</b> (Knowledge Discovery in Databases) is the whole process of turning raw data into useful knowledge. <b>Data mining</b> is one step of KDD: the step that applies algorithms to find patterns.</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|                  KDD PROCESS (DATA MINING IS ONE STEP)                  |
+|                                                                         |
+|  1. Selection      : pick relevant data                                 |
+|  2. Preprocessing  : clean, integrate                                   |
+|  3. Transformation : normalise, reduce                                  |
+|  4. DATA MINING    : apply algorithms, find patterns  <-- this step     |
+|  5. Interpretation : evaluate, visualise, decide                        |
+|                                                                         |
+|  Output: knowledge                                                      |
++-------------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
       <ul>
-        <li>Data quality and missing values; high dimensionality.</li>
-        <li>Privacy and security; scalability to very large data.</li>
-        <li>Over-fitting (model learns noise); interpretability of results.</li>
+        <li><b>KDD</b> is the end-to-end process; <b>data mining</b> is the pattern-finding step inside it.</li>
+        <li>KDD includes business understanding, data preparation and evaluation; mining does not.</li>
       </ul>
 
-      <h4>6. Example and applications</h4>
-      <p>A supermarket runs KDD on till data: it selects last year's sales, cleans errors, mines frequent item sets, and interprets rules such as "bread and butter are bought together", which drive shelf placement.</p>
-      <p><b>Applications:</b> banking, retail, healthcare, telecom, science.</p>
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>KDD</th><th>Data mining</th></tr>
+        <tr><td>Scope</td><td>Whole process</td><td>One step</td></tr>
+        <tr><td>Output</td><td>Validated knowledge</td><td>Patterns or models</td></tr>
+        <tr><td>Includes</td><td>Selection, preprocessing, evaluation</td><td>Algorithms only</td></tr>
+      </table>
 
+      <h4>5. Real-world example</h4>
+      <p>A retailer's KDD project selects 2 years of sales, cleans it, runs association mining (data mining), then checks with managers which rules are useful before acting on them.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> a structured route from data to decision.</li>
+        <li><b>Disadvantages:</b> many steps take more time than mining itself.</li>
+        <li><b>Applications:</b> any knowledge project in business, science or health.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Data mining is the engine inside KDD. KDD is the full process that makes the result useful.</p>
       <div class="pq"><b>Likely questions:</b> Define data mining and differentiate it from knowledge discovery in databases. (Dec 2025 Q4a)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.5 Fuzzy sets and fuzzy logic</span><span class="pri h">High</span></summary>
+    <summary><span>3.7 Issues in Data Mining</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>In a <b>crisp set</b>, an element is either in (1) or out (0). In a <b>fuzzy set</b>, each element has a <b>membership degree</b> between 0 and 1. <b>Fuzzy logic</b> reasons with such degrees, which suits vague ideas like "warm" or "high".</p>
+      <p>Data mining faces technical, data and social issues that can reduce the accuracy or usefulness of results.</p>
 
-      <h4>2. Membership example</h4>
+      <h4>2. Boxed labelled diagram</h4>
 <pre>
-  Temperature "warm" membership:
-  1.0 |          /\
-      |         /  \
-  0.5 |        /    \
-      |       /      \
-  0.0 +------/--------\------ temperature
-            20   25   30
-  Triangular membership function: rises 20->25, falls 25->30
++-------------------------------------------------------------------------+
+|                         ISSUES IN DATA MINING                           |
+|                                                                         |
+|  DATA ISSUES       : quality, missing values, high dimensionality       |
+|  METHOD ISSUES     : overfitting, scalability, choice of algorithm      |
+|  INTERACTION       : user interface, interpretability of results        |
+|  SOCIAL ISSUES     : privacy, security, misuse of personal data         |
++-------------------------------------------------------------------------+
 </pre>
 
-      <h4>3. Comparison</h4>
-      <table>
-        <tr><th>Basis</th><th>Crisp logic</th><th>Fuzzy logic</th></tr>
-        <tr><td>Truth values</td><td>0 or 1</td><td>Any value from 0 to 1</td></tr>
-        <tr><td>Boundaries</td><td>Sharp</td><td>Gradual</td></tr>
-        <tr><td>Use</td><td>Exact rules</td><td>Vague, human-like rules</td></tr>
-      </table>
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Overfitting:</b> the model learns noise and fails on new data.</li>
+        <li><b>Scalability:</b> algorithms slow down on very large data.</li>
+        <li><b>High dimensions:</b> many attributes make distances meaningless.</li>
+        <li><b>Privacy:</b> mining personal data can expose individuals.</li>
+        <li><b>Interpretability:</b> results must be understood by decision-makers.</li>
+      </ul>
 
-      <h4>4. Example</h4>
-      <p>A fuzzy rule: IF temperature is high AND humidity is high THEN fan speed is high. Membership values decide how strongly each rule fires.</p>
+      <h4>4. Real-world example</h4>
+      <p>A health insurer's model fits its training data perfectly but fails on new patients. The cause is overfitting, and the fix is a validation set and simpler rules.</p>
 
       <h4>5. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> handles uncertainty; easy to explain rules.</li>
-        <li><b>Disadvantages:</b> membership functions are chosen by experts; tuning is needed.</li>
-        <li><b>Applications:</b> control systems, washing machines, data mining with vague attributes.</li>
+        <li><b>Advantages (of addressing issues):</b> more reliable and fair results.</li>
+        <li><b>Disadvantages (of the issues):</b> wasted effort; wrong decisions; legal risk.</li>
+        <li><b>Applications:</b> every real mining project.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> Introduce fuzzy sets and fuzzy logic with a membership example.</div>
+      <h4>6. Conclusion</h4>
+      <p>Data quality, algorithm choice, scale and privacy must be managed together for mining to be useful and responsible.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.8 Introduction to Fuzzy Sets and Fuzzy Logic</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>In classical (crisp) sets, an item either belongs or does not. A <b>fuzzy set</b> gives each item a <b>membership degree</b> between 0 and 1. <b>Fuzzy logic</b> reasons with such degrees, which suits vague human concepts like "warm" or "young".</p>
+
+      <h4>2. Boxed labelled diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|                     CRISP vs FUZZY MEMBERSHIP (AGE)                     |
+|                                                                         |
+|  Membership                                                             |
+|   1.0 |          ______________                                          |
+|       |         /              \                                         |
+|   0.5 |        /   "Young"       \___                                    |
+|       |       /                       \                                  |
+|   0.0 |______/                          \_____________                   |
+|       +-------+-------+-------+-------+-------+------> age             |
+|               20      30      40      50      60                       |
+|  A person aged 35 is "young" to degree 0.75 (fuzzy), not 1 or 0 (crisp) |
++-------------------------------------------------------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Membership function:</b> maps a value to a degree from 0 to 1.</li>
+        <li><b>Fuzzy operations:</b> AND = minimum; OR = maximum; NOT = 1 minus the value.</li>
+        <li><b>Fuzzy rules:</b> IF temperature is high THEN fan speed is fast.</li>
+      </ul>
+
+      <h4>4. Comparison table: crisp vs fuzzy</h4>
+      <table>
+        <tr><th>Basis</th><th>Crisp set</th><th>Fuzzy set</th></tr>
+        <tr><td>Membership</td><td>0 or 1</td><td>Any value from 0 to 1</td></tr>
+        <tr><td>Boundary</td><td>Sharp</td><td>Gradual</td></tr>
+        <tr><td>Suits</td><td>Exact rules</td><td>Vague human concepts</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>An air conditioner uses a fuzzy rule: IF the room is hot AND humidity is high THEN cooling is strong. It adjusts smoothly instead of switching on and off at a fixed temperature.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> handles vagueness; smooth control; easy rules.</li>
+        <li><b>Disadvantages:</b> membership functions must be chosen by experts; tuning takes effort.</li>
+        <li><b>Applications:</b> air conditioners, washing machines, fuzzy classification in mining, decision support.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Fuzzy sets let mining and control systems use vague, human-style rules instead of sharp cut-offs.</p>
     </div>
   </details>
 </section>
