@@ -1434,405 +1434,534 @@
 <!-- ================= UNIT 3 ================= -->
 <section id="u3">
   <h2>Unit III · Introduction to Data and Data Mining</h2>
-  <p class="small">Syllabus: data types, quality of data, data preprocessing, similarity measures, summary statistics and distributions, basic mining tasks, data mining vs KDD, issues in data mining, fuzzy sets and fuzzy logic. Written from general knowledge, not yet verified against a source.</p>
+  <p class="small">All 12 syllabus topics, RGPV 7-mark format. Source: your Unit 3 notes (paste). Numerical examples were rechecked.</p>
 
   <details class="topic" open>
-    <summary><span>3.1 Data Types and Quality of Data</span><span class="pri vh">Very High</span></summary>
+    <summary><span>3.1 Introduction to Data and Data Mining</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>Mining starts with knowing the <b>type</b> of each attribute and the <b>quality</b> of the values. The type decides which statistics and distances make sense. The quality decides whether results can be trusted.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p><b>Data</b> is a collection of raw facts, observations or records. <b>Data mining</b> is the process of discovering useful patterns, relationships, trends and knowledge from large volumes of data using statistical, mathematical and computational methods.</p>
+      <h4>2. Boxed diagram: basic data mining process</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                          DATA TYPES                                     |
-|                                                                         |
-|  Nominal  : names/codes, no order      (colour, city, product ID)       |
-|  Ordinal  : ordered categories         (grade A, B, C; rating 1 to 5)   |
-|  Interval : ordered, equal gaps, no true zero (temperature in C)        |
-|  Ratio    : ordered, equal gaps, true zero   (age, salary, weight)      |
-|                                                                         |
-|  Binary   : two states (yes/no, 0/1), symmetric or asymmetric           |
+|  1. Data collection  -->  2. Preprocessing  -->  3. Data mining         |
+|     (DB, files, web)      (clean, integrate,       (algorithms,         |
+|                            transform)               patterns)           |
+|                                  |                                      |
+|                                  v                                      |
+|  5. Knowledge presentation  <--  4. Pattern evaluation                  |
+|     (reports, charts,           (interestingness,                       |
+|      decisions)                 validation)                            |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation: quality problems</h4>
+      <h4>3. Point-wise: characteristics</h4>
       <ul>
-        <li><b>Accuracy:</b> values are wrong (age = 250).</li>
-        <li><b>Completeness:</b> values missing.</li>
-        <li><b>Consistency:</b> same fact recorded differently.</li>
-        <li><b>Timeliness and believability:</b> data is old or not trusted by users.</li>
-        <li><b>Noise and outliers:</b> random errors and extreme values.</li>
+        <li><b>Pattern discovery:</b> hidden patterns in large data.</li>
+        <li><b>Prediction:</b> future outcomes from history.</li>
+        <li><b>Classification:</b> assign objects to predefined classes.</li>
+        <li><b>Clustering:</b> group similar objects.</li>
+        <li><b>Association:</b> relationships between items.</li>
+        <li><b>Anomaly detection:</b> unusual records.</li>
       </ul>
-
-      <h4>4. Comparison table: attribute types</h4>
+      <h4>4. Components of a data mining system</h4>
       <table>
-        <tr><th>Type</th><th>Order?</th><th>Meaningful difference?</th><th>Meaningful ratio?</th><th>Example</th></tr>
-        <tr><td>Nominal</td><td>No</td><td>No</td><td>No</td><td>Blood group</td></tr>
-        <tr><td>Ordinal</td><td>Yes</td><td>No</td><td>No</td><td>Satisfaction level</td></tr>
-        <tr><td>Interval</td><td>Yes</td><td>Yes</td><td>No</td><td>Temperature</td></tr>
-        <tr><td>Ratio</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Income</td></tr>
+        <tr><th>Component</th><th>Role</th></tr>
+        <tr><td>Data sources</td><td>Databases, warehouses, files</td></tr>
+        <tr><td>Database server</td><td>Manages and retrieves data</td></tr>
+        <tr><td>Mining engine</td><td>Runs the algorithms</td></tr>
+        <tr><td>Pattern evaluation</td><td>Keeps useful patterns</td></tr>
+        <tr><td>Knowledge base</td><td>Stores domain knowledge and constraints</td></tr>
+        <tr><td>User interface</td><td>Lets users see and query results</td></tr>
       </table>
-
       <h4>5. Real-world example</h4>
-      <p>A hospital dataset holds blood group (nominal), pain score 1 to 10 (ordinal), body temperature (interval) and weight (ratio). Averaging blood group makes no sense, but averaging weight does.</p>
-
+      <p>An e-commerce site mines millions of transactions to find frequent products, predict buying behaviour, group customers, flag suspicious orders and recommend products.</p>
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> correct choice of methods; trustworthy results.</li>
-        <li><b>Disadvantages:</b> quality checks take time; some errors cannot be fixed without the source.</li>
-        <li><b>Applications:</b> healthcare, finance, census data, sensor data.</li>
+        <li><b>Advantages:</b> hidden information; better decisions; automation at scale.</li>
+        <li><b>Disadvantages:</b> needs clean data and skill; results can mislead if misread.</li>
+        <li><b>Applications:</b> banking and fraud, healthcare, education, retail, telecom, e-commerce recommendation.</li>
       </ul>
-
       <h4>7. Conclusion</h4>
-      <p>Knowing data types and quality decides which methods to use and how far to trust the output.</p>
+      <p>Data mining turns large raw data into patterns and knowledge for decisions.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.2 Similarity Measures</span><span class="pri vh">Very High · PYQ Dec 2025 Q4(b)</span></summary>
+    <summary><span>3.2 Types of Data</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>A <b>similarity measure</b> gives a number showing how alike two records are. A <b>distance</b> is the opposite: a small distance means high similarity. These measures drive clustering (grouping similar records) and classification (k-NN).</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p>Data types are the forms in which data is represented and stored. Each type needs different preprocessing, similarity measures and algorithms.</p>
+      <h4>2. Boxed diagram: classification</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                       SIMILARITY AND DISTANCE                           |
-|                                                                         |
-|  Record A (x1, y1)  ----- distance d ----- Record B (x2, y2)            |
-|                                                                         |
-|  Euclidean  : d = sqrt( sum (ai - bi)^2 )                               |
-|  Manhattan  : d = sum |ai - bi|                                         |
-|  Minkowski  : d = ( sum |ai - bi|^p )^(1/p)                              |
-|  Cosine     : sim = (A . B) / (|A| |B|)                                  |
-|  Jaccard    : sim = |A intersect B| / |A union B|   (binary data)       |
+|  DATA TYPES                                                             |
+|  Numerical   : discrete (count of students) | continuous (height, time) |
+|  Categorical : nominal (city, blood group)  | ordinal (low/med/high)     |
+|                binary (yes/no, 0/1; symmetric or asymmetric)            |
+|  By structure: structured (SQL tables) | semi-structured (JSON, XML)    |
+|                unstructured (text, images, audio, video)                |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
+      <h4>3. Measurement scales</h4>
+      <table>
+        <tr><th>Scale</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>Nominal</td><td>Categories, no order</td><td>Blood group</td></tr>
+        <tr><td>Ordinal</td><td>Ordered categories</td><td>Satisfaction level</td></tr>
+        <tr><td>Interval</td><td>Equal gaps, no true zero</td><td>Temperature in C</td></tr>
+        <tr><td>Ratio</td><td>Equal gaps, true zero</td><td>Weight, height</td></tr>
+      </table>
+      <p>Ratio data supports statements like "twice as much"; interval data does not, because it has no true zero.</p>
+      <h4>4. Real-world example</h4>
+      <p>A college database: name (nominal), roll number (identifier), age (numerical), CGPA (continuous), department (nominal), performance (ordinal), pass/fail (binary).</p>
+      <h4>5. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Euclidean:</b> straight-line distance; sensitive to scale, so normalise first.</li>
-        <li><b>Manhattan:</b> sum of absolute differences; good for grid-like data.</li>
-        <li><b>Minkowski:</b> general form; p = 1 gives Manhattan and p = 2 gives Euclidean.</li>
-        <li><b>Cosine:</b> compares direction, not size; used for text and document vectors.</li>
-        <li><b>Jaccard:</b> overlap of two sets; used for binary attributes such as "bought item".</li>
+        <li><b>Advantages:</b> right algorithm choice; better preprocessing; correct similarity and statistics.</li>
+        <li><b>Disadvantages:</b> mixed types need special handling; unstructured data needs extra steps.</li>
+        <li><b>Applications:</b> every mining project.</li>
       </ul>
+      <h4>6. Conclusion</h4>
+      <p>The data type decides how data is stored, compared and analysed.</p>
+    </div>
+  </details>
 
-      <h4>4. Worked example</h4>
-      <p>A = (1, 2), B = (4, 6). Euclidean = sqrt(3^2 + 4^2) = 5. Manhattan = 3 + 4 = 7. For binary sets A = {milk, bread, egg}, B = {milk, bread, tea}: Jaccard = 2 / 4 = 0.5.</p>
+  <details class="topic">
+    <summary><span>3.3 Quality of Data</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Data quality is how accurate, complete, consistent, valid, reliable and fit for purpose the data is. Poor quality gives wrong conclusions.</p>
+      <h4>2. Boxed diagram: quality dimensions</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  DATA QUALITY                                                           |
+|  Accuracy | Completeness | Consistency | Timeliness                     |
+|  Validity | Uniqueness   | Reliability                                  |
+|                                                                         |
+|  Problems: missing values, noise, duplicates, inconsistency, outliers   |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Point-wise: dimensions with examples</h4>
+      <ul>
+        <li><b>Accuracy:</b> marks really 85 but stored as 58.</li>
+        <li><b>Completeness:</b> email mandatory but blank.</li>
+        <li><b>Consistency:</b> two databases show different addresses for one customer.</li>
+        <li><b>Timeliness:</b> outdated stock count.</li>
+        <li><b>Validity:</b> email field without @.</li>
+        <li><b>Uniqueness:</b> customer registered twice.</li>
+      </ul>
+      <h4>4. Improvement methods</h4>
+      <p>Validation rules; remove duplicates; handle missing values; standardise formats; detect outliers; cross-check sources; regular audits.</p>
+      <h4>5. Real-world example</h4>
+      <p>A hospital with wrong blood group or age in patient records gets misleading analysis, so it validates and de-duplicates records before mining.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> accurate mining; trustworthy reports; fewer errors.</li>
+        <li><b>Disadvantages:</b> auditing costs time; some quality problems need the original source.</li>
+        <li><b>Applications:</b> healthcare, banking, government records.</li>
+      </ul>
+      <h4>7. Conclusion</h4>
+      <p>Quality is a precondition for reliable mining results.</p>
+    </div>
+  </details>
 
+  <details class="topic">
+    <summary><span>3.4 Data Preprocessing (for mining)</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Data preprocessing converts raw, incomplete, inconsistent and noisy data into clean, suitable form before mining. Full techniques are in Unit I (1.4 to 1.8).</p>
+      <h4>2. Boxed diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Raw data -> [Cleaning] -> [Integration] -> [Transformation] ->         |
+|              [Reduction] -> Processed data -> Mining algorithms         |
+|                                                                         |
+|  Cleaning: missing, noise, duplicates, outliers                         |
+|  Integration: combine sources, resolve conflicts                        |
+|  Transformation: normalisation, aggregation, generalisation             |
+|  Reduction: PCA, sampling, feature selection                            |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Comparison table</h4>
+      <table>
+        <tr><th>Technique</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td>Cleaning</td><td>Improve quality</td><td>Remove duplicates</td></tr>
+        <tr><td>Integration</td><td>Combine sources</td><td>Merge databases</td></tr>
+        <tr><td>Transformation</td><td>Change representation</td><td>Normalisation</td></tr>
+        <tr><td>Reduction</td><td>Reduce size</td><td>PCA</td></tr>
+      </table>
+      <h4>4. Real-world example</h4>
+      <p>A bank with duplicate accounts, mixed date formats and inconsistent salaries cleans, integrates, transforms and reduces before mining customer behaviour.</p>
+      <h4>5. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> better quality; better accuracy; efficient processing.</li>
+        <li><b>Disadvantages:</b> time-consuming; over-cleaning loses information.</li>
+        <li><b>Applications:</b> data mining, ML, BI, healthcare and finance analytics.</li>
+      </ul>
+      <h4>6. Conclusion</h4>
+      <p>Preprocessing decides how good the input to mining is.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.5 Similarity Measures</span><span class="pri vh">Very High · PYQ Dec 2025 Q4(b)</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>A <b>similarity measure</b> gives how alike two objects are (higher = more alike). A <b>dissimilarity or distance</b> measures how different they are (higher = more different). Used in clustering, classification, recommendation and retrieval.</p>
+      <h4>2. Boxed diagram: measures and formulas</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Euclidean   : d = sqrt( sum (pi - qi)^2 )                              |
+|  Manhattan   : d = sum |pi - qi|                                         |
+|  Minkowski   : d = ( sum |pi - qi|^r )^(1/r)   r=1 Manhattan, r=2 Eucl. |
+|  Cosine      : cos(A,B) = (A . B) / (||A|| ||B||)                       |
+|  Jaccard     : J(A,B) = |A intersect B| / |A union B|                   |
+|  SMC         : matches / total attributes     (binary, both states)    |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Worked examples</h4>
+      <ul>
+        <li>P = (2,3), Q = (5,7): Euclidean = sqrt(9 + 16) = <b>5</b>; Manhattan = 3 + 4 = <b>7</b>.</li>
+        <li>A = (1,1), B = (1,0): Cosine = 1 / (sqrt2 x 1) = <b>0.707</b>.</li>
+        <li>A = {1,2,3,4}, B = {3,4,5,6}: Jaccard = 2 / 6 = <b>0.333</b>.</li>
+        <li>A = 10110, B = 10010: 4 matches out of 5, so SMC = <b>0.8</b>.</li>
+      </ul>
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Measure</th><th>Used for</th><th>Property</th></tr>
+        <tr><td>Euclidean</td><td>Numerical</td><td>Straight-line distance</td></tr>
+        <tr><td>Manhattan</td><td>Numerical</td><td>Sum of absolute differences</td></tr>
+        <tr><td>Minkowski</td><td>Numerical</td><td>General form</td></tr>
+        <tr><td>Cosine</td><td>Text, vectors</td><td>Direction, not size</td></tr>
+        <tr><td>Jaccard</td><td>Sets, asymmetric binary</td><td>Intersection over union</td></tr>
+        <tr><td>SMC</td><td>Symmetric binary</td><td>Share of matching positions</td></tr>
+      </table>
       <h4>5. Role in clustering and classification</h4>
-      <ul>
-        <li><b>Clustering:</b> records with small distance are placed in the same cluster.</li>
-        <li><b>Classification:</b> k-NN assigns a new record the class of its nearest neighbours, using distance.</li>
-      </ul>
-
+      <p>Clustering places close objects in one group. k-NN classification uses the nearest objects to decide a class.</p>
       <h4>6. Real-world example</h4>
-      <p>An online store groups customers by purchase history. Customers with similar baskets have a small Jaccard distance and are placed in one segment for targeted offers.</p>
-
+      <p>Duplicate detection: two customer records with almost the same attributes have a high similarity and are flagged.</p>
       <h4>7. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> simple; intuitive; works for clustering and classification.</li>
-        <li><b>Disadvantages:</b> scale-sensitive; struggles with high dimensions; the wrong measure gives wrong groups.</li>
-        <li><b>Applications:</b> document clustering, recommendation, image search, customer segmentation.</li>
+        <li><b>Advantages:</b> simple; works for many data types.</li>
+        <li><b>Disadvantages:</b> scale-sensitive; weak in high dimensions; the wrong measure gives wrong groups.</li>
+        <li><b>Applications:</b> customer segmentation, document similarity, image recognition, recommendation.</li>
       </ul>
-
       <h4>8. Conclusion</h4>
-      <p>Similarity measures turn "how alike" into a number, which is what clustering and k-NN need.</p>
+      <p>Similarity measures make "how alike" a number that algorithms can use.</p>
       <div class="pq"><b>Likely questions:</b> Describe similarity measures and their role in clustering and classification. (Dec 2025 Q4b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.3 Summary Statistics and Data Distributions</span><span class="pri vh">Very High · PYQ Dec 2025 Q8(b)</span></summary>
+    <summary><span>3.6 Summary Statistics</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Summary statistics</b> describe a dataset with a few numbers: where the values centre, how spread out they are, and their shape. A <b>distribution</b> shows how often each value or range occurs.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p>Summary statistics describe a dataset with a few numbers: central tendency (mean, median, mode), dispersion (range, variance, standard deviation, IQR) and position (quartiles, percentiles, five-number summary).</p>
+      <h4>2. Boxed diagram: five-number summary</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                    SUMMARY STATISTICS                                   |
-|                                                                         |
-|  CENTRE:   mean (average), median (middle), mode (most frequent)        |
-|  SPREAD:   range, variance, standard deviation, IQR (Q3 - Q1)           |
-|  SHAPE:    skewness (lean), kurtosis (peakedness)                       |
-|                                                                         |
-|  Box plot:   min | Q1 |----[ median ]----| Q3 | max   (outliers marked)  |
+|  min | Q1 |-----[ median Q2 ]-----| Q3 | max                            |
+|  IQR = Q3 - Q1 (middle 50%)                                             |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
+      <h4>3. Formulas</h4>
       <ul>
-        <li><b>Mean</b> is pulled by outliers; <b>median</b> is robust.</li>
-        <li><b>Standard deviation</b> is the typical distance from the mean.</li>
-        <li><b>IQR</b> (Q3 minus Q1) holds the middle half of data; values beyond 1.5 x IQR are outliers.</li>
-        <li><b>Skewness:</b> positive means a long right tail; zero means symmetric.</li>
+        <li>Mean = sum of x / n</li>
+        <li>Median: odd n gives the middle value; even n gives the average of the two middle values</li>
+        <li>Range = Xmax - Xmin</li>
+        <li>Population variance = sum (x - mu)^2 / N; sample variance = sum (x - xbar)^2 / (n - 1)</li>
+        <li>Standard deviation = square root of variance</li>
       </ul>
-
       <h4>4. Worked example</h4>
-      <p>Values: 2, 4, 4, 6, 9. Mean = 25 / 5 = 5. Median = 4. Mode = 4. Range = 9 - 2 = 7. Variance (population) = ((2-5)^2 + (4-5)^2 + (4-5)^2 + (6-5)^2 + (9-5)^2) / 5 = (9 + 1 + 1 + 1 + 16) / 5 = 5.6.</p>
-
-      <h4>5. Comparison table: centre measures</h4>
+      <p>D = {2, 4, 4, 6, 9}: mean = 25 / 5 = <b>5</b>; median = <b>4</b>; mode = <b>4</b>; range = 9 - 2 = <b>7</b>; population variance = (9+1+1+1+16) / 5 = <b>5.6</b>; standard deviation = sqrt(5.6) = <b>2.37</b>.</p>
+      <h4>5. Comparison table</h4>
       <table>
-        <tr><th>Measure</th><th>Best when</th><th>Weakness</th></tr>
-        <tr><td>Mean</td><td>Symmetric data</td><td>Sensitive to outliers</td></tr>
-        <tr><td>Median</td><td>Skewed data</td><td>Ignores exact values</td></tr>
-        <tr><td>Mode</td><td>Categorical data</td><td>May be absent or multiple</td></tr>
+        <tr><th>Measure</th><th>Purpose</th><th>Affected by extremes?</th></tr>
+        <tr><td>Mean</td><td>Average</td><td>Strongly</td></tr>
+        <tr><td>Median</td><td>Middle value</td><td>Little</td></tr>
+        <tr><td>Mode</td><td>Most frequent</td><td>Little</td></tr>
+        <tr><td>Range, variance, SD</td><td>Spread</td><td>Strongly</td></tr>
+        <tr><td>IQR</td><td>Middle 50% spread</td><td>Little</td></tr>
       </table>
-
       <h4>6. Real-world example</h4>
-      <p>Average house prices in a city are pulled up by a few luxury sales. The median price gives a truer picture of what a typical buyer pays.</p>
-
+      <p>Student marks or customer spending: the median and IQR describe a skewed group better than the mean alone.</p>
       <h4>7. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> quick overview; detects outliers and skew; guides preprocessing.</li>
-        <li><b>Disadvantages:</b> a few numbers can hide the true shape; outliers distort the mean.</li>
-        <li><b>Applications:</b> data exploration, quality checks, reporting, model input choices.</li>
+        <li><b>Advantages:</b> compact; shows centre and spread quickly.</li>
+        <li><b>Disadvantages:</b> hides shape; mean misleads with outliers.</li>
+        <li><b>Applications:</b> performance analysis, finance, quality control, medical research.</li>
       </ul>
-
-      <h4>8. Conclusion</h4>
-      <p>Summary statistics and distribution shapes are the first step in any mining project: they show what the data looks like before a model is built.</p>
-      <div class="pq"><b>Likely questions:</b> Explain summary statistics and data distributions with an example. (Dec 2025 Q8b)</div>
+      <div class="pq"><b>Likely questions:</b> Explain summary statistics with a numerical example. (Dec 2025 Q8b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.4 Data Preprocessing (Summary for Mining)</span><span class="pri h">High</span></summary>
+    <summary><span>3.7 Data Distributions</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>For mining, preprocessing uses the same four steps as in Unit I: cleaning, integration, transformation and reduction. This topic focuses on the mining side: what each step does to the data before a model sees it.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p>A data distribution shows how values are spread across the possible values, with their frequencies or probabilities. It reveals concentration, skew and unusual values.</p>
+      <h4>2. Boxed diagram: common shapes</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|              PREPROCESSING BEFORE MINING                                |
-|                                                                         |
-|  Raw data --> cleaning --> integration --> transformation --> reduction |
-|                                                                         |
-|  Cleaning      : fix missing and noisy values                           |
-|  Integration   : one table from many sources                            |
-|  Transformation: normalise (0 to 1), discretise, construct attributes   |
-|  Reduction     : fewer attributes or rows, same patterns                |
+|  NORMAL       : symmetric bell; mean = median = mode                    |
+|                 about 68% within 1 SD, 95% within 2 SD, 99.7% within 3  |
+|  UNIFORM      : equal probability (fair die, 1/6 each)                  |
+|  POSITIVE SKEW: long right tail (income); mean > median                 |
+|  NEGATIVE SKEW: long left tail (easy exam); mean < median               |
+|  BERNOULLI    : two outcomes (1 or 0)                                    |
+|  BINOMIAL     : successes in n trials (heads in 10 tosses)               |
+|  EXPONENTIAL  : waiting time between events                              |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
+      <h4>3. Properties</h4>
       <ul>
-        <li>Distance-based methods (k-NN, clustering) need <b>normalised</b> data, otherwise large-scale attributes dominate.</li>
-        <li>Mining algorithms need <b>complete</b> records, so missing values must be handled first.</li>
-        <li>Large data is <b>reduced</b> by sampling or attribute selection before expensive mining.</li>
+        <li><b>Skewness:</b> asymmetry of the distribution.</li>
+        <li><b>Kurtosis:</b> tail heaviness and peakedness.</li>
       </ul>
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Distribution</th><th>Shape</th><th>Example</th></tr>
+        <tr><td>Normal</td><td>Symmetric bell</td><td>Heights</td></tr>
+        <tr><td>Uniform</td><td>Flat</td><td>Fair die</td></tr>
+        <tr><td>Positive skew</td><td>Long right tail</td><td>Income</td></tr>
+        <tr><td>Negative skew</td><td>Long left tail</td><td>Easy scores</td></tr>
+        <tr><td>Binomial</td><td>Counts of successes</td><td>Coin tosses</td></tr>
+      </table>
+      <h4>5. Real-world example</h4>
+      <p>Income data is positively skewed, so a data miner uses the median rather than the mean to describe a typical income.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> reveals outliers and skew; guides algorithm choice.</li>
+        <li><b>Disadvantages:</b> real data is rarely a perfect textbook shape.</li>
+        <li><b>Applications:</b> risk analysis, medical research, quality control, customer behaviour.</li>
+      </ul>
+      <h4>7. Conclusion</h4>
+      <p>Distributions show how data behaves before any model is built.</p>
+    </div>
+  </details>
 
+  <details class="topic">
+    <summary><span>3.8 Basic Data Mining Tasks</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p>Mining tasks are either <b>descriptive</b> (discover patterns in existing data) or <b>predictive</b> (predict unknown or future values).</p>
+      <h4>2. Boxed diagram</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  DESCRIPTIVE: Clustering (customer groups) | Association (bread->butter) |
+|               Summarisation | Anomaly detection | Sequential patterns     |
+|  PREDICTIVE : Classification (spam / not spam) | Regression (house price)|
+|               Prediction (next month's sales)                            |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Association measures</h4>
+      <ul>
+        <li><b>Support</b> (A to B) = P(A and B)</li>
+        <li><b>Confidence</b> (A to B) = Support(A and B) / Support(A)</li>
+        <li><b>Lift</b> (A to B) = Confidence(A to B) / Support(B)</li>
+      </ul>
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Descriptive</th><th>Predictive</th></tr>
+        <tr><td>Purpose</td><td>Discover patterns</td><td>Predict outcomes</td></tr>
+        <tr><td>Common tasks</td><td>Clustering, association</td><td>Classification, regression</td></tr>
+        <tr><td>Output</td><td>Groups, rules</td><td>Labels or values</td></tr>
+      </table>
+      <h4>5. Real-world example</h4>
+      <p>A bank classifies loan applicants as low or high risk, clusters customers by behaviour, finds product associations, predicts loan amounts and flags suspicious transactions.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> covers most business questions; mature methods.</li>
+        <li><b>Disadvantages:</b> supervised tasks need labelled data.</li>
+        <li><b>Applications:</b> banking, healthcare, retail, education, insurance, fraud.</li>
+      </ul>
+      <h4>7. Conclusion</h4>
+      <p>Choosing the right task is the first decision in a mining project.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.9 Data Mining vs Knowledge Discovery in Databases (KDD)</span><span class="pri vh">Very High · PYQ Dec 2025 Q4(a)</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p><b>KDD</b> is the complete process of finding valid, novel, useful and understandable patterns in large data. It includes selection, preprocessing, transformation, data mining and interpretation. <b>Data mining</b> is one step of KDD.</p>
+      <h4>2. Boxed diagram: KDD process</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Data selection -> Cleaning/preprocessing -> Transformation ->           |
+|  DATA MINING (discover patterns) -> Pattern evaluation ->                |
+|  Knowledge presentation                                                  |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Data mining</th><th>KDD</th></tr>
+        <tr><td>Scope</td><td>Narrow</td><td>Broad, the whole process</td></tr>
+        <tr><td>Purpose</td><td>Extract patterns</td><td>Discover useful knowledge</td></tr>
+        <tr><td>Output</td><td>Patterns</td><td>Evaluated knowledge</td></tr>
+      </table>
       <h4>4. Real-world example</h4>
-      <p>Before clustering customers by age and income, the analyst normalises both to 0 to 1, so income does not dominate age in the distance calculation.</p>
-
+      <p>An e-commerce team selects transactions, cleans duplicates, transforms them, runs association mining, evaluates the rules and presents recommendations to management.</p>
       <h4>5. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> better model accuracy; faster mining.</li>
-        <li><b>Disadvantages:</b> wrong preprocessing can change results; time-consuming.</li>
-        <li><b>Applications:</b> every mining task in this unit.</li>
+        <li><b>Advantages:</b> structured route from raw data to knowledge; better quality.</li>
+        <li><b>Disadvantages:</b> many steps take more time than mining.</li>
+        <li><b>Applications:</b> business intelligence and any knowledge project.</li>
       </ul>
-
       <h4>6. Conclusion</h4>
-      <p>Mining quality depends on the preprocessing done before it. See Unit I, topics 1.4 to 1.8, for the full techniques.</p>
-    </div>
-  </details>
-
-  <details class="topic">
-    <summary><span>3.5 Basic Data Mining Tasks</span><span class="pri vh">Very High</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Data mining</b> is the extraction of useful patterns from large data. Its basic tasks are classification, regression, clustering, association rule mining, anomaly detection and sequential pattern mining.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
-<pre>
-+-------------------------------------------------------------------------+
-|                         BASIC MINING TASKS                              |
-|                                                                         |
-|  Classification : predict a category          (spam / not spam)         |
-|  Regression     : predict a number            (house price)             |
-|  Clustering     : group similar records       (customer segments)       |
-|  Association    : find co-occurring items     (bread -> butter)         |
-|  Anomaly detect : find unusual records        (fraud transactions)      |
-|  Sequential     : find ordered events         (phone then case)         |
-+-------------------------------------------------------------------------+
-</pre>
-
-      <h4>3. Point-wise explanation</h4>
-      <ul>
-        <li><b>Supervised tasks</b> (classification, regression) learn from labelled examples.</li>
-        <li><b>Unsupervised tasks</b> (clustering, association) find structure without labels.</li>
-      </ul>
-
-      <h4>4. Comparison table</h4>
-      <table>
-        <tr><th>Task</th><th>Output</th><th>Labels needed?</th></tr>
-        <tr><td>Classification</td><td>Class</td><td>Yes</td></tr>
-        <tr><td>Regression</td><td>Number</td><td>Yes</td></tr>
-        <tr><td>Clustering</td><td>Groups</td><td>No</td></tr>
-        <tr><td>Association</td><td>Rules</td><td>No</td></tr>
-      </table>
-
-      <h4>5. Real-world example</h4>
-      <p>A bank uses classification to label loan applicants low or high risk, regression to estimate the credit limit, and anomaly detection to flag suspicious transactions.</p>
-
-      <h4>6. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> covers most business questions; each task has mature methods.</li>
-        <li><b>Disadvantages:</b> needs the right task for the question; labels are costly for supervised tasks.</li>
-        <li><b>Applications:</b> banking, retail, healthcare, telecom, web analytics.</li>
-      </ul>
-
-      <h4>7. Conclusion</h4>
-      <p>Choosing the right mining task is the first decision in any project.</p>
-    </div>
-  </details>
-
-  <details class="topic">
-    <summary><span>3.6 Data Mining vs Knowledge Discovery in Databases (KDD)</span><span class="pri vh">Very High · PYQ Dec 2025 Q4(a)</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>KDD</b> (Knowledge Discovery in Databases) is the whole process of turning raw data into useful knowledge. <b>Data mining</b> is one step of KDD: the step that applies algorithms to find patterns.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
-<pre>
-+-------------------------------------------------------------------------+
-|                  KDD PROCESS (DATA MINING IS ONE STEP)                  |
-|                                                                         |
-|  1. Selection      : pick relevant data                                 |
-|  2. Preprocessing  : clean, integrate                                   |
-|  3. Transformation : normalise, reduce                                  |
-|  4. DATA MINING    : apply algorithms, find patterns  <-- this step     |
-|  5. Interpretation : evaluate, visualise, decide                        |
-|                                                                         |
-|  Output: knowledge                                                      |
-+-------------------------------------------------------------------------+
-</pre>
-
-      <h4>3. Point-wise explanation</h4>
-      <ul>
-        <li><b>KDD</b> is the end-to-end process; <b>data mining</b> is the pattern-finding step inside it.</li>
-        <li>KDD includes business understanding, data preparation and evaluation; mining does not.</li>
-      </ul>
-
-      <h4>4. Comparison table</h4>
-      <table>
-        <tr><th>Basis</th><th>KDD</th><th>Data mining</th></tr>
-        <tr><td>Scope</td><td>Whole process</td><td>One step</td></tr>
-        <tr><td>Output</td><td>Validated knowledge</td><td>Patterns or models</td></tr>
-        <tr><td>Includes</td><td>Selection, preprocessing, evaluation</td><td>Algorithms only</td></tr>
-      </table>
-
-      <h4>5. Real-world example</h4>
-      <p>A retailer's KDD project selects 2 years of sales, cleans it, runs association mining (data mining), then checks with managers which rules are useful before acting on them.</p>
-
-      <h4>6. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> a structured route from data to decision.</li>
-        <li><b>Disadvantages:</b> many steps take more time than mining itself.</li>
-        <li><b>Applications:</b> any knowledge project in business, science or health.</li>
-      </ul>
-
-      <h4>7. Conclusion</h4>
-      <p>Data mining is the engine inside KDD. KDD is the full process that makes the result useful.</p>
+      <p>Every KDD process contains data mining, but data mining alone is not the whole of KDD.</p>
       <div class="pq"><b>Likely questions:</b> Define data mining and differentiate it from knowledge discovery in databases. (Dec 2025 Q4a)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.7 Issues in Data Mining</span><span class="pri h">High</span></summary>
+    <summary><span>3.10 Issues in Data Mining</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>Data mining faces technical, data and social issues that can reduce the accuracy or usefulness of results.</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p>Issues are the technical, methodological, computational, ethical and practical challenges that reduce accuracy, efficiency or usefulness of mining.</p>
+      <h4>2. Boxed diagram</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                         ISSUES IN DATA MINING                           |
-|                                                                         |
-|  DATA ISSUES       : quality, missing values, high dimensionality       |
-|  METHOD ISSUES     : overfitting, scalability, choice of algorithm      |
-|  INTERACTION       : user interface, interpretability of results        |
-|  SOCIAL ISSUES     : privacy, security, misuse of personal data         |
+|  Data quality | Scalability | High dimensionality | Privacy & security  |
+|  Heterogeneous data | Algorithm choice | Pattern evaluation             |
+|  Visualisation & interpretation | Ethics & legal (bias, misuse)         |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
-      <ul>
-        <li><b>Overfitting:</b> the model learns noise and fails on new data.</li>
-        <li><b>Scalability:</b> algorithms slow down on very large data.</li>
-        <li><b>High dimensions:</b> many attributes make distances meaningless.</li>
-        <li><b>Privacy:</b> mining personal data can expose individuals.</li>
-        <li><b>Interpretability:</b> results must be understood by decision-makers.</li>
-      </ul>
-
+      <h4>3. Issues and solutions</h4>
+      <table>
+        <tr><th>Issue</th><th>Problem</th><th>Solution</th></tr>
+        <tr><td>Data quality</td><td>Missing, noisy data</td><td>Preprocessing</td></tr>
+        <tr><td>Scalability</td><td>Huge datasets</td><td>Parallel, distributed computing</td></tr>
+        <tr><td>High dimensionality</td><td>Too many attributes</td><td>Feature selection, PCA</td></tr>
+        <tr><td>Privacy</td><td>Sensitive data</td><td>Encryption, anonymisation</td></tr>
+        <tr><td>Heterogeneous data</td><td>Different formats</td><td>Integration</td></tr>
+        <tr><td>Pattern evaluation</td><td>Too many irrelevant patterns</td><td>Interestingness measures</td></tr>
+        <tr><td>Interpretation</td><td>Hard results</td><td>Charts, dashboards</td></tr>
+        <tr><td>Ethics</td><td>Bias, misuse</td><td>Fairness checks, compliance</td></tr>
+      </table>
       <h4>4. Real-world example</h4>
-      <p>A health insurer's model fits its training data perfectly but fails on new patients. The cause is overfitting, and the fix is a validation set and simpler rules.</p>
-
+      <p>A hospital predicting disease risk faces missing records, mixed formats, sensitive data, imbalanced classes and biased results, and handles each with preprocessing, integration, privacy controls and validation.</p>
       <h4>5. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages (of addressing issues):</b> more reliable and fair results.</li>
-        <li><b>Disadvantages (of the issues):</b> wasted effort; wrong decisions; legal risk.</li>
+        <li><b>Advantages (of addressing issues):</b> better accuracy, efficiency, privacy and trust.</li>
+        <li><b>Disadvantages (of the issues):</b> wrong or unfair decisions, legal risk.</li>
         <li><b>Applications:</b> every real mining project.</li>
       </ul>
-
       <h4>6. Conclusion</h4>
-      <p>Data quality, algorithm choice, scale and privacy must be managed together for mining to be useful and responsible.</p>
+      <p>Accuracy, scale, privacy and fairness must all be handled for mining to be useful.</p>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.8 Introduction to Fuzzy Sets and Fuzzy Logic</span><span class="pri h">High</span></summary>
+    <summary><span>3.11 Introduction to Fuzzy Sets</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>In classical (crisp) sets, an item either belongs or does not. A <b>fuzzy set</b> gives each item a <b>membership degree</b> between 0 and 1. <b>Fuzzy logic</b> reasons with such degrees, which suits vague human concepts like "warm" or "young".</p>
-
-      <h4>2. Boxed labelled diagram</h4>
+      <h4>1. Definition</h4>
+      <p>A <b>fuzzy set</b> gives each element a membership degree between 0 and 1, instead of only belonging (1) or not belonging (0). Introduced by Lotfi A. Zadeh in 1965. Example: 30 C may be "Warm" with membership 0.7.</p>
+      <h4>2. Boxed diagram: membership function</h4>
 <pre>
 +-------------------------------------------------------------------------+
-|                     CRISP vs FUZZY MEMBERSHIP (AGE)                     |
+|  mu(x): X -> [0,1]        A = { (x, mu_A(x)) : x in X }                 |
 |                                                                         |
-|  Membership                                                             |
-|   1.0 |          ______________                                          |
-|       |         /              \                                         |
-|   0.5 |        /   "Young"       \___                                    |
-|       |       /                       \                                  |
-|   0.0 |______/                          \_____________                   |
-|       +-------+-------+-------+-------+-------+------> age             |
-|               20      30      40      50      60                       |
-|  A person aged 35 is "young" to degree 0.75 (fuzzy), not 1 or 0 (crisp) |
+|  1.0 |        /\                                                        |
+|  0.5 |       /  \      "Warm" membership rises then falls                |
+|  0.0 |______/    \_____                                                   |
+|      +----+----+----+---> temperature                                    |
 +-------------------------------------------------------------------------+
 </pre>
-
-      <h4>3. Point-wise explanation</h4>
+      <h4>3. Operations</h4>
       <ul>
-        <li><b>Membership function:</b> maps a value to a degree from 0 to 1.</li>
-        <li><b>Fuzzy operations:</b> AND = minimum; OR = maximum; NOT = 1 minus the value.</li>
-        <li><b>Fuzzy rules:</b> IF temperature is high THEN fan speed is fast.</li>
+        <li><b>Union:</b> max(mu_A, mu_B)</li>
+        <li><b>Intersection:</b> min(mu_A, mu_B)</li>
+        <li><b>Complement:</b> 1 - mu_A</li>
       </ul>
-
-      <h4>4. Comparison table: crisp vs fuzzy</h4>
+      <h4>4. Worked example</h4>
+      <p>mu_A = 0.7, mu_B = 0.4: union = <b>0.7</b>; intersection = <b>0.4</b>; complement of A = <b>0.3</b>.</p>
+      <h4>5. Comparison table: crisp vs fuzzy</h4>
       <table>
         <tr><th>Basis</th><th>Crisp set</th><th>Fuzzy set</th></tr>
-        <tr><td>Membership</td><td>0 or 1</td><td>Any value from 0 to 1</td></tr>
+        <tr><td>Membership</td><td>0 or 1</td><td>0 to 1</td></tr>
         <tr><td>Boundary</td><td>Sharp</td><td>Gradual</td></tr>
-        <tr><td>Suits</td><td>Exact rules</td><td>Vague human concepts</td></tr>
+        <tr><td>Example</td><td>Age over 18</td><td>Young, middle-aged, old</td></tr>
       </table>
-
-      <h4>5. Real-world example</h4>
-      <p>An air conditioner uses a fuzzy rule: IF the room is hot AND humidity is high THEN cooling is strong. It adjusts smoothly instead of switching on and off at a fixed temperature.</p>
-
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> handles vagueness; smooth control; easy rules.</li>
-        <li><b>Disadvantages:</b> membership functions must be chosen by experts; tuning takes effort.</li>
-        <li><b>Applications:</b> air conditioners, washing machines, fuzzy classification in mining, decision support.</li>
+        <li><b>Advantages:</b> handles vagueness; human-like reasoning.</li>
+        <li><b>Disadvantages:</b> membership functions are subjective and need expertise.</li>
+        <li><b>Applications:</b> control systems, medical decision support, robotics, risk assessment.</li>
       </ul>
-
       <h4>7. Conclusion</h4>
-      <p>Fuzzy sets let mining and control systems use vague, human-style rules instead of sharp cut-offs.</p>
+      <p>Fuzzy sets extend classical sets to partial membership.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>3.12 Fuzzy Logic</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition</h4>
+      <p><b>Fuzzy logic</b> is multi-valued logic in which truth values range from 0 to 1. It models human reasoning under uncertainty. Example: temperature is Cold 0.1, Warm 0.7, Hot 0.3.</p>
+      <h4>2. Boxed diagram: architecture</h4>
+<pre>
++-------------------------------------------------------------------------+
+|  Crisp input (temp 30 C)                                                |
+|        |                                                                |
+|        v                                                                |
+|  FUZZIFICATION (Warm = 0.7, Hot = 0.3)                                  |
+|        |                                                                |
+|        v                                                                |
+|  INFERENCE ENGINE (IF Hot THEN fan High; IF Warm THEN fan Medium)       |
+|        |  knowledge base: membership functions + rule base              |
+|        v                                                                |
+|  DEFUZZIFICATION (centroid, mean of maximum, bisector)                  |
+|        |                                                                |
+|        v                                                                |
+|  Crisp output (fan speed, e.g. 75%)                                     |
++-------------------------------------------------------------------------+
+</pre>
+      <h4>3. Operators</h4>
+      <table>
+        <tr><th>Operator</th><th>Formula</th><th>A=0.7, B=0.4</th></tr>
+        <tr><td>AND</td><td>min(A, B)</td><td>0.4</td></tr>
+        <tr><td>OR</td><td>max(A, B)</td><td>0.7</td></tr>
+        <tr><td>NOT</td><td>1 - A</td><td>0.3</td></tr>
+      </table>
+      <h4>4. Defuzzification</h4>
+      <p>Centroid method: z* = integral of z mu(z) dz / integral of mu(z) dz. Mean of maximum: average of outputs with highest membership. Bisector: point dividing the area into two equal halves.</p>
+      <h4>5. Real-world example: fan control</h4>
+      <p>Room at 30 C: fuzzify to Warm 0.7 and Hot 0.3, fire the two rules, aggregate the outputs, defuzzify to about 75% fan speed.</p>
+      <h4>6. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Classical logic</th><th>Fuzzy logic</th></tr>
+        <tr><td>Truth values</td><td>0 or 1</td><td>0 to 1</td></tr>
+        <tr><td>Example</td><td>ON/OFF switch</td><td>Automatic fan</td></tr>
+      </table>
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> handles imprecision; no exact model needed.</li>
+        <li><b>Disadvantages:</b> membership design is hard; large rule bases get complex.</li>
+        <li><b>Applications:</b> washing machines, air conditioners, traffic control, robotics, medical diagnosis.</li>
+      </ul>
+      <h4>8. Conclusion</h4>
+      <p>Fuzzy logic gives a formal way to reason with imprecise inputs and to produce firm control decisions.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Unit III quick revision</span><span class="pri vh">Revise before exam</span></summary>
+    <div class="ans">
+      <table>
+        <tr><th>No.</th><th>Topic</th><th>Key terms</th></tr>
+        <tr><td>3.1</td><td>Data and data mining</td><td>Patterns, knowledge, discovery</td></tr>
+        <tr><td>3.2</td><td>Types of data</td><td>Nominal, ordinal, binary, interval, ratio</td></tr>
+        <tr><td>3.3</td><td>Quality</td><td>Accuracy, completeness, consistency</td></tr>
+        <tr><td>3.4</td><td>Preprocessing</td><td>Cleaning, integration, transformation, reduction</td></tr>
+        <tr><td>3.5</td><td>Similarity</td><td>Euclidean, Manhattan, cosine, Jaccard, SMC</td></tr>
+        <tr><td>3.6</td><td>Summary statistics</td><td>Mean, median, mode, variance, SD, IQR</td></tr>
+        <tr><td>3.7</td><td>Distributions</td><td>Normal, uniform, skew</td></tr>
+        <tr><td>3.8</td><td>Mining tasks</td><td>Classification, clustering, association</td></tr>
+        <tr><td>3.9</td><td>KDD</td><td>Whole process vs one step</td></tr>
+        <tr><td>3.10</td><td>Issues</td><td>Scale, privacy, dimensionality</td></tr>
+        <tr><td>3.11</td><td>Fuzzy sets</td><td>Membership, union, intersection</td></tr>
+        <tr><td>3.12</td><td>Fuzzy logic</td><td>Fuzzification, inference, defuzzification</td></tr>
+      </table>
+      <div class="pq"><b>Priority:</b> preprocessing, similarity with numericals, summary statistics with numericals, mining tasks, KDD, fuzzy sets and logic.</div>
     </div>
   </details>
 </section>
